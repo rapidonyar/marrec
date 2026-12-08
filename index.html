@@ -83,7 +83,9 @@ function render(){
   rows=rounds.map(d=>({round:`Jornada ${d.round}`}));
   const avgPanel=el('averages'), avgBody=el('averages-body');
   avgBody.replaceChildren();
-  for(const club of byClub){
+  const meanHat=club=>{const v=club.data.map(r=>r.values[0]).filter(x=>x!==null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:-Infinity;};
+  const sortedClubs=[...byClub].sort((a,b)=>meanHat(b)-meanHat(a) || collator.compare(a.name,b.name));
+  for(const club of sortedClubs){
     const valid=club.data.filter(r=>r.values[0]!==null || r.values[1]!==null);
     const mean=k=>{const values=club.data.map(r=>r.values[k]).filter(v=>v!==null);return values.length?values.reduce((a,b)=>a+b,0)/values.length:null;};
     const tr=add(avgBody,'tr');const name=add(tr,'td');add(name,'span',club.name).dataset.t=club.name;

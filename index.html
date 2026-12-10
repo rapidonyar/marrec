@@ -934,11 +934,14 @@ function renderNextMatch() {
 function syncNextMatch() {
   if (!nextPair) return;
   const sel = [...chosen].map(id => clubOptions.find(c => c[0] === id)?.[1]).filter(Boolean).map(norm).sort().join('|');
-  nextBtn.setAttribute('aria-pressed', String(sel === nextPair.map(norm).sort().join('|')));
+  const on = sel === nextPair.map(norm).sort().join('|');
+  nextBtn.setAttribute('aria-pressed', String(on));
+  nextBtn.title = on ? 'Clica per tornar a només ' + nextBtn.dataset.team : 'Clica per seleccionar els dos equips';
 }
 nextBtn.addEventListener('click', () => {
   if (!nextPair) return;
-  const want = new Set(nextPair.map(norm));
+  const pressed = nextBtn.getAttribute('aria-pressed') === 'true';
+  const want = pressed ? new Set([norm(nextBtn.dataset.team)]) : new Set(nextPair.map(norm));
   const inputs = teams.querySelectorAll('input');
   if (!inputs.length) return;
   chosen.clear();

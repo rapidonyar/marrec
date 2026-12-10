@@ -655,7 +655,7 @@ const names=['Hatstats','PStats','Defensa Hatstats','Mig camp Hatstats','Atac Ha
 const choices=Array.from(filters.querySelectorAll('fieldset:last-of-type input'));
 const active=()=>choices.filter(c=>c.checked&&!c.disabled).map(c=>Number(c.value));
 const nf=new Intl.NumberFormat('ca-ES',{maximumFractionDigits:2});
-const pf=new Intl.NumberFormat('ca-ES',{minimumFractionDigits:2,maximumFractionDigits:3});
+const pf=new Intl.NumberFormat('ca-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmt=(v,k)=>v===null?'—':(k===1?pf:nf).format(v);
 const clean=x=>String(x??'').trim();
 const norm=x=>clean(x).replace(/\s+/g,' ').toLocaleLowerCase('ca-ES');

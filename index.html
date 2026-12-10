@@ -78,6 +78,27 @@ header.card::after {
   pointer-events: none;
 }
 .hero-content { flex: 1 1 420px; z-index: 1; }
+.hero-switch {
+  flex: 0 0 auto;
+  z-index: 1;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(4px);
+  transition: transform .15s ease, background .15s ease;
+}
+.hero-switch img { width: 52px; height: 52px; object-fit: contain; display: block; }
+.hero-switch:hover { background: rgba(255, 255, 255, 0.26); transform: translateY(-2px); }
+.hero-switch:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .hero-switch { position: absolute; top: 14px; right: 14px; width: 52px; height: 52px; border-radius: 12px; }
+  .hero-switch img { width: 38px; height: 38px; }
+  .hero-content { padding-right: 62px; }
+}
 .hero-brand {
   display: flex;
   align-items: center;
@@ -498,6 +519,7 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
       <div id="status" role="status">Les dades es carreguen des del llibre d’Excel.</div>
       <noscript><p>Si el canvas no s’executa, pots consultar les estadístiques als fulls de cada jornada.</p></noscript>
     </div>
+    <a class="hero-switch" href="https://rapidonyar.github.io/ff/" title="Veure les estadístiques de FigaFactor FC" aria-label="Anar a les estadístiques de FigaFactor FC"><img src="https://raw.githubusercontent.com/rapidonyar/ff/main/3589594_1.png" alt="" /></a>
   </header>
 
   <section aria-labelledby="cl-t" class="card scroll">

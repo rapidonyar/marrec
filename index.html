@@ -1,41 +1,651 @@
 <!doctype html>
 <html lang="ca-ES">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Marrec | Estadístiques</title>
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/rapidonyar/marrec/main/favicon.png">
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/rapidonyar/marrec/main/favicon.png"/>
 <style>
-:root{color:#15283a;background:#edf3f7;font:15px/1.48 system-ui,sans-serif;--accent:#00665f;--muted:#41586b;--stroke:#667d8c}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}main{max-width:1220px;margin:auto;padding:clamp(12px,3vw,34px);display:grid;gap:16px}.card{background:white;border:1px solid #d2e0e8;border-radius:14px;padding:clamp(14px,2.4vw,25px);min-width:0}header.card{border-top:5px solid var(--accent)}.kicker{color:var(--accent);font-weight:750;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}h1{font-size:clamp(1.65rem,4vw,2.65rem);line-height:1.12;margin:.25rem 0 .45rem}h2{font-size:1.15rem;margin:0 0 .4rem}p{margin:.35rem 0;color:var(--muted)}.controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}.controls label{font-weight:650}select{font:inherit;color:inherit;background:white;border:1px solid var(--stroke);border-radius:8px;padding:7px;max-width:100%}input{accent-color:var(--accent);width:1.1rem;height:1.1rem;vertical-align:middle} :focus-visible{outline:3px solid #006258;outline-offset:3px}.trend{display:block;width:100%;height:234px;margin-top:12px;overflow:visible}.trend text{fill:currentColor;font:13px system-ui,sans-serif}.trend .grid{stroke:var(--stroke);stroke-dasharray:3 4}.trend .series{stroke:var(--accent);stroke-width:3;fill:none}.trend .point{fill:var(--accent)}.trend .mid{--accent:#24529b}.trend .attack{--accent:#9a420e}.legend{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;padding:0;margin:6px 0}.legend li{position:relative}.legend li::after{content:"";position:absolute;left:8px;top:calc(50% - 3px);width:7px;height:7px;background:#00665f;border-radius:50%}.legend li.mid::after{background:#24529b;border-radius:0}.legend li.attack::after{background:#9a420e;border-radius:0;transform:rotate(45deg)}.legend li::before{content:"";display:inline-block;width:25px;border-top:3px solid #00665f;margin-right:7px;vertical-align:middle}.legend li.mid::before{border-color:#24529b}.legend li.attack::before{border-color:#9a420e}@media(forced-colors:active){.legend li::before,.legend li.mid::before,.legend li.attack::before{border-color:CanvasText}.legend li::after,.legend li.mid::after,.legend li.attack::after{background:CanvasText}}@media(forced-colors:active){.trend .grid,.trend .series{stroke:CanvasText}.trend .point{fill:CanvasText}}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}caption{text-align:left;color:var(--muted);padding:0 0 8px}th,td{padding:9px 10px;border-bottom:1px solid #d2e0e8;text-align:right}thead{background:#e8f4f2}th:first-child,td:nth-child(2),thead th:nth-child(2){text-align:left}tbody th{white-space:nowrap}th.on{box-shadow:inset 0 -3px var(--accent)}@media(forced-colors:active){:focus-visible{outline-color:Highlight}th.on{border-bottom:3px solid Highlight}select{border-color:ButtonText}}
-.controls fieldset{display:flex;flex-wrap:wrap;gap:6px 16px;min-inline-size:0;border:1px solid var(--stroke);border-radius:8px}.controls legend{padding:0 6px;font-weight:650}select:hover{border-color:var(--accent)}.trend .defense{--accent:#78378a;stroke-dasharray:6 3}.legend li.defense::before{border-color:#78378a;border-top-style:dashed}.legend li.defense::after{background:#78378a;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}.trend .point.defense{stroke:none}.scroll{max-width:100%}@media(forced-colors:active){.legend li.defense::before{border-color:CanvasText}.legend li.defense::after{background:CanvasText}.controls fieldset{border-color:ButtonText}}
-.team-options{display:flex;flex-wrap:wrap;gap:4px 16px}.team-options label{display:inline-flex;align-items:center;gap:4px}#compare{display:grid;gap:16px}.trend .club{stroke:var(--club);stroke-dasharray:var(--dash)}.legend li.club::before{border-color:var(--club);border-top-style:var(--line)}.legend li.club::after{display:none}.trend .club-point{fill:var(--club)}@media(forced-colors:active){.trend .club,.legend li.club::before{stroke:CanvasText;border-color:CanvasText}.trend .club-point{fill:CanvasText}}
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #047857;
+  --accent-dark: #064e3b;
+  --accent-light: #ecfdf5;
+  --accent-mid: #10b981;
+  --blue: #1d4ed8;
+  --orange: #c2410c;
+  --purple: #7e22ce;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.07), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+  --radius: 16px;
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
 
-[data-t].sel{font-weight:800;color:#00665f}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding-bottom: 48px; -webkit-font-smoothing: antialiased; }
 
-section[aria-labelledby=cl-t] td:first-child,#averages td:first-child{text-align:left}.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.jor{border:1px solid #d2e0e8;border-radius:10px;padding:10px 12px}.jor.done{background:#f3f9f8}.jor h3{margin:0 0 6px;font-size:1rem}.jor small{color:var(--muted);font-weight:400;margin-left:6px}.jor ul{list-style:none;margin:0;padding:0}.jor li{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding:4px 0;border-top:1px solid #e3edf2;font-size:.9rem}.jor li .h{text-align:right}.jor li b{font-variant-numeric:tabular-nums;color:var(--accent)}.jor li .np{color:var(--muted)}
+main {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: clamp(14px, 3vw, 32px);
+  display: grid;
+  gap: 20px;
+}
 
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(18px, 2.5vw, 28px);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  transition: box-shadow 0.2s ease;
+}
+.card:hover { box-shadow: var(--shadow-md); }
+
+/* Hero Header */
+header.card {
+  background: linear-gradient(135deg, #064e3b 0%, #047857 60%, #0d9488 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 10px 25px -5px rgba(4, 120, 87, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+header.card::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: -60px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-content { flex: 1 1 420px; z-index: 1; }
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+.hero-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4px;
+  backdrop-filter: blur(4px);
+  object-fit: contain;
+}
+.kicker {
+  color: #a7f3d0;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 2px 0 0;
+  letter-spacing: -0.02em;
+}
+header.card p {
+  color: #ecfdf5;
+  margin: 8px 0 0;
+  font-size: 0.96rem;
+  opacity: 0.92;
+}
+#status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 6px 14px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+#status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+}
+
+/* Section Headers */
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+h2 {
+  font-size: 1.2rem;
+  font-weight: 750;
+  margin: 0;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+p { margin: 4px 0; color: var(--muted); font-size: 0.92rem; }
+
+/* Controls & Pills */
+.controls {
+  display: grid;
+  gap: 18px;
+  background: var(--surface);
+}
+.controls fieldset {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 0;
+  background: var(--surface-alt);
+}
+.controls legend {
+  padding: 0 8px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.filter-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.quick-btns { display: flex; gap: 6px; }
+.btn-mini {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-mini:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+.team-options, .metric-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.team-options label, .metric-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+.team-options label:hover, .metric-options label:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.team-options label:has(input:checked),
+.metric-options label:has(input:checked) {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Focus */
+:focus-visible { outline: 3px solid var(--accent-mid); outline-offset: 2px; }
+
+/* Charts */
+#compare { display: grid; gap: 20px; }
+.trend {
+  display: block;
+  width: 100%;
+  height: 250px;
+  margin-top: 14px;
+  overflow: visible;
+}
+.trend text { fill: var(--muted); font: 500 12px system-ui, sans-serif; }
+.trend .grid { stroke: #cbd5e1; stroke-dasharray: 3 4; }
+.trend .series { stroke: var(--accent); stroke-width: 3; fill: none; transition: opacity 0.2s; }
+.trend .point {
+  fill: var(--accent);
+  stroke: #ffffff;
+  stroke-width: 2;
+  cursor: pointer;
+  transition: r 0.15s ease, transform 0.15s ease;
+}
+.trend .point:hover { r: 6.5; }
+.trend .mid { --accent: var(--blue); }
+.trend .attack { --accent: var(--orange); }
+.trend .defense { --accent: var(--purple); stroke-dasharray: 6 3; }
+.trend .point.defense { stroke: #ffffff; stroke-width: 1.5; }
+.trend .club { stroke: var(--club); stroke-dasharray: var(--dash); }
+.trend .club-point { fill: var(--club); stroke: #ffffff; stroke-width: 2; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  list-style: none;
+  padding: 10px 14px;
+  margin: 8px 0;
+  background: var(--surface-alt);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.legend li { position: relative; display: inline-flex; align-items: center; }
+.legend li::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: calc(50% - 3.5px);
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.legend li.mid::after { background: var(--blue); border-radius: 1px; }
+.legend li.attack::after { background: var(--orange); border-radius: 0; transform: rotate(45deg); }
+.legend li.defense::after { background: var(--purple); clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; }
+.legend li::before {
+  content: "";
+  display: inline-block;
+  width: 25px;
+  border-top: 3px solid var(--accent);
+  margin-right: 8px;
+}
+.legend li.mid::before { border-color: var(--blue); }
+.legend li.attack::before { border-color: var(--orange); }
+.legend li.defense::before { border-color: var(--purple); border-top-style: dashed; }
+.legend li.club::before { border-color: var(--club); border-top-style: var(--line); }
+.legend li.club::after { display: none; }
+
+/* Tables */
+.scroll { overflow-x: auto; max-width: 100%; }
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+}
+caption { text-align: left; color: var(--muted); padding: 0 0 10px; font-size: 0.85rem; }
+th, td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+thead th {
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-top: 1px solid var(--border);
+  border-bottom: 2px solid var(--border);
+}
+thead th:first-child { border-top-left-radius: 10px; }
+thead th:last-child { border-top-right-radius: 10px; }
+th:first-child, td:nth-child(2), thead th:nth-child(2) { text-align: left; }
+tbody tr { transition: background-color 0.15s; }
+tbody tr:hover { background-color: #f8fafc; }
+tbody th { white-space: nowrap; font-weight: 600; }
+
+/* Standings Badges */
+section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; }
+#averages td:first-child { text-align: left; font-weight: 700; }
+#averages td:nth-child(3) { font-weight: 700; color: var(--accent-dark); }
+.pos-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.82rem;
+  background: var(--surface-alt);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.pos-1 { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+.pos-2 { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+.pos-3 { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+.pts-cell {
+  font-weight: 800;
+  color: var(--accent-dark);
+  background: rgba(236, 253, 245, 0.45);
+}
+.dg-pos { color: #059669; font-weight: 600; }
+.dg-neg { color: #dc2626; font-weight: 600; }
+
+/* Selected Team Highlighting */
+[data-t] { transition: color 0.15s; }
+[data-t].sel {
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* Calendar Grid */
+.cal {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.jor {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--surface);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.jor:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.jor.done {
+  background: linear-gradient(to bottom, #f0fdf4 0%, #ffffff 38%);
+  border-color: #bbf7d0;
+}
+.jor h3 {
+  margin: 0 0 10px;
+  font-size: 0.98rem;
+  font-weight: 750;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink);
+}
+.jor h3 small {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.78rem;
+  background: rgba(255,255,255,0.8);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.jor ul { list-style: none; margin: 0; padding: 0; }
+.jor li {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 4px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.88rem;
+}
+.jor li:first-child { border-top: none; }
+.jor li .h { text-align: right; }
+.jor li .a { text-align: left; }
+.jor li b {
+  font-variant-numeric: tabular-nums;
+  background: var(--accent-dark);
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  min-width: 48px;
+  text-align: center;
+}
+.jor li .np {
+  color: var(--muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  min-width: 48px;
+  text-align: center;
+}
+
+/* Floating SVG Tooltip */
+#chart-tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.94);
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.25);
+  z-index: 9999;
+  transform: translate(-50%, -125%);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+#chart-tooltip.visible { opacity: 1; }
+
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+  .legend li::before, .trend .grid, .trend .series { stroke: CanvasText; border-color: CanvasText; }
+  .trend .point, .legend li::after { fill: CanvasText; background: CanvasText; }
+}
 </style>
 </head>
-<body><main>
-<header class="card" data-artifact-component="hero" tabindex="0" aria-labelledby="title"><div class="kicker">Grup III.10 · Seguiment per jornada</div><h1 id="title">Marrec | Estadístiques</h1><p>Marca els equips i les mètriques que vols comparar per jornada.</p><p id="status" role="status">Les dades es carreguen des del llibre d’Excel.</p><noscript><p>Si el canvas no s’executa, pots consultar les estadístiques als fulls de cada jornada.</p></noscript></header>
-<section class="card scroll" aria-labelledby="cl-t"><h2 id="cl-t">Classificació · després de 4 jornades</h2><table><thead><tr><th scope="col">Pos.</th><th scope="col">Equip</th><th scope="col">PJ</th><th scope="col">PG</th><th scope="col">PE</th><th scope="col">PP</th><th scope="col">GF</th><th scope="col">GC</th><th scope="col">DG</th><th scope="col">Punts</th></tr></thead><tbody><tr><td>1</td><td><span data-t="FC Marrec">FC Marrec</span></td><td>4</td><td>4</td><td>0</td><td>0</td><td>16</td><td>2</td><td>+14</td><th scope="row" style="text-align:right">12</th></tr><tr><td>2</td><td><span data-t="Pana Futbol Club">Pana Futbol Club</span></td><td>4</td><td>3</td><td>1</td><td>0</td><td>17</td><td>3</td><td>+14</td><th scope="row" style="text-align:right">10</th></tr><tr><td>3</td><td><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></td><td>4</td><td>2</td><td>1</td><td>1</td><td>11</td><td>4</td><td>+7</td><th scope="row" style="text-align:right">7</th></tr><tr><td>4</td><td><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></td><td>4</td><td>2</td><td>0</td><td>2</td><td>15</td><td>5</td><td>+10</td><th scope="row" style="text-align:right">6</th></tr><tr><td>5</td><td><span data-t="Starkhs">Starkhs</span></td><td>4</td><td>2</td><td>0</td><td>2</td><td>10</td><td>8</td><td>+2</td><th scope="row" style="text-align:right">6</th></tr><tr><td>6</td><td><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></td><td>4</td><td>1</td><td>0</td><td>3</td><td>6</td><td>13</td><td>-7</td><th scope="row" style="text-align:right">3</th></tr><tr><td>7</td><td><span data-t="J.NAVARRO">J.NAVARRO</span></td><td>4</td><td>1</td><td>0</td><td>3</td><td>4</td><td>22</td><td>-18</td><th scope="row" style="text-align:right">3</th></tr><tr><td>8</td><td><span data-t="Keltoi Vigo">Keltoi Vigo</span></td><td>4</td><td>0</td><td>0</td><td>4</td><td>2</td><td>24</td><td>-22</td><th scope="row" style="text-align:right">0</th></tr></tbody></table></section>
-<section class="card controls" id="filters" data-artifact-component="filters" tabindex="0" aria-label="Controls de visualització" hidden>
-<fieldset><legend>Equips</legend><div class="team-options" id="teams"></div></fieldset><fieldset><legend>Mètriques</legend><label><input type="checkbox" value="0" checked> Hatstats</label><label><input type="checkbox" value="1" checked> PStats</label><label><input type="checkbox" value="2" checked> Defensa Hatstats</label><label><input type="checkbox" value="3" checked> Mig camp Hatstats</label><label><input type="checkbox" value="4" checked> Atac Hatstats</label></fieldset>
-</section>
-<section class="card" id="plot" data-artifact-component="chart" tabindex="0" aria-labelledby="plot-title" hidden><h2 id="plot-title">Comparació per jornada</h2><ul id="legend" class="legend" aria-label="Llegenda de les línies" hidden></ul><p id="plot-note">Comparació dels valors registrats per jornada.</p><svg id="trend" class="trend" role="img" aria-labelledby="plot-title" aria-describedby="plot-note"></svg></section>
-<section class="card" id="plot-p" data-artifact-component="chart" tabindex="0" aria-labelledby="plot-title-p" hidden><h2 id="plot-title-p">Comparació per jornada</h2><ul id="legend-p" class="legend" aria-label="Llegenda de les línies" hidden></ul><p id="plot-note-p">Comparació dels valors registrats per jornada.</p><svg id="trend-p" class="trend" role="img" aria-labelledby="plot-title-p" aria-describedby="plot-note-p"></svg></section>
-<div id="compare" hidden></div>
-<section class="card scroll" id="averages" aria-labelledby="averages-title" hidden>
-<h2 id="averages-title">Mitjanes de HatStats i PStats per equip</h2>
-<p>Mitjana aritmètica de les jornades amb dades de cada equip seleccionat.</p>
-<table><thead><tr><th scope="col">Equip</th><th scope="col">Jornades</th><th scope="col">HatStats (mitjana)</th><th scope="col">PStats (mitjana)</th></tr></thead><tbody id="averages-body"></tbody></table>
-</section>
-<section class="card scroll" id="detail" data-artifact-component="table" tabindex="0" aria-labelledby="detail-title" hidden><h2 id="detail-title">Detall per partit</h2><table><caption>El guió indica que no hi ha cap valor registrat.</caption><thead id="thead"><tr><th scope="col">Jornada</th><th scope="col">Partit</th><th scope="col">Hatstats</th><th scope="col">PStats</th><th scope="col">Defensa</th><th scope="col">Mig Camp</th><th scope="col">Atac</th></tr></thead><tbody id="tbody"></tbody></table><p id="empty" hidden>No hi ha jornades amb dades per mostrar.</p></section>
-<section class="card" aria-labelledby="ca-t"><h2 id="ca-t">Calendari i resultats</h2><div class="cal"><div class="jor done"><h3>Jornada 1 <small>14-11-2026</small></h3><ul><li><span class="h"><span data-t="FC Marrec">FC Marrec</span></span><b>4 – 0</b><span class="a"><span data-t="Starkhs">Starkhs</span></span></li><li><span class="h"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span><b>3 – 1</b><span class="a"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span></li><li><span class="h"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span><b>1 – 2</b><span class="a"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span></li><li><span class="h"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span><b>2 – 4</b><span class="a"><span data-t="J.NAVARRO">J.NAVARRO</span></span></li></ul></div><div class="jor done"><h3>Jornada 2 <small>21-11-2026</small></h3><ul><li><span class="h"><span data-t="J.NAVARRO">J.NAVARRO</span></span><b>0 – 6</b><span class="a"><span data-t="FC Marrec">FC Marrec</span></span></li><li><span class="h"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span><b>6 – 0</b><span class="a"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span></li><li><span class="h"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span><b>1 – 1</b><span class="a"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span></li><li><span class="h"><span data-t="Starkhs">Starkhs</span></span><b>1 – 3</b><span class="a"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span></li></ul></div><div class="jor done"><h3>Jornada 3 <small>28-11-2026</small></h3><ul><li><span class="h"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span><b>0 – 7</b><span class="a"><span data-t="Starkhs">Starkhs</span></span></li><li><span class="h"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span><b>6 – 1</b><span class="a"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span></li><li><span class="h"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span><b>7 – 0</b><span class="a"><span data-t="J.NAVARRO">J.NAVARRO</span></span></li><li><span class="h"><span data-t="FC Marrec">FC Marrec</span></span><b>2 – 1</b><span class="a"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span></li></ul></div><div class="jor done"><h3>Jornada 4 <small>05-12-2026</small></h3><ul><li><span class="h"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span><b>7 – 0</b><span class="a"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span></li><li><span class="h"><span data-t="J.NAVARRO">J.NAVARRO</span></span><b>0 – 7</b><span class="a"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span></li><li><span class="h"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span><b>1 – 4</b><span class="a"><span data-t="FC Marrec">FC Marrec</span></span></li><li><span class="h"><span data-t="Starkhs">Starkhs</span></span><b>2 – 1</b><span class="a"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span></li></ul></div><div class="jor"><h3>Jornada 5 <small>12-12-2026</small></h3><ul><li><span class="h"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span><span class="np">—</span><span class="a"><span data-t="FC Marrec">FC Marrec</span></span></li><li><span class="h"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span><span class="np">—</span><span class="a"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span></li><li><span class="h"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span><span class="np">—</span><span class="a"><span data-t="Starkhs">Starkhs</span></span></li><li><span class="h"><span data-t="J.NAVARRO">J.NAVARRO</span></span><span class="np">—</span><span class="a"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span></li></ul></div><div class="jor"><h3>Jornada 6 <small>19-12-2026</small></h3><ul><li><span class="h"><span data-t="FC Marrec">FC Marrec</span></span><span class="np">—</span><span class="a"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span></li><li><span class="h"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span><span class="np">—</span><span class="a"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span></li><li><span class="h"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span><span class="np">—</span><span class="a"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span></li><li><span class="h"><span data-t="Starkhs">Starkhs</span></span><span class="np">—</span><span class="a"><span data-t="J.NAVARRO">J.NAVARRO</span></span></li></ul></div><div class="jor"><h3>Jornada 7 <small>26-12-2026</small></h3><ul><li><span class="h"><span data-t="J.NAVARRO">J.NAVARRO</span></span><span class="np">—</span><span class="a"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span></li><li><span class="h"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span><span class="np">—</span><span class="a"><span data-t="Starkhs">Starkhs</span></span></li><li><span class="h"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span><span class="np">—</span><span class="a"><span data-t="FC Marrec">FC Marrec</span></span></li><li><span class="h"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span><span class="np">—</span><span class="a"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span></li></ul></div><div class="jor"><h3>Jornada 8 <small>02-01-2027</small></h3><ul><li><span class="h"><span data-t="FC Marrec">FC Marrec</span></span><span class="np">—</span><span class="a"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span></li><li><span class="h"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span><span class="np">—</span><span class="a"><span data-t="J.NAVARRO">J.NAVARRO</span></span></li><li><span class="h"><span data-t="Starkhs">Starkhs</span></span><span class="np">—</span><span class="a"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span></li><li><span class="h"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span><span class="np">—</span><span class="a"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span></li></ul></div><div class="jor"><h3>Jornada 9 <small>09-01-2027</small></h3><ul><li><span class="h"><span data-t="J.NAVARRO">J.NAVARRO</span></span><span class="np">—</span><span class="a"><span data-t="Starkhs">Starkhs</span></span></li><li><span class="h"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span><span class="np">—</span><span class="a"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span></li><li><span class="h"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span><span class="np">—</span><span class="a"><span data-t="FC Marrec">FC Marrec</span></span></li><li><span class="h"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span><span class="np">—</span><span class="a"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span></li></ul></div><div class="jor"><h3>Jornada 10 <small>16-01-2027</small></h3><ul><li><span class="h"><span data-t="Starkhs">Starkhs</span></span><span class="np">—</span><span class="a"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span></li><li><span class="h"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span><span class="np">—</span><span class="a"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span></li><li><span class="h"><span data-t="FC Marrec">FC Marrec</span></span><span class="np">—</span><span class="a"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span></li><li><span class="h"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span><span class="np">—</span><span class="a"><span data-t="J.NAVARRO">J.NAVARRO</span></span></li></ul></div><div class="jor"><h3>Jornada 11 <small>23-01-2027</small></h3><ul><li><span class="h"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span><span class="np">—</span><span class="a"><span data-t="Starkhs">Starkhs</span></span></li><li><span class="h"><span data-t="FC Marrec">FC Marrec</span></span><span class="np">—</span><span class="a"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span></li><li><span class="h"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span><span class="np">—</span><span class="a"><span data-t="J.NAVARRO">J.NAVARRO</span></span></li><li><span class="h"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span><span class="np">—</span><span class="a"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span></li></ul></div><div class="jor"><h3>Jornada 12 <small>30-01-2027</small></h3><ul><li><span class="h"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span><span class="np">—</span><span class="a"><span data-t="FC Marrec">FC Marrec</span></span></li><li><span class="h"><span data-t="J.NAVARRO">J.NAVARRO</span></span><span class="np">—</span><span class="a"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span></li><li><span class="h"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span><span class="np">—</span><span class="a"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span></li><li><span class="h"><span data-t="Starkhs">Starkhs</span></span><span class="np">—</span><span class="a"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span></li></ul></div><div class="jor"><h3>Jornada 13 <small>06-02-2027</small></h3><ul><li><span class="h"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span><span class="np">—</span><span class="a"><span data-t="Starkhs">Starkhs</span></span></li><li><span class="h"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span><span class="np">—</span><span class="a"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span></li><li><span class="h"><span data-t="FC Marrec">FC Marrec</span></span><span class="np">—</span><span class="a"><span data-t="J.NAVARRO">J.NAVARRO</span></span></li><li><span class="h"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span><span class="np">—</span><span class="a"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span></li></ul></div><div class="jor"><h3>Jornada 14 <small>13-02-2027</small></h3><ul><li><span class="h"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span><span class="np">—</span><span class="a"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span></li><li><span class="h"><span data-t="J.NAVARRO">J.NAVARRO</span></span><span class="np">—</span><span class="a"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span></li><li><span class="h"><span data-t="Starkhs">Starkhs</span></span><span class="np">—</span><span class="a"><span data-t="FC Marrec">FC Marrec</span></span></li><li><span class="h"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span><span class="np">—</span><span class="a"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span></li></ul></div></div></section>
+<body>
+<div id="chart-tooltip" role="tooltip"></div>
+<main>
+  <header aria-labelledby="title" class="card" data-artifact-component="hero" tabindex="0">
+    <div class="hero-content">
+      <div class="hero-brand">
+        <img class="hero-logo" src="https://raw.githubusercontent.com/rapidonyar/marrec/main/favicon.png" alt="Escut FC Marrec"/>
+        <div>
+          <div class="kicker">Grup III.10 · Seguiment per jornada</div>
+          <h1 id="title">Marrec | Estadístiques</h1>
+        </div>
+      </div>
+      <p>Analitza l'evolució tàctica, compara els valors de HatStats i PStats i segueix la classificació jornada a jornada.</p>
+      <div id="status" role="status">Les dades es carreguen des del llibre d’Excel.</div>
+      <noscript><p>Si el canvas no s’executa, pots consultar les estadístiques als fulls de cada jornada.</p></noscript>
+    </div>
+  </header>
+
+  <section aria-labelledby="cl-t" class="card scroll">
+    <div class="sec-head">
+      <h2 id="cl-t">🏆 Classificació · Després de 4 jornades</h2>
+      <p>Selecciona equips als filtres per ressaltar-los a la taula i al calendari</p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" style="text-align:center">Pos.</th>
+          <th scope="col">Equip</th>
+          <th scope="col">PJ</th>
+          <th scope="col">PG</th>
+          <th scope="col">PE</th>
+          <th scope="col">PP</th>
+          <th scope="col">GF</th>
+          <th scope="col">GC</th>
+          <th scope="col">DG</th>
+          <th scope="col">Punts</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="pos-badge pos-1">1</span></td><td><span data-t="FC Marrec">FC Marrec</span></td><td>4</td><td>4</td><td>0</td><td>0</td><td>16</td><td>2</td><td class="dg-pos">+14</td><th scope="row" class="pts-cell" style="text-align:right">12</th></tr>
+        <tr><td><span class="pos-badge pos-2">2</span></td><td><span data-t="Pana Futbol Club">Pana Futbol Club</span></td><td>4</td><td>3</td><td>1</td><td>0</td><td>17</td><td>3</td><td class="dg-pos">+14</td><th scope="row" class="pts-cell" style="text-align:right">10</th></tr>
+        <tr><td><span class="pos-badge pos-3">3</span></td><td><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></td><td>4</td><td>2</td><td>1</td><td>1</td><td>11</td><td>4</td><td class="dg-pos">+7</td><th scope="row" class="pts-cell" style="text-align:right">7</th></tr>
+        <tr><td><span class="pos-badge">4</span></td><td><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></td><td>4</td><td>2</td><td>0</td><td>2</td><td>15</td><td>5</td><td class="dg-pos">+10</td><th scope="row" class="pts-cell" style="text-align:right">6</th></tr>
+        <tr><td><span class="pos-badge">5</span></td><td><span data-t="Starkhs">Starkhs</span></td><td>4</td><td>2</td><td>0</td><td>2</td><td>10</td><td>8</td><td class="dg-pos">+2</td><th scope="row" class="pts-cell" style="text-align:right">6</th></tr>
+        <tr><td><span class="pos-badge">6</span></td><td><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></td><td>4</td><td>1</td><td>0</td><td>3</td><td>6</td><td>13</td><td class="dg-neg">-7</td><th scope="row" class="pts-cell" style="text-align:right">3</th></tr>
+        <tr><td><span class="pos-badge">7</span></td><td><span data-t="J.NAVARRO">J.NAVARRO</span></td><td>4</td><td>1</td><td>0</td><td>3</td><td>4</td><td>22</td><td class="dg-neg">-18</td><th scope="row" class="pts-cell" style="text-align:right">3</th></tr>
+        <tr><td><span class="pos-badge">8</span></td><td><span data-t="Keltoi Vigo">Keltoi Vigo</span></td><td>4</td><td>0</td><td>0</td><td>4</td><td>2</td><td>24</td><td class="dg-neg">-22</td><th scope="row" class="pts-cell" style="text-align:right">0</th></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-label="Controls de visualització" class="card controls" data-artifact-component="filters" hidden id="filters" tabindex="0">
+    <fieldset>
+      <legend>Equips a comparar</legend>
+      <div class="filter-header">
+        <p style="margin:0;font-size:0.84rem">Selecciona un equip per veure el desglossament o diversos per comparar-los:</p>
+        <div class="quick-btns">
+          <button type="button" class="btn-mini" id="btn-marrec">Només FC Marrec</button>
+          <button type="button" class="btn-mini" id="btn-all">Tots els equips</button>
+        </div>
+      </div>
+      <div class="team-options" id="teams"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Mètriques de rendiment</legend>
+      <div class="metric-options">
+        <label><input checked type="checkbox" value="0"/> Hatstats</label>
+        <label><input checked type="checkbox" value="1"/> PStats</label>
+        <label><input checked type="checkbox" value="2"/> Defensa Hatstats</label>
+        <label><input checked type="checkbox" value="3"/> Mig camp Hatstats</label>
+        <label><input checked type="checkbox" value="4"/> Atac Hatstats</label>
+      </div>
+    </fieldset>
+  </section>
+
+  <section aria-labelledby="plot-title" class="card" data-artifact-component="chart" hidden id="plot" tabindex="0">
+    <div class="sec-head">
+      <h2 id="plot-title">📈 Comparació per jornada</h2>
+    </div>
+    <ul aria-label="Llegenda de les línies" class="legend" hidden id="legend"></ul>
+    <p id="plot-note">Comparació dels valors registrats per jornada.</p>
+    <svg aria-describedby="plot-note" aria-labelledby="plot-title" class="trend" id="trend" role="img"></svg>
+  </section>
+
+  <section aria-labelledby="plot-title-p" class="card" data-artifact-component="chart" hidden id="plot-p" tabindex="0">
+    <div class="sec-head">
+      <h2 id="plot-title-p">📊 Comparació PStats per jornada</h2>
+    </div>
+    <ul aria-label="Llegenda de les línies" class="legend" hidden id="legend-p"></ul>
+    <p id="plot-note-p">Comparació dels valors registrats per jornada.</p>
+    <svg aria-describedby="plot-note-p" aria-labelledby="plot-title-p" class="trend" id="trend-p" role="img"></svg>
+  </section>
+
+  <div hidden id="compare"></div>
+
+  <section aria-labelledby="averages-title" class="card scroll" hidden id="averages">
+    <div class="sec-head">
+      <h2 id="averages-title">⚖️ Mitjanes de HatStats i PStats per equip</h2>
+      <p>Mitjana aritmètica de les jornades amb dades de cada equip seleccionat</p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Equip</th>
+          <th scope="col">Jornades</th>
+          <th scope="col">HatStats (mitjana)</th>
+          <th scope="col">PStats (mitjana)</th>
+        </tr>
+      </thead>
+      <tbody id="averages-body"></tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="detail-title" class="card scroll" data-artifact-component="table" hidden id="detail" tabindex="0">
+    <div class="sec-head">
+      <h2 id="detail-title">📋 Detall per partit</h2>
+    </div>
+    <table>
+      <caption>El guió indica que no hi ha cap valor registrat.</caption>
+      <thead id="thead">
+        <tr>
+          <th scope="col">Jornada</th>
+          <th scope="col">Partit</th>
+          <th scope="col">Hatstats</th>
+          <th scope="col">PStats</th>
+          <th scope="col">Defensa</th>
+          <th scope="col">Mig Camp</th>
+          <th scope="col">Atac</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <p hidden id="empty">No hi ha jornades amb dades per mostrar.</p>
+  </section>
+
+  <section aria-labelledby="ca-t" class="card">
+    <div class="sec-head">
+      <h2 id="ca-t">📅 Calendari i resultats</h2>
+      <p>Temporada regular · 14 jornades</p>
+    </div>
+    <div class="cal">
+      <div class="jor done"><h3>Jornada 1 <small>14-11-2026</small></h3><ul><li><span class="h"><span data-t="FC Marrec">FC Marrec</span></span><b>4 – 0</b><span class="a"><span data-t="Starkhs">Starkhs</span></span></li><li><span class="h"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span><b>3 – 1</b><span class="a"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span></li><li><span class="h"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span><b>1 – 2</b><span class="a"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span></li><li><span class="h"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span><b>2 – 4</b><span class="a"><span data-t="J.NAVARRO">J.NAVARRO</span></span></li></ul></div>
+      <div class="jor done"><h3>Jornada 2 <small>21-11-2026</small></h3><ul><li><span class="h"><span data-t="J.NAVARRO">J.NAVARRO</span></span><b>0 – 6</b><span class="a"><span data-t="FC Marrec">FC Marrec</span></span></li><li><span class="h"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span><b>6 – 0</b><span class="a"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span></li><li><span class="h"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span><b>1 – 1</b><span class="a"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span></li><li><span class="h"><span data-t="Starkhs">Starkhs</span></span><b>1 – 3</b><span class="a"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span></li></ul></div>
+      <div class="jor done"><h3>Jornada 3 <small>28-11-2026</small></h3><ul><li><span class="h"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span><b>0 – 7</b><span class="a"><span data-t="Starkhs">Starkhs</span></span></li><li><span class="h"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span><b>6 – 1</b><span class="a"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span></li><li><span class="h"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span><b>7 – 0</b><span class="a"><span data-t="J.NAVARRO">J.NAVARRO</span></span></li><li><span class="h"><span data-t="FC Marrec">FC Marrec</span></span><b>2 – 1</b><span class="a"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span></li></ul></div>
+      <div class="jor done"><h3>Jornada 4 <small>05-12-2026</small></h3><ul><li><span class="h"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span><b>7 – 0</b><span class="a"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span></li><li><span class="h"><span data-t="J.NAVARRO">J.NAVARRO</span></span><b>0 – 7</b><span class="a"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span></li><li><span class="h"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span><b>1 – 4</b><span class="a"><span data-t="FC Marrec">FC Marrec</span></span></li><li><span class="h"><span data-t="Starkhs">Starkhs</span></span><b>2 – 1</b><span class="a"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span></li></ul></div>
+      <div class="jor"><h3>Jornada 5 <small>12-12-2026</small></h3><ul><li><span class="h"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span><span class="np">—</span><span class="a"><span data-t="FC Marrec">FC Marrec</span></span></li><li><span class="h"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span><span class="np">—</span><span class="a"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span></li><li><span class="h"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span><span class="np">—</span><span class="a"><span data-t="Starkhs">Starkhs</span></span></li><li><span class="h"><span data-t="J.NAVARRO">J.NAVARRO</span></span><span class="np">—</span><span class="a"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span></li></ul></div>
+      <div class="jor"><h3>Jornada 6 <small>19-12-2026</small></h3><ul><li><span class="h"><span data-t="FC Marrec">FC Marrec</span></span><span class="np">—</span><span class="a"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span></li><li><span class="h"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span><span class="np">—</span><span class="a"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span></li><li><span class="h"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span><span class="np">—</span><span class="a"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span></li><li><span class="h"><span data-t="Starkhs">Starkhs</span></span><span class="np">—</span><span class="a"><span data-t="J.NAVARRO">J.NAVARRO</span></span></li></ul></div>
+      <div class="jor"><h3>Jornada 7 <small>26-12-2026</small></h3><ul><li><span class="h"><span data-t="J.NAVARRO">J.NAVARRO</span></span><span class="np">—</span><span class="a"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span></li><li><span class="h"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span><span class="np">—</span><span class="a"><span data-t="Starkhs">Starkhs</span></span></li><li><span class="h"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span><span class="np">—</span><span class="a"><span data-t="FC Marrec">FC Marrec</span></span></li><li><span class="h"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span><span class="np">—</span><span class="a"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span></li></ul></div>
+      <div class="jor"><h3>Jornada 8 <small>02-01-2027</small></h3><ul><li><span class="h"><span data-t="FC Marrec">FC Marrec</span></span><span class="np">—</span><span class="a"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span></li><li><span class="h"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span><span class="np">—</span><span class="a"><span data-t="J.NAVARRO">J.NAVARRO</span></span></li><li><span class="h"><span data-t="Starkhs">Starkhs</span></span><span class="np">—</span><span class="a"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span></li><li><span class="h"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span><span class="np">—</span><span class="a"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span></li></ul></div>
+      <div class="jor"><h3>Jornada 9 <small>09-01-2027</small></h3><ul><li><span class="h"><span data-t="J.NAVARRO">J.NAVARRO</span></span><span class="np">—</span><span class="a"><span data-t="Starkhs">Starkhs</span></span></li><li><span class="h"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span><span class="np">—</span><span class="a"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span></li><li><span class="h"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span><span class="np">—</span><span class="a"><span data-t="FC Marrec">FC Marrec</span></span></li><li><span class="h"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span><span class="np">—</span><span class="a"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span></li></ul></div>
+      <div class="jor"><h3>Jornada 10 <small>16-01-2027</small></h3><ul><li><span class="h"><span data-t="Starkhs">Starkhs</span></span><span class="np">—</span><span class="a"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span></li><li><span class="h"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span><span class="np">—</span><span class="a"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span></li><li><span class="h"><span data-t="FC Marrec">FC Marrec</span></span><span class="np">—</span><span class="a"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span></li><li><span class="h"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span><span class="np">—</span><span class="a"><span data-t="J.NAVARRO">J.NAVARRO</span></span></li></ul></div>
+      <div class="jor"><h3>Jornada 11 <small>23-01-2027</small></h3><ul><li><span class="h"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span><span class="np">—</span><span class="a"><span data-t="Starkhs">Starkhs</span></span></li><li><span class="h"><span data-t="FC Marrec">FC Marrec</span></span><span class="np">—</span><span class="a"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span></li><li><span class="h"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span><span class="np">—</span><span class="a"><span data-t="J.NAVARRO">J.NAVARRO</span></span></li><li><span class="h"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span><span class="np">—</span><span class="a"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span></li></ul></div>
+      <div class="jor"><h3>Jornada 12 <small>30-01-2027</small></h3><ul><li><span class="h"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span><span class="np">—</span><span class="a"><span data-t="FC Marrec">FC Marrec</span></span></li><li><span class="h"><span data-t="J.NAVARRO">J.NAVARRO</span></span><span class="np">—</span><span class="a"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span></li><li><span class="h"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span><span class="np">—</span><span class="a"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span></li><li><span class="h"><span data-t="Starkhs">Starkhs</span></span><span class="np">—</span><span class="a"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span></li></ul></div>
+      <div class="jor"><h3>Jornada 13 <small>06-02-2027</small></h3><ul><li><span class="h"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span><span class="np">—</span><span class="a"><span data-t="Starkhs">Starkhs</span></span></li><li><span class="h"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span><span class="np">—</span><span class="a"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span></li><li><span class="h"><span data-t="FC Marrec">FC Marrec</span></span><span class="np">—</span><span class="a"><span data-t="J.NAVARRO">J.NAVARRO</span></span></li><li><span class="h"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span><span class="np">—</span><span class="a"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span></li></ul></div>
+      <div class="jor"><h3>Jornada 14 <small>13-02-2027</small></h3><ul><li><span class="h"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span><span class="np">—</span><span class="a"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span></li><li><span class="h"><span data-t="J.NAVARRO">J.NAVARRO</span></span><span class="np">—</span><span class="a"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span></li><li><span class="h"><span data-t="Starkhs">Starkhs</span></span><span class="np">—</span><span class="a"><span data-t="FC Marrec">FC Marrec</span></span></li><li><span class="h"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span><span class="np">—</span><span class="a"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span></li></ul></div>
+    </div>
+  </section>
 </main>
+
 <script>
 const DADES={"jornada1": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\"], [\"FC Marrec\", 773670, 773711780, 12.0, 16.5, 16.25, 17.25, 15.0, 12.25, 13.75, 481.0, 51.022, 191.0, 135.0, 155.0], [\"Starkhs\", 1590474, 773711780, 4.5, 16.0, 15.5, 18.5, 5.5, 9.75, 10.25, 329.0, 30.884, 191.0, 45.0, 93.0], [\"Pana Futbol Club\", 1592319, 773711782, 11.5, 13.25, 12.0, 8.0, 16.25, 18.5, 10.75, 426.0, 47.834, 124.0, 129.0, 173.0], [\"Neymar & Friends\", 310336, 773711782, 5.75, 15.0, 16.25, 14.75, 7.25, 17.5, 7.25, 354.0, 35.682, 175.0, 60.0, 119.0], [\"Andamiajes Galocha FC\", 124291, 773711783, 10.25, 11.0, 7.75, 11.75, 17.75, 11.5, 17.25, 404.0, 43.922, 113.0, 114.0, 177.0], [\"Quatretonda C. F.\", 1461669, 773711783, 9.5, 19.5, 23.75, 20.0, 4.25, 2.75, 4.5, 386.0, 38.036, 244.0, 105.0, 37.0], [\"Keltoi Vigo\", 1583433, 773711788, 4.0, 6.25, 4.5, 3.0, 3.0, 3.25, 4.75, 120.0, 13.026, 46.0, 39.0, 35.0], [\"J.NAVARRO\", 1365691, 773711788, 3.5, 5.0, 6.5, 5.0, 3.0, 5.5, 3.0, 127.0, 13.488, 57.0, 33.0, 37.0]]", "jornada2": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\"], [\"J.NAVARRO\", 1365691, 773711781, 4.5, 4.5, 5.5, 4.0, 3.25, 6.0, 3.25, 133.0, 15.028, 47.0, 45.0, 41.0], [\"FC Marrec\", 773670, 773711781, 7.75, 10.25, 13.75, 12.5, 11.75, 8.0, 10.75, 334.0, 34.842, 137.0, 84.0, 113.0], [\"Neymar & Friends\", 310336, 773711784, 8.5, 10.5, 12.75, 10.25, 5.75, 12.5, 6.25, 307.0, 33.614, 125.0, 93.0, 89.0], [\"Keltoi Vigo\", 1583433, 773711784, 5.25, 4.75, 6.25, 4.25, 3.75, 4.0, 4.75, 147.0, 16.548, 52.0, 54.0, 41.0], [\"Quatretonda C. F.\", 1461669, 773711785, 13.5, 19.75, 23.75, 19.75, 4.75, 2.75, 4.5, 436.0, 45.588, 244.0, 153.0, 39.0], [\"Pana Futbol Club\", 1592319, 773711785, 14.0, 8.5, 10.5, 11.0, 10.5, 16.75, 17.5, 440.0, 50.932, 111.0, 159.0, 170.0], [\"Starkhs\", 1590474, 773711787, 6.25, 18.5, 14.0, 17.25, 9.5, 9.0, 6.0, 345.0, 33.426, 190.0, 66.0, 89.0], [\"Andamiajes Galocha FC\", 124291, 773711787, 10.25, 11.5, 11.5, 12.75, 14.5, 11.25, 13.25, 395.0, 42.726, 134.0, 114.0, 147.0]]", "jornada3": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\"], [\"Keltoi Vigo\", 1583433, 773711786, 5.0, 5.5, 5.0, 3.25, 4.25, 3.0, 4.75, 136.0, 15.262, 46.0, 51.0, 39.0], [\"Starkhs\", 1590474, 773711786, 7.0, 14.75, 18.5, 15.0, 7.25, 8.75, 5.5, 336.0, 33.622, 184.0, 75.0, 77.0], [\"Pana Futbol Club\", 1592319, 773711789, 13.75, 14.25, 14.5, 14.5, 11.75, 12.25, 12.0, 455.0, 50.386, 164.0, 156.0, 135.0], [\"Andamiajes Galocha FC\", 124291, 773711789, 8.0, 10.75, 12.0, 11.5, 9.5, 9.25, 10.5, 323.0, 34.234, 128.0, 87.0, 108.0], [\"Neymar & Friends\", 310336, 773711790, 8.75, 13.0, 15.75, 12.0, 6.0, 12.5, 6.0, 339.0, 36.252, 154.0, 96.0, 89.0], [\"J.NAVARRO\", 1365691, 773711790, 3.75, 6.0, 6.25, 4.75, 3.5, 6.0, 3.25, 137.0, 14.602, 59.0, 36.0, 42.0], [\"FC Marrec\", 773670, 773711791, 15.75, 9.5, 10.0, 12.5, 18.0, 14.0, 23.5, 512.0, 58.412, 119.0, 180.0, 213.0], [\"Quatretonda C. F.\", 1461669, 773711791, 11.5, 21.0, 24.0, 24.75, 4.25, 3.0, 4.75, 438.0, 43.678, 270.0, 129.0, 39.0]]", "jornada4": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\"], [\"Quatretonda C. F.\", 1461669, 773711792, 11.0, 17.75, 18.5, 18.0, 5.25, 3.0, 7.0, 383.0, 39.43, 208.0, 123.0, 52.0], [\"Keltoi Vigo\", 1583433, 773711792, 3.75, 4.0, 5.75, 5.0, 4.5, 3.0, 3.0, 119.0, 12.716, 50.0, 36.0, 33.0], [\"J.NAVARRO\", 1365691, 773711793, 5.0, 6.25, 7.25, 5.5, 3.5, 6.25, 3.25, 161.0, 17.646, 67.0, 51.0, 43.0], [\"Pana Futbol Club\", 1592319, 773711793, 8.5, 11.5, 10.25, 12.5, 13.25, 9.5, 11.25, 348.0, 36.856, 128.0, 93.0, 127.0], [\"Andamiajes Galocha FC\", 124291, 773711794, 11.0, 11.5, 11.25, 12.0, 11.75, 9.5, 15.25, 390.0, 42.636, 130.0, 123.0, 137.0], [\"FC Marrec\", 773670, 773711794, 12.5, 18.5, 18.0, 17.0, 12.5, 12.25, 11.25, 481.0, 51.1, 205.0, 141.0, 135.0], [\"Starkhs\", 1590474, 773711795, 6.25, 15.25, 15.75, 15.0, 9.25, 9.75, 7.0, 336.0, 33.262, 175.0, 66.0, 95.0], [\"Neymar & Friends\", 310336, 773711795, 6.25, 14.25, 15.75, 14.25, 8.25, 19.75, 8.0, 369.0, 37.92, 168.0, 66.0, 135.0]]"};
 window.getDataBindingValue=k=>Promise.resolve(DADES[k]);
 </script>
+
 <script>
 const RESULTATS_PARTITS={"773711780": {"home": "FC Marrec", "away": "Starkhs", "score": "4 - 0"}, "773711782": {"home": "Pana Futbol Club", "away": "Neymar & Friends", "score": "3 - 1"}, "773711783": {"home": "Andamiajes Galocha FC", "away": "Quatretonda C. F.", "score": "1 - 2"}, "773711788": {"home": "Keltoi Vigo", "away": "J.NAVARRO", "score": "2 - 4"}, "773711781": {"home": "J.NAVARRO", "away": "FC Marrec", "score": "0 - 6"}, "773711784": {"home": "Neymar & Friends", "away": "Keltoi Vigo", "score": "6 - 0"}, "773711785": {"home": "Quatretonda C. F.", "away": "Pana Futbol Club", "score": "1 - 1"}, "773711787": {"home": "Starkhs", "away": "Andamiajes Galocha FC", "score": "1 - 3"}, "773711786": {"home": "Keltoi Vigo", "away": "Starkhs", "score": "0 - 7"}, "773711789": {"home": "Pana Futbol Club", "away": "Andamiajes Galocha FC", "score": "6 - 1"}, "773711790": {"home": "Neymar & Friends", "away": "J.NAVARRO", "score": "7 - 0"}, "773711791": {"home": "FC Marrec", "away": "Quatretonda C. F.", "score": "2 - 1"}, "773711792": {"home": "Quatretonda C. F.", "away": "Keltoi Vigo", "score": "7 - 0"}, "773711793": {"home": "J.NAVARRO", "away": "Pana Futbol Club", "score": "0 - 7"}, "773711794": {"home": "Andamiajes Galocha FC", "away": "FC Marrec", "score": "1 - 4"}, "773711795": {"home": "Starkhs", "away": "Neymar & Friends", "score": "2 - 1"}};
 (() => {
@@ -60,9 +670,11 @@ const sources=new Map([
 const datasets=new Map(), tickets=new Map();
 const collator=new Intl.Collator('ca-ES');
 let rows=[], clubOptions=[], chosen=new Set(), initialized=false, charts=[];
-const palette=['#00665f','#24529b','#9a420e','#78378a','#a52e47','#3c5a17','#3d4c73','#612b16'];
+const palette=['#047857','#1d4ed8','#c2410c','#7e22ce','#be123c','#4d7c0f','#3730a3','#92400e'];
 const dashes=['none','8 3','3 3','10 3 2 3','6 2 2 2','2 2','12 4','5 3 1 3'];
+
 function fallback(message){el('status').textContent=message;charts=[];for(const id of ['filters','plot','plot-p','compare','averages','detail'])el(id).hidden=true;}
+
 function comparisonPanel(suffix){
   const panel=el('plot').cloneNode(true);
   panel.id='plot'+suffix;
@@ -73,6 +685,7 @@ function comparisonPanel(suffix){
   svg.setAttribute('aria-describedby','plot-note'+suffix);
   return panel;
 }
+
 function render(){
   const keys=active(), clubs=clubOptions.filter(([id])=>chosen.has(id)), multi=clubs.length>1;
   const rounds=[...datasets.values()].filter(Boolean).sort((a,b)=>a.round-b.round);
@@ -97,7 +710,7 @@ function render(){
   const show=all.checked&&keys.length?detail:seen;
   el('title').textContent=multi?'Comparació d’equips':clubs.length?`Estadístiques: ${clubs[0][1]}`:'Marrec | Estadístiques';
   const missing=[...datasets.values()].filter(x=>x===null).length;
-  el('status').textContent=(!clubs.length?'Marca com a mínim un equip.':!keys.length?'Marca com a mínim una mètrica per veure’n les dades.':`${multi?`${clubs.length} equips seleccionats. `:''}Jornades amb dades per a la selecció: ${new Set(seen.map(r=>r.round)).size} de ${rounds.length}.`)+(missing?` No s’han pogut carregar ${missing} jornades.`:'');
+  el('status').textContent=(!clubs.length?'Marca com a mínim un equip.':!keys.length?'Marca com a mínim una mètrica per veure’n les dades.':`${multi?`${clubs.length} equips seleccionats · `:''}${new Set(seen.map(r=>r.round)).size} de ${rounds.length} jornades amb dades`)+(missing?` (${missing} sense carregar)`:'');
   const compare=el('compare');compare.hidden=!multi||!keys.length;
   const wanted=multi?keys.map(k=>'plot-c'+k):[];
   if(Array.from(compare.children,c=>c.id).join()!==wanted.join())compare.replaceChildren(...wanted.map(id=>comparisonPanel(id.slice(4))));
@@ -107,15 +720,16 @@ function render(){
     if(!el('plot'+suffix).hidden)charts.push({suffix,keys:selected,byClub,multi:false});
   }
   if(multi)for(const key of keys){const suffix='-c'+key;el('plot'+suffix).hidden=false;charts.push({suffix,keys:[key],byClub,multi:true});}
-  for(const chart of charts){const {suffix,keys:selected}=chart;el('plot-title'+suffix).textContent=(selected.length===1?names[selected[0]]:'Hatstats i desglossament')+' per jornada';draw(chart);}
+  for(const chart of charts){const {suffix,keys:selected}=chart;el('plot-title'+suffix).textContent=(selected.length===1?'📊 '+names[selected[0]]:'📈 Hatstats i desglossament')+' per jornada';draw(chart);}
   const thead=el('thead'), tbody=el('tbody');thead.replaceChildren();tbody.replaceChildren();
   const tr=add(thead,'tr');['Jornada',...(multi?['Equip']:[]),'Partit',...keys.map(i=>names[i])].forEach(label=>{add(tr,'th',label).scope='col';});
-  for(const r of show){const row=add(tbody,'tr');add(row,'th',r.round).scope='row';if(multi){const clubCell=add(row,'td');add(clubCell,'span',r.club).dataset.t=r.club;}const result=RESULTATS_PARTITS[r.matchId];const match=add(row,'td');match.style.textAlign='left';if(result){add(match,'span',result.home).dataset.t=result.home;match.append(` ${result.score} `);add(match,'span',result.away).dataset.t=result.away;}else if(r.match){r.match.split(' – ').forEach((name,i)=>{if(i)match.append(' – ');add(match,'span',name).dataset.t=name;});}else match.textContent='—';keys.forEach(i=>add(row,'td',fmt(r.values[i],i)));}
+  for(const r of show){const row=add(tbody,'tr');add(row,'th',r.round).scope='row';if(multi){const clubCell=add(row,'td');add(clubCell,'span',r.club).dataset.t=r.club;}const result=RESULTATS_PARTITS[r.matchId];const match=add(row,'td');match.style.textAlign='left';if(result){add(match,'span',result.home).dataset.t=result.home;match.append(' ');const sc=add(match,'strong',result.score);sc.style.fontWeight='700';match.append(' ');add(match,'span',result.away).dataset.t=result.away;}else if(r.match){r.match.split(' – ').forEach((name,i)=>{if(i)match.append(' – ');add(match,'span',name).dataset.t=name;});}else match.textContent='—';keys.forEach(i=>add(row,'td',fmt(r.values[i],i)));}
   if(multi)tr.children[2].style.textAlign='left';
   el('empty').hidden=show.length>0;
   el('detail').hidden=!clubs.length||!keys.length;
   filters.hidden=false;
 }
+
 function draw({suffix,keys,byClub,multi}){
   const k=keys[0], svg=el('trend'+suffix), joint=multi||keys.length>1;
   const series=byClub.flatMap(({name,slot,data:clubRows})=>keys.map(key=>{const data=clubRows.map((r,i)=>({r,i,v:r.values[key]}));return {key,data,points:data.filter(q=>q.v!==null),style:multi?'club':({2:'defense',3:'mid',4:'attack'}[key]||''),label:multi?name:names[key],color:palette[slot%palette.length],dash:dashes[slot%dashes.length]};}));
@@ -125,13 +739,13 @@ function draw({suffix,keys,byClub,multi}){
   if(joint)for(const a of series){const item=add(legend,'li',a.label+(a.points.length?'':' (sense dades)'));item.className=a.style;if(multi){item.style.setProperty('--club',a.color);item.style.setProperty('--line',a.dash==='none'?'solid':a.dash==='3 3'?'dotted':'dashed');}}
   if(!points.length){el('plot-note'+suffix).textContent='Encara no hi ha valors registrats per a la selecció.';return;}
   const stride=Math.max(1,Math.ceil(points.length/2000));
-  el('plot-note'+suffix).textContent=`${nf.format(count)} jornades amb dades. ${stride>1?'El gràfic mostra una selecció a intervals regulars; la taula inclou tots els valors.':'La línia de cada mètrica s’interromp quan falta un valor; la taula mostra els valors exactes.'}`;
-  const {width}=svg.getBoundingClientRect();const w=Math.max(180,width||el('plot'+suffix).clientWidth-50), h=234;
+  el('plot-note'+suffix).textContent=`${nf.format(count)} jornades amb dades. Passa el cursor sobre els punts per veure el valor exacte.`;
+  const {width}=svg.getBoundingClientRect();const w=Math.max(180,width||el('plot'+suffix).clientWidth-50), h=250;
   svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
   let lo=Infinity,hi=-Infinity;for(const q of points){lo=Math.min(lo,q.v);hi=Math.max(hi,q.v);}
   const span=hi-lo||Math.max(Math.abs(hi)*.08,1);lo-=span*.16;hi+=span*.16;
   const ticks=Array.from({length:5},(_,i)=>lo+(hi-lo)*i/4);
-  const l=Math.min(w*.38,Math.max(46,...ticks.map(v=>fmt(v,k).length*8+9))), r=w-20, top=15, bottom=199;
+  const l=Math.min(w*.38,Math.max(46,...ticks.map(v=>fmt(v,k).length*8+9))), r=w-20, top=18, bottom=212;
   let start=rows.length-1,end=0;for(const q of points){start=Math.min(start,q.i);end=Math.max(end,q.i);}
   if(all.checked){start=0;end=rows.length-1;}
   const x=i=>start===end?(l+r)/2:l+(r-l)*(i-start)/(end-start);
@@ -143,17 +757,26 @@ function draw({suffix,keys,byClub,multi}){
     let d='',prev=-Infinity;
     for(const q of plotted){const connected=prev+1===q.i||(stride>1&&Number.isFinite(prev)&&a.data.slice(prev+1,q.i).every(b=>b.v!==null));d+=`${connected?'L':'M'}${x(q.i)},${y(q.v)} `;prev=q.i;}
     if(d){const path=mark('path',{d,class:`series ${a.style}`,'stroke-linejoin':'round','stroke-linecap':'round'});if(multi){path.style.setProperty('--club',a.color);path.style.setProperty('--dash',a.dash);}}
-    for(const q of plotted){const px=x(q.i),py=y(q.v), cls=`point ${a.style}`;const dot=a.style==='defense'?mark('polygon',{points:`${px},${py-5} ${px+5},${py+4} ${px-5},${py+4}`,class:cls}):a.style==='mid'?mark('rect',{x:px-4,y:py-4,width:8,height:8,class:cls}):a.style==='attack'?mark('polygon',{points:`${px},${py-5} ${px+5},${py} ${px},${py+5} ${px-5},${py}`,class:cls}):mark('circle',{cx:px,cy:py,r:4.5,class:cls});if(multi){dot.classList.add('club-point');dot.style.setProperty('--club',a.color);}const label=document.createElementNS('http://www.w3.org/2000/svg','title');label.textContent=`${multi?a.label+' · ':''}${names[a.key]} · ${q.r.round}: ${fmt(q.v,a.key)}`;dot.append(label);}
+    for(const q of plotted){
+      const px=x(q.i),py=y(q.v), cls=`point ${a.style}`;
+      const dot=a.style==='defense'?mark('polygon',{points:`${px},${py-5.5} ${px+5.5},${py+4.5} ${px-5.5},${py+4.5}`,class:cls}):a.style==='mid'?mark('rect',{x:px-4.5,y:py-4.5,width:9,height:9,rx:2,class:cls}):a.style==='attack'?mark('polygon',{points:`${px},${py-5.5} ${px+5.5},${py} ${px},${py+5.5} ${px-5.5},${py}`,class:cls}):mark('circle',{cx:px,cy:py,r:5,class:cls});
+      if(multi){dot.classList.add('club-point');dot.style.setProperty('--club',a.color);}
+      const tipText=`${multi?a.label+' · ':''}${names[a.key]} (${q.r.round}): ${fmt(q.v,a.key)}`;
+      dot.dataset.tip=tipText;
+      const label=document.createElementNS('http://www.w3.org/2000/svg','title');label.textContent=tipText;dot.append(label);
+    }
   }
   const step=Math.max(1,Math.ceil((end-start)/Math.max(1,Math.floor((r-l)/45))));
   const labels=[];for(let i=start;i<=end;i+=step)labels.push(i);
   if(labels.at(-1)!==end){if(x(end)-x(labels.at(-1))<40&&labels.length>1)labels.pop();labels.push(end);}
-  for(const i of labels){const m=rows[i].round.match(/\d+$/);mark('text',{x:x(i),y:224,'text-anchor':'middle'},'J'+(m?m[0]:i+1));}
+  for(const i of labels){const m=rows[i].round.match(/\d+$/);mark('text',{x:x(i),y:238,'text-anchor':'middle'},'J'+(m?m[0]:i+1));}
 }
+
 function redraw(){try{for(const chart of charts)draw(chart);}catch{fallback('No s’ha pogut mostrar el gràfic.');}}
 if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(redraw);observer.observe(el('plot'));observer.observe(el('plot-p'));observer.observe(el('compare'));}
 window.addEventListener('resize',redraw);
 function repaint(){try{render();}catch{fallback('No s’han pogut mostrar les estadístiques.');}}
+
 async function readRound(key){
   const ticket=(tickets.get(key)||0)+1;tickets.set(key,ticket);
   let dataset=null;
@@ -178,6 +801,7 @@ async function readRound(key){
   }catch{dataset=null;}
   if(tickets.get(key)===ticket)datasets.set(key,dataset);
 }
+
 async function refresh(keys){
   await Promise.all(keys.map(readRound));
   const clubs=new Map();
@@ -202,11 +826,52 @@ async function refresh(keys){
   }
   repaint();
 }
+
 filters.addEventListener('change',event=>{const input=event.target;if(teams.contains(input)){if(input.checked)chosen.add(input.value);else chosen.delete(input.value);}repaint();});
+
+// Botons de selecció ràpida
+el('btn-marrec').addEventListener('click', () => {
+  chosen.clear();
+  teams.querySelectorAll('input').forEach(inp => {
+    const isMarrec = norm(inp.nextElementSibling.textContent) === 'fc marrec';
+    inp.checked = isMarrec;
+    if (isMarrec) chosen.add(inp.value);
+  });
+  repaint();
+});
+el('btn-all').addEventListener('click', () => {
+  chosen.clear();
+  teams.querySelectorAll('input').forEach(inp => {
+    inp.checked = true;
+    chosen.add(inp.value);
+  });
+  repaint();
+});
+
+// Tooltip flotant interactiu per als gràfics SVG
+const tooltip = el('chart-tooltip');
+document.addEventListener('pointerover', e => {
+  const pt = e.target.closest('.point');
+  if (pt && pt.dataset.tip) {
+    tooltip.textContent = pt.dataset.tip;
+    tooltip.classList.add('visible');
+  }
+});
+document.addEventListener('pointermove', e => {
+  if (tooltip.classList.contains('visible')) {
+    tooltip.style.left = e.clientX + 'px';
+    tooltip.style.top = e.clientY + 'px';
+  }
+});
+document.addEventListener('pointerout', e => {
+  if (e.target.closest('.point')) tooltip.classList.remove('visible');
+});
+
 window.addEventListener('dataBindingKeyChanged',event=>{const key=event.detail?.key;if(sources.has(key))refresh([key]);});
 refresh([...sources.keys()]);
 })();
 </script>
+
 <script>
 (()=>{const q=s=>document.querySelectorAll(s);
 function sel(){return new Set([...q('#teams input:checked')].map(i=>i.nextElementSibling.textContent));}
@@ -214,8 +879,13 @@ function mark(){const S=sel();
  q('[data-t]').forEach(n=>n.classList.toggle('sel',S.has(n.dataset.t)));
 }
 document.getElementById('filters').addEventListener('change',()=>setTimeout(mark,0));
+document.getElementById('btn-marrec').addEventListener('click',()=>setTimeout(mark,0));
+document.getElementById('btn-all').addEventListener('click',()=>setTimeout(mark,0));
 new MutationObserver(mark).observe(document.getElementById('tbody'),{childList:true});
 new MutationObserver(mark).observe(document.getElementById('averages-body'),{childList:true});
 new MutationObserver(mark).observe(document.getElementById('teams'),{childList:true});
 mark();})();
-</script></body></html>
+</script>
+</body>
+</html>
+```[cite: 2]

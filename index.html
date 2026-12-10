@@ -96,6 +96,34 @@ header.card::after {
 .hero-switch img { width: 32px; height: 32px; object-fit: contain; display: block; }
 .hero-switch:hover { background: rgba(255, 255, 255, 0.26); transform: translateY(-2px); }
 .hero-switch:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+.next-match {
+  display: block;
+  margin-top: 14px;
+  max-width: 100%;
+  padding: 10px 16px;
+  text-align: left;
+  font: inherit;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background .15s ease, border-color .15s ease;
+}
+.next-match:hover { background: rgba(255, 255, 255, 0.2); }
+.next-match:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+.next-match[aria-pressed="true"] { background: rgba(255, 255, 255, 0.26); border-color: #a7f3d0; }
+.next-match .nm-label {
+  display: block;
+  color: #a7f3d0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.next-match .nm-teams { display: block; margin-top: 3px; font-size: 1.02rem; font-weight: 500; }
+.next-match .nm-teams strong { font-weight: 800; }
 .hero-brand {
   display: flex;
   align-items: center;
@@ -513,6 +541,7 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
         </div>
       </div>
       <p>Analitza l'evolució tàctica, compara els valors de HatStats i PStats i segueix la classificació jornada a jornada.</p>
+      <button type="button" class="next-match" id="next-match" data-team="FC Marrec" aria-pressed="false" hidden></button>
       <div id="status" role="status">Les dades es carreguen des del llibre d’Excel.</div>
       <noscript><p>Si el canvas no s’executa, pots consultar les estadístiques als fulls de cada jornada.</p></noscript>
     </div>
@@ -866,6 +895,64 @@ el('btn-all').addEventListener('click', () => {
   });
   repaint();
 });
+
+// Proper partit de l'equip (llegit del calendari de la pàgina); en clicar-lo se seleccionen els dos equips
+const nextBtn = el('next-match');
+let nextPair = null;
+function findNextMatch(team) {
+  const target = norm(team);
+  for (const jor of document.querySelectorAll('.cal .jor')) {
+    for (const li of jor.querySelectorAll('li')) {
+      if (!li.querySelector('.np')) continue;
+      const home = li.querySelector('.h')?.textContent.trim(), away = li.querySelector('.a')?.textContent.trim();
+      if (home && away && (norm(home) === target || norm(away) === target)) {
+        const h3 = jor.querySelector('h3');
+        return { home, away, round: h3.childNodes[0].textContent.trim(), date: h3.querySelector('small')?.textContent.trim() || '' };
+      }
+    }
+  }
+  return null;
+}
+function renderNextMatch() {
+  const m = findNextMatch(nextBtn.dataset.team);
+  nextPair = m ? [m.home, m.away] : null;
+  nextBtn.hidden = !m;
+  if (!m) return;
+  nextBtn.replaceChildren();
+  add(nextBtn, 'span', `Proper partit · ${m.round}${m.date ? ' · ' + m.date : ''}`).className = 'nm-label';
+  const teamsLine = add(nextBtn, 'span');
+  teamsLine.className = 'nm-teams';
+  [m.home, m.away].forEach((name, i) => {
+    if (i) teamsLine.append(' – ');
+    const t = norm(name) === norm(nextBtn.dataset.team) ? add(teamsLine, 'strong', name) : add(teamsLine, 'span', name);
+    return t;
+  });
+  const label = `Proper partit, ${m.round}: ${m.home} contra ${m.away}. Clica per seleccionar els dos equips.`;
+  nextBtn.title = 'Clica per seleccionar els dos equips';
+  nextBtn.setAttribute('aria-label', label);
+}
+function syncNextMatch() {
+  if (!nextPair) return;
+  const sel = [...chosen].map(id => clubOptions.find(c => c[0] === id)?.[1]).filter(Boolean).map(norm).sort().join('|');
+  nextBtn.setAttribute('aria-pressed', String(sel === nextPair.map(norm).sort().join('|')));
+}
+nextBtn.addEventListener('click', () => {
+  if (!nextPair) return;
+  const want = new Set(nextPair.map(norm));
+  const inputs = teams.querySelectorAll('input');
+  if (!inputs.length) return;
+  chosen.clear();
+  inputs.forEach(inp => {
+    const on = want.has(norm(inp.nextElementSibling.textContent));
+    inp.checked = on;
+    if (on) chosen.add(inp.value);
+  });
+  repaint();
+  filters.dispatchEvent(new Event('change', { bubbles: true }));
+});
+filters.addEventListener('change', syncNextMatch);
+for (const id of ['btn-ff', 'btn-marrec', 'btn-all']) el(id)?.addEventListener('click', () => setTimeout(syncNextMatch, 0));
+renderNextMatch();
 
 // Tooltip flotant interactiu per als gràfics SVG
 const tooltip = el('chart-tooltip');

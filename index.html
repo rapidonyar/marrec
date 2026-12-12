@@ -1329,7 +1329,10 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
   const prob = window.__probabilitats;
   if (!prob || typeof DADES === 'undefined') return;
   const style = document.createElement('style');
-  style.textContent = '.jor:not(.done) li{cursor:pointer} .jor li .prob{grid-column:1/-1;margin-top:2px}';
+  style.textContent = '.jor:not(.done) li{cursor:pointer} .jor li .prob{grid-column:1/-1;margin-top:2px} ' +
+    '.jor li .prob-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--surface-alt);border:1px solid var(--border)} ' +
+    '.jor li .prob-bar span{display:block;height:100%} .jor li .prob-bar .p1{background:#1f9bd8} ' +
+    '.jor li .prob-bar .px{background:#cbd5e1} .jor li .prob-bar .p2{background:#d93a36}';
   document.head.append(style);
   const cols = [3, 4, 5, 6, 7, 8, 9, 15, 16];
   const sums = new Map();

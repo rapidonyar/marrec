@@ -1332,7 +1332,13 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
   style.textContent = '.jor:not(.done){cursor:pointer} .jor li .prob{grid-column:1/-1;margin-top:2px} ' +
     '.jor li .prob-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--surface-alt);border:1px solid var(--border)} ' +
     '.jor li .prob-bar span{display:block;height:100%} .jor li .prob-bar .p1{background:#1f9bd8} ' +
-    '.jor li .prob-bar .px{background:#cbd5e1} .jor li .prob-bar .p2{background:#d93a36}';
+    '.jor li .prob-bar .px{background:#cbd5e1} .jor li .prob-bar .p2{background:#d93a36} ' +
+    '.jor li .prob{position:relative} .prob-tip{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);' +
+    'background:#ffffff;border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 14px rgba(15,23,42,.18);' +
+    'padding:5px 9px;font-size:0.82rem;color:var(--ink);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;z-index:5} ' +
+    '.jor li .prob:hover .prob-tip{opacity:1} ' +
+    '.prob-tip .sq{display:inline-block;min-width:16px;text-align:center;padding:0 3px;border-radius:4px;font-weight:800;margin-right:4px} ' +
+    '.prob-tip .sq1{background:#1f9bd8;color:#ffffff} .prob-tip .sqx{background:#cbd5e1;color:#334155} .prob-tip .sq2{background:#d93a36;color:#ffffff}';
   document.head.append(style);
   const cols = [3, 4, 5, 6, 7, 8, 9, 15, 16];
   const sums = new Map();
@@ -1377,8 +1383,13 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
     const wrap = document.createElement('div');
     wrap.className = 'prob';
     wrap.style.display = 'none';
-    wrap.title = `1: ${Math.round(p.victoriaLocal * 100)}% · X: ${Math.round(p.empat * 100)}% · 2: ${Math.round(p.victoriaVisitant * 100)}%`;
-    wrap.setAttribute('aria-label', 'Previsió segons mitjanes: ' + wrap.title);
+    wrap.setAttribute('aria-label', `Previsió segons mitjanes: 1: ${Math.round(p.victoriaLocal * 100)}%, X: ${Math.round(p.empat * 100)}%, 2: ${Math.round(p.victoriaVisitant * 100)}%`);
+    const tip = document.createElement('div');
+    tip.className = 'prob-tip';
+    tip.setAttribute('aria-hidden', 'true');
+    tip.innerHTML = `<span class="sq sq1">1</span>${Math.round(p.victoriaLocal * 100)}%&nbsp;&nbsp;` +
+      `<span class="sq sqx">X</span>${Math.round(p.empat * 100)}%&nbsp;&nbsp;` +
+      `<span class="sq sq2">2</span>${Math.round(p.victoriaVisitant * 100)}%`;
     const bar = document.createElement('div');
     bar.className = 'prob-bar';
     bar.setAttribute('aria-hidden', 'true');
@@ -1388,7 +1399,7 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
       seg.style.width = (v * 100) + '%';
       bar.append(seg);
     }
-    wrap.append(bar);
+    wrap.append(bar, tip);
     li.append(wrap);
   }
   for (const card of document.querySelectorAll('.cal .jor:not(.done)')) {

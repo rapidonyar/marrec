@@ -698,6 +698,9 @@ section[aria-labelledby=cl-t] td:nth-child(3), section[aria-labelledby=cl-t] the
           <th scope="col">Jornades</th>
           <th scope="col">HatStats (mitjana)</th>
           <th scope="col">PStats (mitjana)</th>
+          <th scope="col">Punts</th>
+          <th scope="col">Punts esperats</th>
+          <th scope="col">Diferència</th>
         </tr>
       </thead>
       <tbody id="averages-body"></tbody>
@@ -1106,6 +1109,7 @@ function probabilitats(local, visitant) {
   }
   return {xgLocal, xgVisitant, victoriaLocal, empat, victoriaVisitant: 1 - victoriaLocal - empat};
 }
+window.__probabilitats = probabilitats;
 function probRow(local, visitant, precomputed) {
   const p = precomputed || probabilitats(local, visitant);
   if (!p) return null;
@@ -1204,6 +1208,55 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
   });
 }
+})();
+</script>
+<script>
+(() => {
+  const prob = window.__probabilitats;
+  if (!prob) return;
+  const fmt2 = v => v.toLocaleString('ca-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const punts = new Map();
+  const ensure = n => { if (!punts.has(n)) punts.set(n, {pts: 0, xpts: 0}); return punts.get(n); };
+  for (const li of document.querySelectorAll('.cal .jor.done li')) {
+    const names = [...li.querySelectorAll('[data-t]')].map(n => n.dataset.t);
+    const score = /^(\d+)\s*[–-]\s*(\d+)$/.exec(li.querySelector('b')?.textContent.trim() || '');
+    if (names.length !== 2 || !score) continue;
+    const gh = +score[1], ga = +score[2];
+    if (gh > ga) ensure(names[0]).pts += 3;
+    else if (gh < ga) ensure(names[1]).pts += 3;
+    else { ensure(names[0]).pts++; ensure(names[1]).pts++; }
+  }
+  for (const [key, raw] of Object.entries(DADES)) {
+    if (!/^jornada\d+$/.test(key)) continue;
+    let rows;
+    try { rows = JSON.parse(raw).slice(1); } catch { continue; }
+    const byMatch = new Map();
+    for (const r of rows) { if (!byMatch.has(r[2])) byMatch.set(r[2], []); byMatch.get(r[2]).push(r); }
+    for (const pair of byMatch.values()) {
+      if (pair.length !== 2) continue;
+      const p = prob(pair[0], pair[1]);
+      if (!p) continue;
+      ensure(pair[0][0]).xpts += 3 * p.victoriaLocal + p.empat;
+      ensure(pair[1][0]).xpts += 3 * p.victoriaVisitant + p.empat;
+    }
+  }
+  const tbody = document.getElementById('averages-body');
+  if (!tbody) return;
+  function decorate() {
+    for (const tr of tbody.querySelectorAll('tr')) {
+      if (tr.querySelector('.xpts-cell')) continue;
+      const d = punts.get(tr.children[0]?.textContent.trim());
+      if (!d) continue;
+      const dif = d.pts - d.xpts;
+      const c1 = document.createElement('td'); c1.className = 'xpts-cell'; c1.textContent = d.pts;
+      const c2 = document.createElement('td'); c2.textContent = fmt2(d.xpts);
+      const c3 = document.createElement('td'); c3.className = dif >= 0 ? 'dg-pos' : 'dg-neg';
+      c3.textContent = (dif >= 0 ? '+' : '−') + fmt2(Math.abs(dif));
+      tr.append(c1, c2, c3);
+    }
+  }
+  new MutationObserver(decorate).observe(tbody, {childList: true});
+  decorate();
 })();
 </script>
 </body>

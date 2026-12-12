@@ -523,6 +523,7 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
 .jor-stats .row { display: flex; justify-content: space-between; gap: 10px; font-size: 0.86rem; padding: 2px 0; }
 .jor-stats .team { font-weight: 650; }
 .jor-stats .goals { display: inline-block; margin-left: 7px; padding: 0 7px; border-radius: 6px; background: var(--accent-dark); color: #ffffff; font-weight: 800; font-size: 0.8rem; font-variant-numeric: tabular-nums; vertical-align: 1px; }
+.jor-stats .xg { margin-left: 6px; color: var(--muted); font-weight: 600; font-size: 0.82rem; white-space: nowrap; }
 .jor-stats .vals { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
 .jor-stats .vals strong { color: var(--ink); }
 .jor-stats .sectors { font-size: 0.76rem; color: var(--muted); text-align: right; }
@@ -1093,15 +1094,15 @@ function probabilitats(local, visitant) {
   }
   return {xgLocal, xgVisitant, victoriaLocal, empat, victoriaVisitant: 1 - victoriaLocal - empat};
 }
-function probRow(local, visitant) {
-  const p = probabilitats(local, visitant);
+function probRow(local, visitant, precomputed) {
+  const p = precomputed || probabilitats(local, visitant);
   if (!p) return null;
   const pct = v => (v * 100).toLocaleString('ca-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '%';
   const xgFmt = v => v.toLocaleString('ca-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const wrap = document.createElement('div');
   wrap.className = 'prob';
   const line = document.createElement('div');
-  line.innerHTML = `Probabilitats: <strong>1</strong> ${pct(p.victoriaLocal)} · <strong>X</strong> ${pct(p.empat)} · <strong>2</strong> ${pct(p.victoriaVisitant)} · <strong>xG ${xgFmt(p.xgLocal)}–${xgFmt(p.xgVisitant)}</strong>`;
+  line.innerHTML = `Probabilitats: <strong>1</strong> ${pct(p.victoriaLocal)} · <strong>X</strong> ${pct(p.empat)} · <strong>2</strong> ${pct(p.victoriaVisitant)}`;
   const bar = document.createElement('div');
   bar.className = 'prob-bar';
   bar.setAttribute('aria-hidden', 'true');
@@ -1114,7 +1115,7 @@ function probRow(local, visitant) {
   wrap.append(line, bar);
   return wrap;
 }
-function statsRow(name, row, goals) {
+function statsRow(name, row, goals, xg) {
   const wrap = document.createElement('div');
   const line = document.createElement('div');
   line.className = 'row';
@@ -1127,6 +1128,12 @@ function statsRow(name, row, goals) {
     badge.textContent = goals;
     badge.title = 'Gols marcats';
     team.append(badge);
+  }
+  if (xg !== null && xg !== undefined) {
+    const xgSpan = document.createElement('span');
+    xgSpan.className = 'xg';
+    xgSpan.textContent = `(xG ${xg.toLocaleString('ca-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2})})`;
+    team.append(xgSpan);
   }
   const vals = document.createElement('span');
   vals.className = 'vals';
@@ -1167,12 +1174,12 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
       const match = document.createElement('div');
       match.className = 'match';
       const score = /^(\d+)\s*[–-]\s*(\d+)$/.exec(li.querySelector('b')?.textContent.trim() || '');
-      names.forEach((name, i) => {
-        const row = teams.get(name.trim().toLocaleLowerCase('ca-ES'));
-        if (row) match.append(statsRow(name, row, score ? score[i + 1] : null));
-      });
       const rows = names.map(name => teams.get(name.trim().toLocaleLowerCase('ca-ES')));
-      if (rows[0] && rows[1]) { const pr = probRow(rows[0], rows[1]); if (pr) match.append(pr); }
+      const p = rows[0] && rows[1] ? probabilitats(rows[0], rows[1]) : null;
+      names.forEach((name, i) => {
+        if (rows[i]) match.append(statsRow(name, rows[i], score ? score[i + 1] : null, p ? (i === 0 ? p.xgLocal : p.xgVisitant) : null));
+      });
+      if (p) { const pr = probRow(rows[0], rows[1], p); if (pr) match.append(pr); }
       if (match.children.length) panel.append(match);
     }
     card.append(panel);

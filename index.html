@@ -1324,5 +1324,61 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
   markHeaders();
 })();
 </script>
+<script>
+(() => {
+  const prob = window.__probabilitats;
+  if (!prob || typeof DADES === 'undefined') return;
+  const style = document.createElement('style');
+  style.textContent = '.jor li .prob{grid-column:1/-1;margin-top:2px}';
+  document.head.append(style);
+  const cols = [3, 4, 5, 6, 7, 8, 9, 15, 16];
+  const sums = new Map();
+  for (const [key, raw] of Object.entries(DADES)) {
+    if (!/^jornada\d+$/.test(key)) continue;
+    let rows;
+    try { rows = JSON.parse(raw).slice(1); } catch { continue; }
+    for (const r of rows) {
+      if (r.length < 17) continue;
+      const name = String(r[0]).trim();
+      if (!sums.has(name)) sums.set(name, {n: 0, v: cols.map(() => 0)});
+      const s = sums.get(name);
+      s.n++;
+      cols.forEach((c, i) => { s.v[i] += Number(r[c]) || 0; });
+    }
+  }
+  const avgRow = name => {
+    const s = sums.get(name);
+    if (!s || !s.n) return null;
+    const row = new Array(17).fill(0);
+    cols.forEach((c, i) => { row[c] = s.v[i] / s.n; });
+    return row;
+  };
+  const pct = v => (v * 100).toLocaleString('ca-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '%';
+  for (const li of document.querySelectorAll('.cal .jor:not(.done) li')) {
+    const names = [...li.querySelectorAll('[data-t]')].map(n => n.dataset.t);
+    if (names.length !== 2) continue;
+    const local = avgRow(names[0]), visitant = avgRow(names[1]);
+    if (!local || !visitant) continue;
+    const p = prob(local, visitant);
+    if (!p) continue;
+    const wrap = document.createElement('div');
+    wrap.className = 'prob';
+    wrap.title = 'Previsió calculada amb la mitjana de les valoracions i els TLI de cada equip a les jornades jugades';
+    const line = document.createElement('div');
+    line.innerHTML = `Previsió segons mitjanes: <strong>1</strong> ${pct(p.victoriaLocal)} · <strong>X</strong> ${pct(p.empat)} · <strong>2</strong> ${pct(p.victoriaVisitant)}`;
+    const bar = document.createElement('div');
+    bar.className = 'prob-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    for (const [cls, v] of [['p1', p.victoriaLocal], ['px', p.empat], ['p2', p.victoriaVisitant]]) {
+      const seg = document.createElement('span');
+      seg.className = cls;
+      seg.style.width = (v * 100) + '%';
+      bar.append(seg);
+    }
+    wrap.append(line, bar);
+    li.append(wrap);
+  }
+})();
+</script>
 </body>
 </html>

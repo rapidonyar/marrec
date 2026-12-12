@@ -1374,8 +1374,8 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
     const wrap = document.createElement('div');
     wrap.className = 'prob';
     wrap.style.display = 'none';
-    const line = document.createElement('div');
-    line.innerHTML = `Previsió segons mitjanes: <strong>1</strong> ${pct(p.victoriaLocal)} · <strong>X</strong> ${pct(p.empat)} · <strong>2</strong> ${pct(p.victoriaVisitant)}`;
+    wrap.title = `1: ${Math.round(p.victoriaLocal * 100)}% · X: ${Math.round(p.empat * 100)}% · 2: ${Math.round(p.victoriaVisitant * 100)}%`;
+    wrap.setAttribute('aria-label', 'Previsió segons mitjanes: ' + wrap.title);
     const bar = document.createElement('div');
     bar.className = 'prob-bar';
     bar.setAttribute('aria-hidden', 'true');
@@ -1385,7 +1385,7 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
       seg.style.width = (v * 100) + '%';
       bar.append(seg);
     }
-    wrap.append(line, bar);
+    wrap.append(bar);
     li.append(wrap);
     li.title = 'Prem per veure la previsió segons mitjanes';
     li.tabIndex = 0;

@@ -565,13 +565,15 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
 
 /* Classificació + mètriques */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.classif-row { display: grid; grid-template-columns: minmax(0, 1fr) 215px; gap: 20px; align-items: start; }
+.classif-row { display: grid; grid-template-columns: minmax(0, 1fr) 215px; gap: 20px; align-items: stretch; }
 .classif-row > .card { min-width: 0; }
 section[aria-labelledby=cl-t] th, section[aria-labelledby=cl-t] td { padding: 9px 8px; }
 section[aria-labelledby=cl-t] td.sel-cell { text-align: center; width: 34px; }
 section[aria-labelledby=cl-t] td:nth-child(2) { text-align: center; width: 44px; }
 section[aria-labelledby=cl-t] td:nth-child(3), section[aria-labelledby=cl-t] thead th:nth-child(3) { text-align: left; }
-.metrics-card { padding: clamp(14px, 2vw, 20px); }
+.metrics-card { padding: clamp(14px, 2vw, 20px); display: flex; }
+.metrics-card fieldset { flex: 1; display: flex; flex-direction: column; }
+.metrics-card .metric-options { flex: 1; justify-content: space-evenly; }
 .metrics-card .metric-options { flex-direction: column; align-items: stretch; }
 .metrics-card .metric-options label { justify-content: flex-start; }
 @media (max-width: 900px) {
@@ -635,9 +637,9 @@ section[aria-labelledby=cl-t] td:nth-child(3), section[aria-labelledby=cl-t] the
     </table>
   </section>
 
-    <aside aria-label="Mètriques de rendiment" class="card controls metrics-card" hidden id="metrics-card">
+    <aside aria-label="Gràfics de rendiment" class="card controls metrics-card" hidden id="metrics-card">
     <fieldset id="metrics">
-      <legend>Mètriques de rendiment</legend>
+      <legend>Gràfics de rendiment</legend>
       <div class="metric-options">
         <label title="Hatstats"><input checked type="checkbox" value="0"/> HtS</label>
         <label title="PStats"><input checked type="checkbox" value="1"/> PStats</label>
@@ -645,7 +647,7 @@ section[aria-labelledby=cl-t] td:nth-child(3), section[aria-labelledby=cl-t] the
         <label title="Mig camp Hatstats"><input checked type="checkbox" value="3"/> MC</label>
         <label title="Atac Hatstats"><input checked type="checkbox" value="4"/> AT</label>
       </div>
-      <button type="button" class="btn-mini" id="btn-no-metrics" style="margin-top:10px">Cap mètrica</button>
+      <button type="button" class="btn-mini" id="btn-no-metrics" style="margin-top:10px">Cap gràfic</button>
     </fieldset>
     </aside>
   </div>

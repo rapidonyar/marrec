@@ -511,6 +511,21 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
   text-align: center;
 }
 
+
+/* Jornada stats (click a played round in the calendar) */
+.jor.done[data-jornada] { cursor: pointer; }
+.jor.done[data-jornada]:focus-visible { outline: 3px solid var(--accent-mid); outline-offset: 2px; }
+.jor.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-light), var(--shadow-md); }
+.jor-stats { margin-top: 12px; border-top: 1px solid #bbf7d0; padding-top: 10px; }
+.jor-stats h4 { margin: 0 0 8px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-dark); }
+.jor-stats .match { padding: 7px 0; border-top: 1px dashed var(--border); }
+.jor-stats .match:first-of-type { border-top: none; padding-top: 0; }
+.jor-stats .row { display: flex; justify-content: space-between; gap: 10px; font-size: 0.86rem; padding: 2px 0; }
+.jor-stats .team { font-weight: 650; }
+.jor-stats .vals { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+.jor-stats .vals strong { color: var(--ink); }
+.jor-stats .sectors { font-size: 0.76rem; color: var(--muted); text-align: right; }
+
 /* Floating SVG Tooltip */
 #chart-tooltip {
   position: fixed;
@@ -677,7 +692,7 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
   <section aria-labelledby="ca-t" class="card">
     <div class="sec-head">
       <h2 id="ca-t">📅 Calendari i resultats</h2>
-      <p>Temporada regular · 14 jornades</p>
+      <p>Temporada regular · 14 jornades · Prem una jornada jugada per veure’n HatStats i PStats</p>
     </div>
     <div class="cal">
       <div class="jor done"><h3>Jornada 1 <small>14-11-2026</small></h3><ul><li><span class="h"><span data-t="FC Marrec">FC Marrec</span></span><b>4 – 0</b><span class="a"><span data-t="Starkhs">Starkhs</span></span></li><li><span class="h"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span><b>3 – 1</b><span class="a"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span></li><li><span class="h"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span><b>1 – 2</b><span class="a"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span></li><li><span class="h"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span><b>2 – 4</b><span class="a"><span data-t="J.NAVARRO">J.NAVARRO</span></span></li></ul></div>
@@ -1003,6 +1018,93 @@ new MutationObserver(mark).observe(document.getElementById('tbody'),{childList:t
 new MutationObserver(mark).observe(document.getElementById('averages-body'),{childList:true});
 new MutationObserver(mark).observe(document.getElementById('teams'),{childList:true});
 mark();})();
+</script>
+<script>
+(() => {
+'use strict';
+const nf = new Intl.NumberFormat('ca-ES', {maximumFractionDigits: 0});
+const pf = new Intl.NumberFormat('ca-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const byRound = new Map();
+for (const [key, raw] of Object.entries(DADES)) {
+  const m = /^jornada(\d+)$/.exec(key);
+  if (!m) continue;
+  try {
+    const rows = JSON.parse(raw);
+    const teams = new Map();
+    for (const r of rows.slice(1)) teams.set(String(r[0]).trim().toLocaleLowerCase('ca-ES'), r);
+    byRound.set(Number(m[1]), teams);
+  } catch {}
+}
+let open = null;
+function close(card) {
+  if (!card) return;
+  card.classList.remove('selected');
+  card.setAttribute('aria-expanded', 'false');
+  card.querySelector('.jor-stats')?.remove();
+  if (open === card) open = null;
+}
+function statsRow(name, row) {
+  const wrap = document.createElement('div');
+  const line = document.createElement('div');
+  line.className = 'row';
+  const team = document.createElement('span');
+  team.className = 'team';
+  team.textContent = name;
+  const vals = document.createElement('span');
+  vals.className = 'vals';
+  vals.innerHTML = `HatStats <strong>${nf.format(row[10])}</strong> · PStats <strong>${pf.format(row[11])}</strong>`;
+  line.append(team, vals);
+  const sectors = document.createElement('div');
+  sectors.className = 'sectors';
+  sectors.textContent = `Defensa ${nf.format(row[12])} · Mig camp ${nf.format(row[13])} · Atac ${nf.format(row[14])}`;
+  wrap.append(line, sectors);
+  return wrap;
+}
+for (const card of document.querySelectorAll('.cal .jor.done')) {
+  const title = card.querySelector('h3')?.textContent || '';
+  const m = /Jornada\s+(\d+)/.exec(title);
+  if (!m) continue;
+  const round = Number(m[1]);
+  const teams = byRound.get(round);
+  if (!teams) continue;
+  card.dataset.jornada = round;
+  card.tabIndex = 0;
+  card.setAttribute('role', 'button');
+  card.setAttribute('aria-expanded', 'false');
+  card.setAttribute('aria-label', `Jornada ${round}: prem per veure HatStats i PStats`);
+  card.title = 'Prem per veure HatStats i PStats';
+  const toggle = () => {
+    if (open === card) { close(card); return; }
+    close(open);
+    const panel = document.createElement('div');
+    panel.className = 'jor-stats';
+    panel.setAttribute('role', 'region');
+    panel.setAttribute('aria-label', `HatStats i PStats de la Jornada ${round}`);
+    const h = document.createElement('h4');
+    h.textContent = 'HatStats i PStats';
+    panel.append(h);
+    for (const li of card.querySelectorAll('li')) {
+      const names = [...li.querySelectorAll('[data-t]')].map(n => n.dataset.t);
+      if (names.length !== 2) continue;
+      const match = document.createElement('div');
+      match.className = 'match';
+      for (const name of names) {
+        const row = teams.get(name.trim().toLocaleLowerCase('ca-ES'));
+        if (row) match.append(statsRow(name, row));
+      }
+      if (match.children.length) panel.append(match);
+    }
+    card.append(panel);
+    card.classList.add('selected');
+    card.setAttribute('aria-expanded', 'true');
+    open = card;
+  };
+  card.addEventListener('click', toggle);
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+}
+})();
 </script>
 </body>
 </html>

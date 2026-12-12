@@ -1104,14 +1104,14 @@ function probabilitats(local, visitant) {
     0.126 * convTli(equip[16], rival[15]));
   const xgLocal = xg(local, visitant, 10 * pA);
   const xgVisitant = xg(visitant, local, 10 * (1 - pA));
-  const poisson = x => Array.from({length: 11}, (_, g) => {
+  const poisson = x => Array.from({length: 31}, (_, g) => {
     let factorial = 1;
     for (let i = 2; i <= g; i++) factorial *= i;
     return Math.pow(x, g) * Math.exp(-x) / factorial;
   });
   const pLocal = poisson(xgLocal), pVisitant = poisson(xgVisitant);
   let victoriaLocal = 0, empat = 0;
-  for (let i = 0; i <= 10; i++) for (let j = 0; j <= 10; j++) {
+  for (let i = 0; i <= 30; i++) for (let j = 0; j <= 30; j++) {
     if (i > j) victoriaLocal += pLocal[i] * pVisitant[j];
     if (i === j) empat += pLocal[i] * pVisitant[j];
   }

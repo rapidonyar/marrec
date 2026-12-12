@@ -522,6 +522,7 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
 .jor-stats .match:first-of-type { border-top: none; padding-top: 0; }
 .jor-stats .row { display: flex; justify-content: space-between; gap: 10px; font-size: 0.86rem; padding: 2px 0; }
 .jor-stats .team { font-weight: 650; }
+.jor-stats .goals { display: inline-block; margin-left: 7px; padding: 0 7px; border-radius: 6px; background: var(--accent-dark); color: #ffffff; font-weight: 800; font-size: 0.8rem; font-variant-numeric: tabular-nums; vertical-align: 1px; }
 .jor-stats .vals { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
 .jor-stats .vals strong { color: var(--ink); }
 .jor-stats .sectors { font-size: 0.76rem; color: var(--muted); text-align: right; }
@@ -1100,7 +1101,7 @@ function probRow(local, visitant) {
   const wrap = document.createElement('div');
   wrap.className = 'prob';
   const line = document.createElement('div');
-  line.innerHTML = `Probabilitats: <strong>1</strong> ${pct(p.victoriaLocal)} · <strong>X</strong> ${pct(p.empat)} · <strong>2</strong> ${pct(p.victoriaVisitant)} · xG ${xgFmt(p.xgLocal)}–${xgFmt(p.xgVisitant)}`;
+  line.innerHTML = `Probabilitats: <strong>1</strong> ${pct(p.victoriaLocal)} · <strong>X</strong> ${pct(p.empat)} · <strong>2</strong> ${pct(p.victoriaVisitant)} · <strong>xG ${xgFmt(p.xgLocal)}–${xgFmt(p.xgVisitant)}</strong>`;
   const bar = document.createElement('div');
   bar.className = 'prob-bar';
   bar.setAttribute('aria-hidden', 'true');
@@ -1113,13 +1114,20 @@ function probRow(local, visitant) {
   wrap.append(line, bar);
   return wrap;
 }
-function statsRow(name, row) {
+function statsRow(name, row, goals) {
   const wrap = document.createElement('div');
   const line = document.createElement('div');
   line.className = 'row';
   const team = document.createElement('span');
   team.className = 'team';
   team.textContent = name;
+  if (goals !== null && goals !== undefined) {
+    const badge = document.createElement('span');
+    badge.className = 'goals';
+    badge.textContent = goals;
+    badge.title = 'Gols marcats';
+    team.append(badge);
+  }
   const vals = document.createElement('span');
   vals.className = 'vals';
   vals.innerHTML = `HatStats <strong>${nf.format(row[10])}</strong> · PStats <strong>${pf.format(row[11])}</strong>`;
@@ -1158,10 +1166,11 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
       if (names.length !== 2) continue;
       const match = document.createElement('div');
       match.className = 'match';
-      for (const name of names) {
+      const score = /^(\d+)\s*[–-]\s*(\d+)$/.exec(li.querySelector('b')?.textContent.trim() || '');
+      names.forEach((name, i) => {
         const row = teams.get(name.trim().toLocaleLowerCase('ca-ES'));
-        if (row) match.append(statsRow(name, row));
-      }
+        if (row) match.append(statsRow(name, row, score ? score[i + 1] : null));
+      });
       const rows = names.map(name => teams.get(name.trim().toLocaleLowerCase('ca-ES')));
       if (rows[0] && rows[1]) { const pr = probRow(rows[0], rows[1]); if (pr) match.append(pr); }
       if (match.children.length) panel.append(match);

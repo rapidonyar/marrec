@@ -1136,7 +1136,7 @@ function probRow(local, visitant, precomputed) {
     seg.style.width = (v * 100) + '%';
     bar.append(seg);
   }
-  wrap.append(bar);
+  wrap.append(line, bar);
   return wrap;
 }
 function statsRow(name, row, goals, xg) {
@@ -1329,7 +1329,7 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
   const prob = window.__probabilitats;
   if (!prob || typeof DADES === 'undefined') return;
   const style = document.createElement('style');
-  style.textContent = '.jor li .prob{grid-column:1/-1;margin-top:2px}';
+  style.textContent = '.jor:not(.done) li{cursor:pointer} .jor li .prob{grid-column:1/-1;margin-top:2px}';
   document.head.append(style);
   const cols = [3, 4, 5, 6, 7, 8, 9, 15, 16];
   const sums = new Map();
@@ -1363,8 +1363,9 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
     if (!p) continue;
     const wrap = document.createElement('div');
     wrap.className = 'prob';
-    wrap.title = `Previsió segons mitjanes: 1 ${pct(p.victoriaLocal)} · X ${pct(p.empat)} · 2 ${pct(p.victoriaVisitant)}`;
-    wrap.setAttribute('aria-label', wrap.title);
+    wrap.style.display = 'none';
+    const line = document.createElement('div');
+    line.innerHTML = `Previsió segons mitjanes: <strong>1</strong> ${pct(p.victoriaLocal)} · <strong>X</strong> ${pct(p.empat)} · <strong>2</strong> ${pct(p.victoriaVisitant)}`;
     const bar = document.createElement('div');
     bar.className = 'prob-bar';
     bar.setAttribute('aria-hidden', 'true');
@@ -1376,6 +1377,19 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
     }
     wrap.append(line, bar);
     li.append(wrap);
+    li.title = 'Prem per veure la previsió segons mitjanes';
+    li.tabIndex = 0;
+    li.setAttribute('role', 'button');
+    li.setAttribute('aria-expanded', 'false');
+    const toggle = () => {
+      const show = wrap.style.display === 'none';
+      wrap.style.display = show ? 'block' : 'none';
+      li.setAttribute('aria-expanded', String(show));
+    };
+    li.addEventListener('click', toggle);
+    li.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
   }
 })();
 </script>

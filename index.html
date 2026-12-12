@@ -526,6 +526,15 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
 .jor-stats .vals strong { color: var(--ink); }
 .jor-stats .sectors { font-size: 0.76rem; color: var(--muted); text-align: right; }
 
+
+.jor-stats .prob { margin-top: 6px; font-size: 0.82rem; color: var(--muted); }
+.jor-stats .prob strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.jor-stats .prob-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; margin-top: 4px; background: var(--surface-alt); border: 1px solid var(--border); }
+.jor-stats .prob-bar span { display: block; height: 100%; }
+.jor-stats .prob-bar .p1 { background: var(--accent); }
+.jor-stats .prob-bar .px { background: #94a3b8; }
+.jor-stats .prob-bar .p2 { background: var(--blue); }
+
 /* Floating SVG Tooltip */
 #chart-tooltip {
   position: fixed;
@@ -692,7 +701,7 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
   <section aria-labelledby="ca-t" class="card">
     <div class="sec-head">
       <h2 id="ca-t">📅 Calendari i resultats</h2>
-      <p>Temporada regular · 14 jornades · Prem una jornada jugada per veure’n HatStats i PStats</p>
+      <p>Temporada regular · 14 jornades · Prem una jornada jugada per veure’n HatStats, PStats i probabilitats</p>
     </div>
     <div class="cal">
       <div class="jor done"><h3>Jornada 1 <small>14-11-2026</small></h3><ul><li><span class="h"><span data-t="FC Marrec">FC Marrec</span></span><b>4 – 0</b><span class="a"><span data-t="Starkhs">Starkhs</span></span></li><li><span class="h"><span data-t="Pana Futbol Club">Pana Futbol Club</span></span><b>3 – 1</b><span class="a"><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></span></li><li><span class="h"><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></span><b>1 – 2</b><span class="a"><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></span></li><li><span class="h"><span data-t="Keltoi Vigo">Keltoi Vigo</span></span><b>2 – 4</b><span class="a"><span data-t="J.NAVARRO">J.NAVARRO</span></span></li></ul></div>
@@ -714,7 +723,7 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
 </main>
 
 <script>
-const DADES={"jornada1": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\"], [\"FC Marrec\", 773670, 773711780, 12.0, 16.5, 16.25, 17.25, 15.0, 12.25, 13.75, 481.0, 51.022, 191.0, 135.0, 155.0], [\"Starkhs\", 1590474, 773711780, 4.5, 16.0, 15.5, 18.5, 5.5, 9.75, 10.25, 329.0, 30.884, 191.0, 45.0, 93.0], [\"Pana Futbol Club\", 1592319, 773711782, 11.5, 13.25, 12.0, 8.0, 16.25, 18.5, 10.75, 426.0, 47.834, 124.0, 129.0, 173.0], [\"Neymar & Friends\", 310336, 773711782, 5.75, 15.0, 16.25, 14.75, 7.25, 17.5, 7.25, 354.0, 35.682, 175.0, 60.0, 119.0], [\"Andamiajes Galocha FC\", 124291, 773711783, 10.25, 11.0, 7.75, 11.75, 17.75, 11.5, 17.25, 404.0, 43.922, 113.0, 114.0, 177.0], [\"Quatretonda C. F.\", 1461669, 773711783, 9.5, 19.5, 23.75, 20.0, 4.25, 2.75, 4.5, 386.0, 38.036, 244.0, 105.0, 37.0], [\"Keltoi Vigo\", 1583433, 773711788, 4.0, 6.25, 4.5, 3.0, 3.0, 3.25, 4.75, 120.0, 13.026, 46.0, 39.0, 35.0], [\"J.NAVARRO\", 1365691, 773711788, 3.5, 5.0, 6.5, 5.0, 3.0, 5.5, 3.0, 127.0, 13.488, 57.0, 33.0, 37.0]]", "jornada2": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\"], [\"J.NAVARRO\", 1365691, 773711781, 4.5, 4.5, 5.5, 4.0, 3.25, 6.0, 3.25, 133.0, 15.028, 47.0, 45.0, 41.0], [\"FC Marrec\", 773670, 773711781, 7.75, 10.25, 13.75, 12.5, 11.75, 8.0, 10.75, 334.0, 34.842, 137.0, 84.0, 113.0], [\"Neymar & Friends\", 310336, 773711784, 8.5, 10.5, 12.75, 10.25, 5.75, 12.5, 6.25, 307.0, 33.614, 125.0, 93.0, 89.0], [\"Keltoi Vigo\", 1583433, 773711784, 5.25, 4.75, 6.25, 4.25, 3.75, 4.0, 4.75, 147.0, 16.548, 52.0, 54.0, 41.0], [\"Quatretonda C. F.\", 1461669, 773711785, 13.5, 19.75, 23.75, 19.75, 4.75, 2.75, 4.5, 436.0, 45.588, 244.0, 153.0, 39.0], [\"Pana Futbol Club\", 1592319, 773711785, 14.0, 8.5, 10.5, 11.0, 10.5, 16.75, 17.5, 440.0, 50.932, 111.0, 159.0, 170.0], [\"Starkhs\", 1590474, 773711787, 6.25, 18.5, 14.0, 17.25, 9.5, 9.0, 6.0, 345.0, 33.426, 190.0, 66.0, 89.0], [\"Andamiajes Galocha FC\", 124291, 773711787, 10.25, 11.5, 11.5, 12.75, 14.5, 11.25, 13.25, 395.0, 42.726, 134.0, 114.0, 147.0]]", "jornada3": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\"], [\"Keltoi Vigo\", 1583433, 773711786, 5.0, 5.5, 5.0, 3.25, 4.25, 3.0, 4.75, 136.0, 15.262, 46.0, 51.0, 39.0], [\"Starkhs\", 1590474, 773711786, 7.0, 14.75, 18.5, 15.0, 7.25, 8.75, 5.5, 336.0, 33.622, 184.0, 75.0, 77.0], [\"Pana Futbol Club\", 1592319, 773711789, 13.75, 14.25, 14.5, 14.5, 11.75, 12.25, 12.0, 455.0, 50.386, 164.0, 156.0, 135.0], [\"Andamiajes Galocha FC\", 124291, 773711789, 8.0, 10.75, 12.0, 11.5, 9.5, 9.25, 10.5, 323.0, 34.234, 128.0, 87.0, 108.0], [\"Neymar & Friends\", 310336, 773711790, 8.75, 13.0, 15.75, 12.0, 6.0, 12.5, 6.0, 339.0, 36.252, 154.0, 96.0, 89.0], [\"J.NAVARRO\", 1365691, 773711790, 3.75, 6.0, 6.25, 4.75, 3.5, 6.0, 3.25, 137.0, 14.602, 59.0, 36.0, 42.0], [\"FC Marrec\", 773670, 773711791, 15.75, 9.5, 10.0, 12.5, 18.0, 14.0, 23.5, 512.0, 58.412, 119.0, 180.0, 213.0], [\"Quatretonda C. F.\", 1461669, 773711791, 11.5, 21.0, 24.0, 24.75, 4.25, 3.0, 4.75, 438.0, 43.678, 270.0, 129.0, 39.0]]", "jornada4": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\"], [\"Quatretonda C. F.\", 1461669, 773711792, 11.0, 17.75, 18.5, 18.0, 5.25, 3.0, 7.0, 383.0, 39.43, 208.0, 123.0, 52.0], [\"Keltoi Vigo\", 1583433, 773711792, 3.75, 4.0, 5.75, 5.0, 4.5, 3.0, 3.0, 119.0, 12.716, 50.0, 36.0, 33.0], [\"J.NAVARRO\", 1365691, 773711793, 5.0, 6.25, 7.25, 5.5, 3.5, 6.25, 3.25, 161.0, 17.646, 67.0, 51.0, 43.0], [\"Pana Futbol Club\", 1592319, 773711793, 8.5, 11.5, 10.25, 12.5, 13.25, 9.5, 11.25, 348.0, 36.856, 128.0, 93.0, 127.0], [\"Andamiajes Galocha FC\", 124291, 773711794, 11.0, 11.5, 11.25, 12.0, 11.75, 9.5, 15.25, 390.0, 42.636, 130.0, 123.0, 137.0], [\"FC Marrec\", 773670, 773711794, 12.5, 18.5, 18.0, 17.0, 12.5, 12.25, 11.25, 481.0, 51.1, 205.0, 141.0, 135.0], [\"Starkhs\", 1590474, 773711795, 6.25, 15.25, 15.75, 15.0, 9.25, 9.75, 7.0, 336.0, 33.262, 175.0, 66.0, 95.0], [\"Neymar & Friends\", 310336, 773711795, 6.25, 14.25, 15.75, 14.25, 8.25, 19.75, 8.0, 369.0, 37.92, 168.0, 66.0, 135.0]]"};
+const DADES={"jornada1": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\", \"TLI defensa\", \"TLI atac\"], [\"FC Marrec\", 773670, 773711780, 12.0, 16.5, 16.25, 17.25, 15.0, 12.25, 13.75, 481.0, 51.022, 191.0, 135.0, 155.0, 9.5, 9.0], [\"Starkhs\", 1590474, 773711780, 4.5, 16.0, 15.5, 18.5, 5.5, 9.75, 10.25, 329.0, 30.884, 191.0, 45.0, 93.0, 8.0, 5.75], [\"Pana Futbol Club\", 1592319, 773711782, 11.5, 13.25, 12.0, 8.0, 16.25, 18.5, 10.75, 426.0, 47.834, 124.0, 129.0, 173.0, 9.25, 7.5], [\"Neymar & Friends\", 310336, 773711782, 5.75, 15.0, 16.25, 14.75, 7.25, 17.5, 7.25, 354.0, 35.682, 175.0, 60.0, 119.0, 13.75, 12.5], [\"Andamiajes Galocha FC\", 124291, 773711783, 10.25, 11.0, 7.75, 11.75, 17.75, 11.5, 17.25, 404.0, 43.922, 113.0, 114.0, 177.0, 8.75, 7.25], [\"Quatretonda C. F.\", 1461669, 773711783, 9.5, 19.5, 23.75, 20.0, 4.25, 2.75, 4.5, 386.0, 38.036, 244.0, 105.0, 37.0, 13.5, 11.0], [\"Keltoi Vigo\", 1583433, 773711788, 4.0, 6.25, 4.5, 3.0, 3.0, 3.25, 4.75, 120.0, 13.026, 46.0, 39.0, 35.0, 4.0, 6.0], [\"J.NAVARRO\", 1365691, 773711788, 3.5, 5.0, 6.5, 5.0, 3.0, 5.5, 3.0, 127.0, 13.488, 57.0, 33.0, 37.0, 5.0, 5.5]]", "jornada2": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\", \"TLI defensa\", \"TLI atac\"], [\"J.NAVARRO\", 1365691, 773711781, 4.5, 4.5, 5.5, 4.0, 3.25, 6.0, 3.25, 133.0, 15.028, 47.0, 45.0, 41.0, 5.0, 5.5], [\"FC Marrec\", 773670, 773711781, 7.75, 10.25, 13.75, 12.5, 11.75, 8.0, 10.75, 334.0, 34.842, 137.0, 84.0, 113.0, 10.0, 7.25], [\"Neymar & Friends\", 310336, 773711784, 8.5, 10.5, 12.75, 10.25, 5.75, 12.5, 6.25, 307.0, 33.614, 125.0, 93.0, 89.0, 10.75, 11.25], [\"Keltoi Vigo\", 1583433, 773711784, 5.25, 4.75, 6.25, 4.25, 3.75, 4.0, 4.75, 147.0, 16.548, 52.0, 54.0, 41.0, 4.5, 6.5], [\"Quatretonda C. F.\", 1461669, 773711785, 13.5, 19.75, 23.75, 19.75, 4.75, 2.75, 4.5, 436.0, 45.588, 244.0, 153.0, 39.0, 13.25, 10.75], [\"Pana Futbol Club\", 1592319, 773711785, 14.0, 8.5, 10.5, 11.0, 10.5, 16.75, 17.5, 440.0, 50.932, 111.0, 159.0, 170.0, 9.75, 7.0], [\"Starkhs\", 1590474, 773711787, 6.25, 18.5, 14.0, 17.25, 9.5, 9.0, 6.0, 345.0, 33.426, 190.0, 66.0, 89.0, 7.75, 5.75], [\"Andamiajes Galocha FC\", 124291, 773711787, 10.25, 11.5, 11.5, 12.75, 14.5, 11.25, 13.25, 395.0, 42.726, 134.0, 114.0, 147.0, 8.25, 5.75]]", "jornada3": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\", \"TLI defensa\", \"TLI atac\"], [\"Keltoi Vigo\", 1583433, 773711786, 5.0, 5.5, 5.0, 3.25, 4.25, 3.0, 4.75, 136.0, 15.262, 46.0, 51.0, 39.0, 4.5, 6.0], [\"Starkhs\", 1590474, 773711786, 7.0, 14.75, 18.5, 15.0, 7.25, 8.75, 5.5, 336.0, 33.622, 184.0, 75.0, 77.0, 7.25, 6.5], [\"Pana Futbol Club\", 1592319, 773711789, 13.75, 14.25, 14.5, 14.5, 11.75, 12.25, 12.0, 455.0, 50.386, 164.0, 156.0, 135.0, 7.5, 7.0], [\"Andamiajes Galocha FC\", 124291, 773711789, 8.0, 10.75, 12.0, 11.5, 9.5, 9.25, 10.5, 323.0, 34.234, 128.0, 87.0, 108.0, 8.25, 5.5], [\"Neymar & Friends\", 310336, 773711790, 8.75, 13.0, 15.75, 12.0, 6.0, 12.5, 6.0, 339.0, 36.252, 154.0, 96.0, 89.0, 11.25, 11.75], [\"J.NAVARRO\", 1365691, 773711790, 3.75, 6.0, 6.25, 4.75, 3.5, 6.0, 3.25, 137.0, 14.602, 59.0, 36.0, 42.0, 5.25, 5.5], [\"FC Marrec\", 773670, 773711791, 15.75, 9.5, 10.0, 12.5, 18.0, 14.0, 23.5, 512.0, 58.412, 119.0, 180.0, 213.0, 10.0, 9.0], [\"Quatretonda C. F.\", 1461669, 773711791, 11.5, 21.0, 24.0, 24.75, 4.25, 3.0, 4.75, 438.0, 43.678, 270.0, 129.0, 39.0, 14.0, 11.5]]", "jornada4": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\", \"TLI defensa\", \"TLI atac\"], [\"Quatretonda C. F.\", 1461669, 773711792, 11.0, 17.75, 18.5, 18.0, 5.25, 3.0, 7.0, 383.0, 39.43, 208.0, 123.0, 52.0, 13.25, 11.0], [\"Keltoi Vigo\", 1583433, 773711792, 3.75, 4.0, 5.75, 5.0, 4.5, 3.0, 3.0, 119.0, 12.716, 50.0, 36.0, 33.0, 4.25, 6.25], [\"J.NAVARRO\", 1365691, 773711793, 5.0, 6.25, 7.25, 5.5, 3.5, 6.25, 3.25, 161.0, 17.646, 67.0, 51.0, 43.0, 5.75, 6.25], [\"Pana Futbol Club\", 1592319, 773711793, 8.5, 11.5, 10.25, 12.5, 13.25, 9.5, 11.25, 348.0, 36.856, 128.0, 93.0, 127.0, 8.25, 7.0], [\"Andamiajes Galocha FC\", 124291, 773711794, 11.0, 11.5, 11.25, 12.0, 11.75, 9.5, 15.25, 390.0, 42.636, 130.0, 123.0, 137.0, 8.75, 6.75], [\"FC Marrec\", 773670, 773711794, 12.5, 18.5, 18.0, 17.0, 12.5, 12.25, 11.25, 481.0, 51.1, 205.0, 141.0, 135.0, 10.25, 8.0], [\"Starkhs\", 1590474, 773711795, 6.25, 15.25, 15.75, 15.0, 9.25, 9.75, 7.0, 336.0, 33.262, 175.0, 66.0, 95.0, 7.75, 5.75], [\"Neymar & Friends\", 310336, 773711795, 6.25, 14.25, 15.75, 14.25, 8.25, 19.75, 8.0, 369.0, 37.92, 168.0, 66.0, 135.0, 13.0, 12.25]]"};
 window.getDataBindingValue=k=>Promise.resolve(DADES[k]);
 </script>
 
@@ -1043,6 +1052,67 @@ function close(card) {
   card.querySelector('.jor-stats')?.remove();
   if (open === card) open = null;
 }
+
+const T_TLI = [0,0.002,0.004,0.002,0.015,0.026,0.042,0.037,0.075,0.075,0.088,0.107,0.119,0.145,0.160,0.178,0.175,0.213,0.231,0.262,0.276,0.316,0.394,0.455,0.541,0.589,0.630,0.672,0.682,0.685,0.728,0.729,0.765,0.781,0.776,0.793,0.841,0.824,0.859,0.839,0.906,0.912,0.929,0.930,0.959,0.896,0.891,0.926,0.875,0.889,0.928];
+function convTli(tliAtac, tliDefensaRival) {
+  const f = tliAtac - tliDefensaRival;
+  const g = Math.floor(f);
+  const h = Math.floor(g - (g - f) * 2);
+  const clamp = d => Math.max(-23, Math.min(27, d));
+  return (T_TLI[clamp(g) + 23] + T_TLI[clamp(h) + 23]) / 2;
+}
+function quotaAtac(a, d) {
+  const A = 0.867 * Math.pow(Math.max(a - 1.364, 0), 3.118);
+  const D = Math.pow(Math.max(d - 1.364, 0), 3.118);
+  return A + D ? A / (A + D) : 0;
+}
+// row: [Equip, ID equip, ID partit, Mig camp, Defensa dreta, Defensa central, Defensa esquerra,
+//       Atac dret, Atac central, Atac esquerre, Hatstats, Pstats, Defensa Hatstats, Mig camp Hatstats,
+//       Atac Hatstats, TLI defensa, TLI atac]
+function probabilitats(local, visitant) {
+  if (local.length < 17 || visitant.length < 17) return null;
+  const pA = Math.pow(local[3] - 0.75, 3) / (Math.pow(local[3] - 0.75, 3) + Math.pow(visitant[3] - 0.75, 3));
+  const xg = (equip, rival, ocasions) => ocasions * (
+    0.256 * quotaAtac(equip[7], rival[6]) +
+    0.362 * quotaAtac(equip[8], rival[5]) +
+    0.256 * quotaAtac(equip[9], rival[4]) +
+    0.126 * convTli(equip[16], rival[15]));
+  const xgLocal = xg(local, visitant, 10 * pA);
+  const xgVisitant = xg(visitant, local, 10 * (1 - pA));
+  const poisson = x => Array.from({length: 11}, (_, g) => {
+    let factorial = 1;
+    for (let i = 2; i <= g; i++) factorial *= i;
+    return Math.pow(x, g) * Math.exp(-x) / factorial;
+  });
+  const pLocal = poisson(xgLocal), pVisitant = poisson(xgVisitant);
+  let victoriaLocal = 0, empat = 0;
+  for (let i = 0; i <= 10; i++) for (let j = 0; j <= 10; j++) {
+    if (i > j) victoriaLocal += pLocal[i] * pVisitant[j];
+    if (i === j) empat += pLocal[i] * pVisitant[j];
+  }
+  return {xgLocal, xgVisitant, victoriaLocal, empat, victoriaVisitant: 1 - victoriaLocal - empat};
+}
+function probRow(local, visitant) {
+  const p = probabilitats(local, visitant);
+  if (!p) return null;
+  const pct = v => (v * 100).toLocaleString('ca-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '%';
+  const xgFmt = v => v.toLocaleString('ca-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const wrap = document.createElement('div');
+  wrap.className = 'prob';
+  const line = document.createElement('div');
+  line.innerHTML = `Probabilitats: <strong>1</strong> ${pct(p.victoriaLocal)} · <strong>X</strong> ${pct(p.empat)} · <strong>2</strong> ${pct(p.victoriaVisitant)} · xG ${xgFmt(p.xgLocal)}–${xgFmt(p.xgVisitant)}`;
+  const bar = document.createElement('div');
+  bar.className = 'prob-bar';
+  bar.setAttribute('aria-hidden', 'true');
+  for (const [cls, v] of [['p1', p.victoriaLocal], ['px', p.empat], ['p2', p.victoriaVisitant]]) {
+    const seg = document.createElement('span');
+    seg.className = cls;
+    seg.style.width = (v * 100) + '%';
+    bar.append(seg);
+  }
+  wrap.append(line, bar);
+  return wrap;
+}
 function statsRow(name, row) {
   const wrap = document.createElement('div');
   const line = document.createElement('div');
@@ -1071,17 +1141,17 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
   card.tabIndex = 0;
   card.setAttribute('role', 'button');
   card.setAttribute('aria-expanded', 'false');
-  card.setAttribute('aria-label', `Jornada ${round}: prem per veure HatStats i PStats`);
-  card.title = 'Prem per veure HatStats i PStats';
+  card.setAttribute('aria-label', `Jornada ${round}: prem per veure HatStats, PStats i probabilitats`);
+  card.title = 'Prem per veure HatStats, PStats i probabilitats';
   const toggle = () => {
     if (open === card) { close(card); return; }
     close(open);
     const panel = document.createElement('div');
     panel.className = 'jor-stats';
     panel.setAttribute('role', 'region');
-    panel.setAttribute('aria-label', `HatStats i PStats de la Jornada ${round}`);
+    panel.setAttribute('aria-label', `HatStats, PStats i probabilitats de la Jornada ${round}`);
     const h = document.createElement('h4');
-    h.textContent = 'HatStats i PStats';
+    h.textContent = 'HatStats, PStats i probabilitats';
     panel.append(h);
     for (const li of card.querySelectorAll('li')) {
       const names = [...li.querySelectorAll('[data-t]')].map(n => n.dataset.t);
@@ -1092,6 +1162,8 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
         const row = teams.get(name.trim().toLocaleLowerCase('ca-ES'));
         if (row) match.append(statsRow(name, row));
       }
+      const rows = names.map(name => teams.get(name.trim().toLocaleLowerCase('ca-ES')));
+      if (rows[0] && rows[1]) { const pr = probRow(rows[0], rows[1]); if (pr) match.append(pr); }
       if (match.children.length) panel.append(match);
     }
     card.append(panel);

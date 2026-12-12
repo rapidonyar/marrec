@@ -565,6 +565,7 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
 
 /* Classificació + mètriques */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#filters { display: none !important; }
 .classif-row { display: grid; grid-template-columns: minmax(0, 1fr) 215px; gap: 20px; align-items: stretch; }
 .classif-row > .card { min-width: 0; }
 section[aria-labelledby=cl-t] th, section[aria-labelledby=cl-t] td { padding: 9px 8px; }
@@ -611,7 +612,7 @@ section[aria-labelledby=cl-t] td:nth-child(3), section[aria-labelledby=cl-t] the
     <table>
       <thead>
         <tr>
-          <th scope="col"><span class="sr-only">Selecciona</span></th>
+          <th scope="col" style="text-align:center"><input type="checkbox" id="select-all-teams" aria-label="Selecciona tots els equips" title="Selecciona tots els equips"/></th>
           <th scope="col" style="text-align:center">Pos.</th>
           <th scope="col">Equip</th>
           <th scope="col">PJ</th>
@@ -1026,6 +1027,8 @@ function sel(){return new Set([...q('#teams input:checked')].map(i=>i.nextElemen
 function mark(){const S=sel();
  q('[data-t]').forEach(n=>n.classList.toggle('sel',S.has(n.dataset.t)));
  q('.team-select').forEach(i=>{i.checked=S.has(i.value);});
+ const allBox=document.getElementById('select-all-teams');
+ if(allBox){const boxes=[...q('.team-select')];const n=boxes.filter(i=>i.checked).length;allBox.checked=n>0&&n===boxes.length;allBox.indeterminate=n>0&&n<boxes.length;}
 }
 q('.team-select').forEach(i=>i.addEventListener('change',()=>{
  const pill=[...q('#teams input')].find(p=>p.nextElementSibling.textContent===i.value);
@@ -1037,6 +1040,10 @@ q('section[aria-labelledby="cl-t"] [data-t]').forEach(n=>{
   const box=[...q('.team-select')].find(i=>i.value===n.dataset.t);
   if(box){box.checked=!box.checked;box.dispatchEvent(new Event('change',{bubbles:true}));}
  });
+});
+document.getElementById('select-all-teams')?.addEventListener('change',e=>{
+ const want=e.target.checked;
+ q('.team-select').forEach(i=>{if(i.checked!==want){i.checked=want;i.dispatchEvent(new Event('change',{bubbles:true}));}});
 });
 document.getElementById('filters').addEventListener('change',()=>setTimeout(mark,0));
 document.getElementById('btn-marrec').addEventListener('click',()=>setTimeout(mark,0));

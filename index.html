@@ -562,6 +562,22 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
   .legend li::before, .trend .grid, .trend .series { stroke: CanvasText; border-color: CanvasText; }
   .trend .point, .legend li::after { fill: CanvasText; background: CanvasText; }
 }
+
+/* Classificació + mètriques */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.classif-row { display: grid; grid-template-columns: minmax(0, 1fr) 215px; gap: 20px; align-items: start; }
+.classif-row > .card { min-width: 0; }
+section[aria-labelledby=cl-t] th, section[aria-labelledby=cl-t] td { padding: 9px 8px; }
+section[aria-labelledby=cl-t] td.sel-cell { text-align: center; width: 34px; }
+section[aria-labelledby=cl-t] td:nth-child(2) { text-align: center; width: 44px; }
+section[aria-labelledby=cl-t] td:nth-child(3), section[aria-labelledby=cl-t] thead th:nth-child(3) { text-align: left; }
+.metrics-card { padding: clamp(14px, 2vw, 20px); }
+.metrics-card .metric-options { flex-direction: column; align-items: stretch; }
+.metrics-card .metric-options label { justify-content: flex-start; }
+@media (max-width: 900px) {
+  .classif-row { grid-template-columns: minmax(0, 1fr); }
+  .metrics-card .metric-options { flex-direction: row; }
+}
 </style>
 </head>
 <body>
@@ -584,14 +600,16 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
     <a class="hero-switch" href="https://rapidonyar.github.io/ff/" title="Veure les estadístiques de FigaFactor FC" aria-label="Anar a les estadístiques de FigaFactor FC"><img src="https://raw.githubusercontent.com/rapidonyar/ff/main/3589594_1.png" alt="" /></a>
   </header>
 
+  <div class="classif-row">
   <section aria-labelledby="cl-t" class="card scroll">
     <div class="sec-head">
       <h2 id="cl-t">🏆 Classificació · Després de 4 jornades</h2>
-      <p>Selecciona equips als filtres per ressaltar-los a la taula i al calendari</p>
+      <p>Marca els equips a l’esquerra per ressaltar-los i comparar-los</p>
     </div>
     <table>
       <thead>
         <tr>
+          <th scope="col"><span class="sr-only">Selecciona</span></th>
           <th scope="col" style="text-align:center">Pos.</th>
           <th scope="col">Equip</th>
           <th scope="col">PJ</th>
@@ -605,17 +623,32 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
         </tr>
       </thead>
       <tbody>
-        <tr><td><span class="pos-badge pos-1">1</span></td><td><span data-t="FC Marrec">FC Marrec</span></td><td>4</td><td>4</td><td>0</td><td>0</td><td>16</td><td>2</td><td class="dg-pos">+14</td><th scope="row" class="pts-cell" style="text-align:right">12</th></tr>
-        <tr><td><span class="pos-badge pos-2">2</span></td><td><span data-t="Pana Futbol Club">Pana Futbol Club</span></td><td>4</td><td>3</td><td>1</td><td>0</td><td>17</td><td>3</td><td class="dg-pos">+14</td><th scope="row" class="pts-cell" style="text-align:right">10</th></tr>
-        <tr><td><span class="pos-badge pos-3">3</span></td><td><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></td><td>4</td><td>2</td><td>1</td><td>1</td><td>11</td><td>4</td><td class="dg-pos">+7</td><th scope="row" class="pts-cell" style="text-align:right">7</th></tr>
-        <tr><td><span class="pos-badge">4</span></td><td><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></td><td>4</td><td>2</td><td>0</td><td>2</td><td>15</td><td>5</td><td class="dg-pos">+10</td><th scope="row" class="pts-cell" style="text-align:right">6</th></tr>
-        <tr><td><span class="pos-badge">5</span></td><td><span data-t="Starkhs">Starkhs</span></td><td>4</td><td>2</td><td>0</td><td>2</td><td>10</td><td>8</td><td class="dg-pos">+2</td><th scope="row" class="pts-cell" style="text-align:right">6</th></tr>
-        <tr><td><span class="pos-badge">6</span></td><td><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></td><td>4</td><td>1</td><td>0</td><td>3</td><td>6</td><td>13</td><td class="dg-neg">-7</td><th scope="row" class="pts-cell" style="text-align:right">3</th></tr>
-        <tr><td><span class="pos-badge">7</span></td><td><span data-t="J.NAVARRO">J.NAVARRO</span></td><td>4</td><td>1</td><td>0</td><td>3</td><td>4</td><td>22</td><td class="dg-neg">-18</td><th scope="row" class="pts-cell" style="text-align:right">3</th></tr>
-        <tr><td><span class="pos-badge">8</span></td><td><span data-t="Keltoi Vigo">Keltoi Vigo</span></td><td>4</td><td>0</td><td>0</td><td>4</td><td>2</td><td>24</td><td class="dg-neg">-22</td><th scope="row" class="pts-cell" style="text-align:right">0</th></tr>
+        <tr><td class="sel-cell"><input type="checkbox" class="team-select" value="FC Marrec" aria-label="Selecciona FC Marrec per comparar" checked/></td><td><span class="pos-badge pos-1">1</span></td><td><span data-t="FC Marrec">FC Marrec</span></td><td>4</td><td>4</td><td>0</td><td>0</td><td>16</td><td>2</td><td class="dg-pos">+14</td><th scope="row" class="pts-cell" style="text-align:right">12</th></tr>
+        <tr><td class="sel-cell"><input type="checkbox" class="team-select" value="Pana Futbol Club" aria-label="Selecciona Pana Futbol Club per comparar"/></td><td><span class="pos-badge pos-2">2</span></td><td><span data-t="Pana Futbol Club">Pana Futbol Club</span></td><td>4</td><td>3</td><td>1</td><td>0</td><td>17</td><td>3</td><td class="dg-pos">+14</td><th scope="row" class="pts-cell" style="text-align:right">10</th></tr>
+        <tr><td class="sel-cell"><input type="checkbox" class="team-select" value="Quatretonda C. F." aria-label="Selecciona Quatretonda C. F. per comparar"/></td><td><span class="pos-badge pos-3">3</span></td><td><span data-t="Quatretonda C. F.">Quatretonda C. F.</span></td><td>4</td><td>2</td><td>1</td><td>1</td><td>11</td><td>4</td><td class="dg-pos">+7</td><th scope="row" class="pts-cell" style="text-align:right">7</th></tr>
+        <tr><td class="sel-cell"><input type="checkbox" class="team-select" value="Neymar &amp; Friends" aria-label="Selecciona Neymar &amp; Friends per comparar"/></td><td><span class="pos-badge">4</span></td><td><span data-t="Neymar &amp; Friends">Neymar &amp; Friends</span></td><td>4</td><td>2</td><td>0</td><td>2</td><td>15</td><td>5</td><td class="dg-pos">+10</td><th scope="row" class="pts-cell" style="text-align:right">6</th></tr>
+        <tr><td class="sel-cell"><input type="checkbox" class="team-select" value="Starkhs" aria-label="Selecciona Starkhs per comparar"/></td><td><span class="pos-badge">5</span></td><td><span data-t="Starkhs">Starkhs</span></td><td>4</td><td>2</td><td>0</td><td>2</td><td>10</td><td>8</td><td class="dg-pos">+2</td><th scope="row" class="pts-cell" style="text-align:right">6</th></tr>
+        <tr><td class="sel-cell"><input type="checkbox" class="team-select" value="Andamiajes Galocha FC" aria-label="Selecciona Andamiajes Galocha FC per comparar"/></td><td><span class="pos-badge">6</span></td><td><span data-t="Andamiajes Galocha FC">Andamiajes Galocha FC</span></td><td>4</td><td>1</td><td>0</td><td>3</td><td>6</td><td>13</td><td class="dg-neg">-7</td><th scope="row" class="pts-cell" style="text-align:right">3</th></tr>
+        <tr><td class="sel-cell"><input type="checkbox" class="team-select" value="J.NAVARRO" aria-label="Selecciona J.NAVARRO per comparar"/></td><td><span class="pos-badge">7</span></td><td><span data-t="J.NAVARRO">J.NAVARRO</span></td><td>4</td><td>1</td><td>0</td><td>3</td><td>4</td><td>22</td><td class="dg-neg">-18</td><th scope="row" class="pts-cell" style="text-align:right">3</th></tr>
+        <tr><td class="sel-cell"><input type="checkbox" class="team-select" value="Keltoi Vigo" aria-label="Selecciona Keltoi Vigo per comparar"/></td><td><span class="pos-badge">8</span></td><td><span data-t="Keltoi Vigo">Keltoi Vigo</span></td><td>4</td><td>0</td><td>0</td><td>4</td><td>2</td><td>24</td><td class="dg-neg">-22</td><th scope="row" class="pts-cell" style="text-align:right">0</th></tr>
       </tbody>
     </table>
   </section>
+
+    <aside aria-label="Mètriques de rendiment" class="card controls metrics-card" hidden id="metrics-card">
+    <fieldset id="metrics">
+      <legend>Mètriques de rendiment</legend>
+      <div class="metric-options">
+        <label title="Hatstats"><input checked type="checkbox" value="0"/> HtS</label>
+        <label title="PStats"><input checked type="checkbox" value="1"/> PStats</label>
+        <label title="Defensa Hatstats"><input checked type="checkbox" value="2"/> DEF</label>
+        <label title="Mig camp Hatstats"><input checked type="checkbox" value="3"/> MC</label>
+        <label title="Atac Hatstats"><input checked type="checkbox" value="4"/> AT</label>
+      </div>
+      <button type="button" class="btn-mini" id="btn-no-metrics" style="margin-top:10px">Cap mètrica</button>
+    </fieldset>
+    </aside>
+  </div>
 
   <section aria-label="Controls de visualització" class="card controls" data-artifact-component="filters" hidden id="filters" tabindex="0">
     <fieldset>
@@ -628,16 +661,6 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
         </div>
       </div>
       <div class="team-options" id="teams"></div>
-    </fieldset>
-    <fieldset>
-      <legend>Mètriques de rendiment</legend>
-      <div class="metric-options">
-        <label><input checked type="checkbox" value="0"/> Hatstats</label>
-        <label><input checked type="checkbox" value="1"/> PStats</label>
-        <label><input checked type="checkbox" value="2"/> Defensa Hatstats</label>
-        <label><input checked type="checkbox" value="3"/> Mig camp Hatstats</label>
-        <label><input checked type="checkbox" value="4"/> Atac Hatstats</label>
-      </div>
     </fieldset>
   </section>
 
@@ -736,7 +759,7 @@ const RESULTATS_PARTITS={"773711780": {"home": "FC Marrec", "away": "Starkhs", "
 'use strict';
 const el=id=>document.getElementById(id), teams=el('teams'), all={checked:false}, filters=el('filters');
 const names=['Hatstats','PStats','Defensa Hatstats','Mig camp Hatstats','Atac Hatstats'];
-const choices=Array.from(filters.querySelectorAll('fieldset:last-of-type input'));
+const choices=Array.from(document.querySelectorAll('#metrics input'));
 const active=()=>choices.filter(c=>c.checked&&!c.disabled).map(c=>Number(c.value));
 const nf=new Intl.NumberFormat('ca-ES',{maximumFractionDigits:2});
 const pf=new Intl.NumberFormat('ca-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -757,7 +780,7 @@ let rows=[], clubOptions=[], chosen=new Set(), initialized=false, charts=[];
 const palette=['#047857','#1d4ed8','#c2410c','#7e22ce','#be123c','#4d7c0f','#3730a3','#92400e'];
 const dashes=['none','8 3','3 3','10 3 2 3','6 2 2 2','2 2','12 4','5 3 1 3'];
 
-function fallback(message){el('status').textContent=message;charts=[];for(const id of ['filters','plot','plot-p','compare','averages','detail'])el(id).hidden=true;}
+function fallback(message){el('status').textContent=message;charts=[];for(const id of ['filters','metrics-card','plot','plot-p','compare','averages','detail'])el(id).hidden=true;}
 
 function comparisonPanel(suffix){
   const panel=el('plot').cloneNode(true);
@@ -811,7 +834,7 @@ function render(){
   if(multi)tr.children[2].style.textAlign='left';
   el('empty').hidden=show.length>0;
   el('detail').hidden=!clubs.length||!keys.length;
-  filters.hidden=false;
+  filters.hidden=false;el('metrics-card').hidden=false;
 }
 
 function draw({suffix,keys,byClub,multi}){
@@ -911,6 +934,8 @@ async function refresh(keys){
   repaint();
 }
 
+el('metrics').addEventListener('change',()=>repaint());
+el('btn-no-metrics').addEventListener('click',()=>{choices.forEach(c=>{c.checked=false;});repaint();});
 filters.addEventListener('change',event=>{const input=event.target;if(teams.contains(input)){if(input.checked)chosen.add(input.value);else chosen.delete(input.value);}repaint();});
 
 // Botons de selecció ràpida
@@ -1022,7 +1047,12 @@ refresh([...sources.keys()]);
 function sel(){return new Set([...q('#teams input:checked')].map(i=>i.nextElementSibling.textContent));}
 function mark(){const S=sel();
  q('[data-t]').forEach(n=>n.classList.toggle('sel',S.has(n.dataset.t)));
+ q('.team-select').forEach(i=>{i.checked=S.has(i.value);});
 }
+q('.team-select').forEach(i=>i.addEventListener('change',()=>{
+ const pill=[...q('#teams input')].find(p=>p.nextElementSibling.textContent===i.value);
+ if(pill){pill.checked=i.checked;pill.dispatchEvent(new Event('change',{bubbles:true}));}
+}));
 document.getElementById('filters').addEventListener('change',()=>setTimeout(mark,0));
 document.getElementById('btn-marrec').addEventListener('click',()=>setTimeout(mark,0));
 document.getElementById('btn-all').addEventListener('click',()=>setTimeout(mark,0));

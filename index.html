@@ -704,27 +704,6 @@ section[aria-labelledby=cl-t] td:nth-child(3), section[aria-labelledby=cl-t] the
     </table>
   </section>
 
-  <section aria-labelledby="detail-title" class="card scroll" data-artifact-component="table" hidden id="detail" tabindex="0">
-    <div class="sec-head">
-      <h2 id="detail-title">📋 Detall per partit</h2>
-    </div>
-    <table>
-      <caption>El guió indica que no hi ha cap valor registrat.</caption>
-      <thead id="thead">
-        <tr>
-          <th scope="col">Jornada</th>
-          <th scope="col">Partit</th>
-          <th scope="col">Hatstats</th>
-          <th scope="col">PStats</th>
-          <th scope="col">Defensa</th>
-          <th scope="col">Mig Camp</th>
-          <th scope="col">Atac</th>
-        </tr>
-      </thead>
-      <tbody id="tbody"></tbody>
-    </table>
-    <p hidden id="empty">No hi ha jornades amb dades per mostrar.</p>
-  </section>
 
   <section aria-labelledby="ca-t" class="card">
     <div class="sec-head">
@@ -782,7 +761,7 @@ let rows=[], clubOptions=[], chosen=new Set(), initialized=false, charts=[];
 const palette=['#047857','#1d4ed8','#c2410c','#7e22ce','#be123c','#4d7c0f','#3730a3','#92400e'];
 const dashes=['none','8 3','3 3','10 3 2 3','6 2 2 2','2 2','12 4','5 3 1 3'];
 
-function fallback(message){el('status').hidden=false;el('status').textContent=message;charts=[];for(const id of ['filters','metrics-card','plot','plot-p','compare','averages','detail'])el(id).hidden=true;}
+function fallback(message){el('status').hidden=false;el('status').textContent=message;charts=[];for(const id of ['filters','metrics-card','plot','plot-p','compare','averages'])el(id).hidden=true;}
 
 function comparisonPanel(suffix){
   const panel=el('plot').cloneNode(true);
@@ -816,7 +795,6 @@ function render(){
   avgPanel.hidden=!clubs.length;
   const detail=rounds.flatMap((_,i)=>byClub.map(c=>c.data[i]));
   const seen=detail.filter(r=>keys.some(i=>r.values[i]!==null));
-  const show=all.checked&&keys.length?detail:seen;
   el('title').textContent=multi?'Comparació d’equips':clubs.length?`Estadístiques: ${clubs[0][1]}`:'Marrec | Estadístiques';
   const missing=[...datasets.values()].filter(x=>x===null).length;
   el('status').textContent=(!clubs.length?'Marca com a mínim un equip.':!keys.length?'':`${multi?`${clubs.length} equips seleccionats · `:''}${new Set(seen.map(r=>r.round)).size} de ${rounds.length} jornades amb dades`)+(missing?` (${missing} sense carregar)`:'');
@@ -831,12 +809,6 @@ function render(){
   }
   if(multi)for(const key of keys){const suffix='-c'+key;el('plot'+suffix).hidden=false;charts.push({suffix,keys:[key],byClub,multi:true});}
   for(const chart of charts){const {suffix,keys:selected}=chart;el('plot-title'+suffix).textContent=(selected.length===1?'📊 '+names[selected[0]]:'📈 Hatstats i desglossament')+' per jornada';draw(chart);}
-  const thead=el('thead'), tbody=el('tbody');thead.replaceChildren();tbody.replaceChildren();
-  const tr=add(thead,'tr');['Jornada',...(multi?['Equip']:[]),'Partit',...keys.map(i=>names[i])].forEach(label=>{add(tr,'th',label).scope='col';});
-  for(const r of show){const row=add(tbody,'tr');add(row,'th',r.round).scope='row';if(multi){const clubCell=add(row,'td');add(clubCell,'span',r.club).dataset.t=r.club;}const result=RESULTATS_PARTITS[r.matchId];const match=add(row,'td');match.style.textAlign='left';if(result){add(match,'span',result.home).dataset.t=result.home;match.append(' ');const sc=add(match,'strong',result.score);sc.style.fontWeight='700';match.append(' ');add(match,'span',result.away).dataset.t=result.away;}else if(r.match){r.match.split(' – ').forEach((name,i)=>{if(i)match.append(' – ');add(match,'span',name).dataset.t=name;});}else match.textContent='—';keys.forEach(i=>add(row,'td',fmt(r.values[i],i)));}
-  if(multi)tr.children[2].style.textAlign='left';
-  el('empty').hidden=show.length>0;
-  el('detail').hidden=!clubs.length||!keys.length;
   filters.hidden=false;el('metrics-card').hidden=false;
 }
 
@@ -1066,7 +1038,6 @@ q('section[aria-labelledby="cl-t"] [data-t]').forEach(n=>{
 document.getElementById('filters').addEventListener('change',()=>setTimeout(mark,0));
 document.getElementById('btn-marrec').addEventListener('click',()=>setTimeout(mark,0));
 document.getElementById('btn-all').addEventListener('click',()=>setTimeout(mark,0));
-new MutationObserver(mark).observe(document.getElementById('tbody'),{childList:true});
 new MutationObserver(mark).observe(document.getElementById('averages-body'),{childList:true});
 new MutationObserver(mark).observe(document.getElementById('teams'),{childList:true});
 mark();})();

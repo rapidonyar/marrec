@@ -641,11 +641,11 @@ section[aria-labelledby=cl-t] td:nth-child(3), section[aria-labelledby=cl-t] the
     <fieldset id="metrics">
       <legend>Gràfics de rendiment</legend>
       <div class="metric-options">
-        <label title="Hatstats"><input checked type="checkbox" value="0"/> HtS</label>
+        <label title="Hatstats"><input checked type="checkbox" value="0"/> HatStats</label>
         <label title="PStats"><input checked type="checkbox" value="1"/> PStats</label>
-        <label title="Defensa Hatstats"><input checked type="checkbox" value="2"/> DEF</label>
-        <label title="Mig camp Hatstats"><input checked type="checkbox" value="3"/> MC</label>
-        <label title="Atac Hatstats"><input checked type="checkbox" value="4"/> AT</label>
+        <label title="Defensa Hatstats"><input checked type="checkbox" value="2"/> Defensa</label>
+        <label title="Mig camp Hatstats"><input checked type="checkbox" value="3"/> Mig Camp</label>
+        <label title="Atac Hatstats"><input checked type="checkbox" value="4"/> Atac</label>
       </div>
       <button type="button" class="btn-mini" id="btn-no-metrics" style="margin-top:10px">Cap gràfic</button>
     </fieldset>
@@ -1055,6 +1055,13 @@ q('.team-select').forEach(i=>i.addEventListener('change',()=>{
  const pill=[...q('#teams input')].find(p=>p.nextElementSibling.textContent===i.value);
  if(pill){pill.checked=i.checked;pill.dispatchEvent(new Event('change',{bubbles:true}));}
 }));
+q('section[aria-labelledby="cl-t"] [data-t]').forEach(n=>{
+ n.style.cursor='pointer';n.title='Clica per seleccionar o desseleccionar l’equip';
+ n.addEventListener('click',()=>{
+  const box=[...q('.team-select')].find(i=>i.value===n.dataset.t);
+  if(box){box.checked=!box.checked;box.dispatchEvent(new Event('change',{bubbles:true}));}
+ });
+});
 document.getElementById('filters').addEventListener('change',()=>setTimeout(mark,0));
 document.getElementById('btn-marrec').addEventListener('click',()=>setTimeout(mark,0));
 document.getElementById('btn-all').addEventListener('click',()=>setTimeout(mark,0));

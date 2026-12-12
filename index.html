@@ -1337,27 +1337,37 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
     if (!/^jornada\d+$/.test(key)) continue;
     let rows;
     try { rows = JSON.parse(raw).slice(1); } catch { continue; }
-    for (const r of rows) {
-      if (r.length < 17) continue;
-      const name = String(r[0]).trim();
-      if (!sums.has(name)) sums.set(name, {n: 0, v: cols.map(() => 0)});
-      const s = sums.get(name);
-      s.n++;
-      cols.forEach((c, i) => { s.v[i] += Number(r[c]) || 0; });
+    for (let i = 0; i + 1 < rows.length; i += 2) {
+      // Les files van per parelles: local, visitant. El MC del local ja porta
+      // el bonus de casa (+19,892%); el neutralitzem per fer el promig.
+      for (const [venue, r] of [['home', rows[i]], ['away', rows[i + 1]]]) {
+        if (r.length < 17) continue;
+        const name = String(r[0]).trim();
+        if (!sums.has(name)) sums.set(name, {n: 0, v: cols.map(() => 0)});
+        const s = sums.get(name);
+        s.n++;
+        cols.forEach((c, k) => {
+          let v = Number(r[c]) || 0;
+          if (c === 3 && venue === 'home') v = ((4 * v - 3) / 1.19892 + 3) / 4;
+          s.v[k] += v;
+        });
+      }
     }
   }
-  const avgRow = name => {
+  const avgRow = (name, isHome) => {
     const s = sums.get(name);
     if (!s || !s.n) return null;
     const row = new Array(17).fill(0);
     cols.forEach((c, i) => { row[c] = s.v[i] / s.n; });
+    // Reapliquem el bonus de casa al MC de l'equip local.
+    if (isHome) row[3] = ((4 * row[3] - 3) * 1.19892 + 3) / 4;
     return row;
   };
   const pct = v => (v * 100).toLocaleString('ca-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '%';
   for (const li of document.querySelectorAll('.cal .jor:not(.done) li')) {
     const names = [...li.querySelectorAll('[data-t]')].map(n => n.dataset.t);
     if (names.length !== 2) continue;
-    const local = avgRow(names[0]), visitant = avgRow(names[1]);
+    const local = avgRow(names[0], true), visitant = avgRow(names[1], false);
     if (!local || !visitant) continue;
     const p = prob(local, visitant);
     if (!p) continue;

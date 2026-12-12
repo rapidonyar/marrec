@@ -1403,5 +1403,134 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
   }
 })();
 </script>
+<script>
+(() => {
+  const prob = window.__probabilitats;
+  if (!prob || typeof DADES === 'undefined') return;
+  const calSection = document.querySelector('section[aria-labelledby="ca-t"]');
+  const classifBody = document.querySelector('section[aria-labelledby="cl-t"] tbody');
+  if (!calSection || !classifBody) return;
+  const cols = [3, 4, 5, 6, 7, 8, 9, 15, 16];
+  const sums = new Map();
+  for (const [key, raw] of Object.entries(DADES)) {
+    if (!/^jornada\d+$/.test(key)) continue;
+    let rows;
+    try { rows = JSON.parse(raw).slice(1); } catch { continue; }
+    for (let i = 0; i + 1 < rows.length; i += 2) {
+      for (const [venue, r] of [['home', rows[i]], ['away', rows[i + 1]]]) {
+        if (r.length < 17) continue;
+        const name = String(r[0]).trim();
+        if (!sums.has(name)) sums.set(name, {n: 0, v: cols.map(() => 0)});
+        const s = sums.get(name);
+        s.n++;
+        cols.forEach((c, k) => {
+          let v = Number(r[c]) || 0;
+          if (c === 3 && venue === 'home') v = ((4 * v - 3) / 1.19892 + 3) / 4;
+          s.v[k] += v;
+        });
+      }
+    }
+  }
+  const avgRow = (name, isHome) => {
+    const s = sums.get(name);
+    if (!s || !s.n) return null;
+    const row = new Array(17).fill(0);
+    cols.forEach((c, i) => { row[c] = s.v[i] / s.n; });
+    if (isHome) row[3] = ((4 * row[3] - 3) * 1.19892 + 3) / 4;
+    return row;
+  };
+  const table = new Map();
+  for (const tr of classifBody.querySelectorAll('tr')) {
+    const name = tr.children[2]?.textContent.trim();
+    if (!name) continue;
+    table.set(name, {
+      name,
+      own: !!tr.querySelector('.team-select')?.checked,
+      pts: Number(tr.children[10]?.textContent) || 0,
+      gf: Number(tr.children[7]?.textContent) || 0,
+      gc: Number(tr.children[8]?.textContent) || 0,
+      xpts: 0, xgf: 0, xgc: 0
+    });
+  }
+  let remaining = 0;
+  for (const li of document.querySelectorAll('.cal .jor:not(.done) li')) {
+    const names = [...li.querySelectorAll('[data-t]')].map(n => n.dataset.t);
+    if (names.length !== 2) continue;
+    const local = avgRow(names[0], true), visitant = avgRow(names[1], false);
+    const home = table.get(names[0]), away = table.get(names[1]);
+    if (!local || !visitant || !home || !away) continue;
+    const p = prob(local, visitant);
+    if (!p) continue;
+    remaining++;
+    home.xpts += 3 * p.victoriaLocal + p.empat;
+    away.xpts += 3 * p.victoriaVisitant + p.empat;
+    home.xgf += p.xgLocal; home.xgc += p.xgVisitant;
+    away.xgf += p.xgVisitant; away.xgc += p.xgLocal;
+  }
+  if (!remaining || !table.size) return;
+  const rows = [...table.values()].map(t => ({
+    ...t,
+    finalPts: t.pts + t.xpts,
+    finalGf: t.gf + t.xgf,
+    finalGc: t.gc + t.xgc
+  })).sort((a, b) => b.finalPts - a.finalPts ||
+    (b.finalGf - b.finalGc) - (a.finalGf - a.finalGc) ||
+    b.finalGf - a.finalGf ||
+    a.name.localeCompare(b.name, 'ca'));
+  const fmt1 = v => v.toLocaleString('ca-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const section = document.createElement('section');
+  section.className = 'card scroll';
+  section.setAttribute('aria-labelledby', 'proj-title');
+  const head = document.createElement('div');
+  head.className = 'sec-head';
+  const h2 = document.createElement('h2');
+  h2.id = 'proj-title';
+  h2.textContent = '🔮 Classificació final projectada';
+  const sub = document.createElement('p');
+  sub.textContent = 'Punts actuals més els punts esperats dels partits restants segons la previsió per mitjanes (MC neutralitzat amb bonus de casa); GF i GC projectats amb l’xG';
+  head.append(h2, sub);
+  const tbl = document.createElement('table');
+  tbl.innerHTML = '<thead><tr><th scope="col" style="text-align:center">Pos.</th><th scope="col">Equip</th>' +
+    '<th scope="col">Punts actuals</th><th scope="col">Punts restants</th><th scope="col">Punts finals</th>' +
+    '<th scope="col">GF</th><th scope="col">GC</th><th scope="col">DG</th></tr></thead>';
+  const tbody = document.createElement('tbody');
+  rows.forEach((t, i) => {
+    const tr = document.createElement('tr');
+    const dg = Math.round(t.finalGf) - Math.round(t.finalGc);
+    const cells = [
+      `<span class="pos-badge${i < 3 ? ' pos-' + (i + 1) : ''}">${i + 1}</span>`,
+      null,
+      String(t.pts),
+      fmt1(t.xpts),
+      fmt1(t.finalPts),
+      String(Math.round(t.finalGf)),
+      String(Math.round(t.finalGc)),
+      (dg > 0 ? '+' : '') + dg
+    ];
+    cells.forEach((value, k) => {
+      const td = document.createElement(k === 4 ? 'th' : 'td');
+      if (k === 4) { td.scope = 'row'; td.className = 'pts-cell'; td.style.textAlign = 'right'; }
+      if (k === 1) {
+        const span = document.createElement('span');
+        span.dataset.t = t.name;
+        span.textContent = t.name;
+        if (t.own) { span.style.fontWeight = '800'; span.style.color = 'var(--accent-dark)'; }
+        td.append(span);
+      } else if (k === 0) {
+        td.style.textAlign = 'center';
+        td.innerHTML = value;
+      } else {
+        if (k === 7) td.className = dg > 0 ? 'dg-pos' : (dg < 0 ? 'dg-neg' : '');
+        td.textContent = value;
+      }
+      tr.append(td);
+    });
+    tbody.append(tr);
+  });
+  tbl.append(tbody);
+  section.append(head, tbl);
+  calSection.after(section);
+})();
+</script>
 </body>
 </html>

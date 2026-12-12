@@ -795,7 +795,7 @@ function render(){
     const valid=club.data.filter(r=>r.values[0]!==null || r.values[1]!==null);
     const mean=k=>{const values=club.data.map(r=>r.values[k]).filter(v=>v!==null);return values.length?values.reduce((a,b)=>a+b,0)/values.length:null;};
     const tr=add(avgBody,'tr');const name=add(tr,'td');add(name,'span',club.name).dataset.t=club.name;
-    add(tr,'td',String(valid.length));add(tr,'td',fmt(mean(0),0));add(tr,'td',fmt(mean(1),1));
+    add(tr,'td',String(valid.length));add(tr,'td',mean(0)===null?'—':String(Math.round(mean(0))));add(tr,'td',fmt(mean(1),1));
   }
   avgPanel.hidden=!clubs.length;
   const detail=rounds.flatMap((_,i)=>byClub.map(c=>c.data[i]));
@@ -1223,6 +1223,7 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
   const prob = window.__probabilitats;
   if (!prob) return;
   const fmt2 = v => v.toLocaleString('ca-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const fmt1 = v => v.toLocaleString('ca-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1});
   const punts = new Map();
   const ensure = n => { if (!punts.has(n)) punts.set(n, {pts: 0, xpts: 0}); return punts.get(n); };
   for (const li of document.querySelectorAll('.cal .jor.done li')) {
@@ -1257,7 +1258,7 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
       if (!d) continue;
       const dif = d.pts - d.xpts;
       const c1 = document.createElement('td'); c1.className = 'xpts-cell'; c1.textContent = d.pts;
-      const c2 = document.createElement('td'); c2.textContent = fmt2(d.xpts);
+      const c2 = document.createElement('td'); c2.textContent = fmt1(d.xpts);
       const c3 = document.createElement('td'); c3.className = dif >= 0 ? 'dg-pos' : 'dg-neg';
       c3.textContent = (dif >= 0 ? '+' : '−') + fmt2(Math.abs(dif));
       tr.append(c1, c2, c3);
@@ -1265,6 +1266,62 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
   }
   new MutationObserver(decorate).observe(tbody, {childList: true});
   decorate();
+})();
+</script>
+<script>
+(() => {
+  const table = document.querySelector('#averages table');
+  const tbody = document.getElementById('averages-body');
+  if (!table || !tbody) return;
+  const style = document.createElement('style');
+  style.textContent = '#averages thead th.sortable{cursor:pointer;user-select:none} #averages thead th.sortable:hover{color:var(--accent-dark)} #averages .sort-ind{font-size:0.7em;margin-left:4px}';
+  document.head.append(style);
+  const headers = [...table.querySelectorAll('thead th')];
+  let sortCol = 2, sortDir = -1; // per defecte: HatStats descendent
+  const val = (tr, i) => {
+    const t = (tr.children[i]?.textContent || '').trim().replace('−', '-').replace('+', '').replace(',', '.');
+    const n = parseFloat(t);
+    return Number.isFinite(n) ? n : -Infinity;
+  };
+  function applySort() {
+    const rows = [...tbody.querySelectorAll('tr')].filter(tr => tr.children.length >= 7);
+    if (rows.length < 2) return;
+    const sorted = [...rows].sort((a, b) => sortDir * (val(a, sortCol) - val(b, sortCol)) ||
+      a.children[0].textContent.trim().localeCompare(b.children[0].textContent.trim(), 'ca'));
+    if (sorted.every((tr, i) => tr === rows[i])) return;
+    for (const tr of sorted) tbody.append(tr);
+  }
+  function markHeaders() {
+    headers.forEach((th, i) => {
+      th.querySelector('.sort-ind')?.remove();
+      th.removeAttribute('aria-sort');
+      if (i === sortCol) {
+        const s = document.createElement('span');
+        s.className = 'sort-ind';
+        s.textContent = sortDir === -1 ? '▼' : '▲';
+        th.append(s);
+        th.setAttribute('aria-sort', sortDir === -1 ? 'descending' : 'ascending');
+      }
+    });
+  }
+  headers.forEach((th, i) => {
+    if (i < 2) return;
+    th.classList.add('sortable');
+    th.title = 'Prem per ordenar per aquest concepte';
+    th.tabIndex = 0;
+    const activate = () => {
+      if (sortCol === i) sortDir = -sortDir;
+      else { sortCol = i; sortDir = -1; }
+      markHeaders();
+      applySort();
+    };
+    th.addEventListener('click', activate);
+    th.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+    });
+  });
+  new MutationObserver(() => { markHeaders(); applySort(); }).observe(tbody, {childList: true});
+  markHeaders();
 })();
 </script>
 </body>

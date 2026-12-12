@@ -1329,7 +1329,7 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
   const prob = window.__probabilitats;
   if (!prob || typeof DADES === 'undefined') return;
   const style = document.createElement('style');
-  style.textContent = '.jor:not(.done) li{cursor:pointer} .jor li .prob{grid-column:1/-1;margin-top:2px} ' +
+  style.textContent = '.jor:not(.done){cursor:pointer} .jor li .prob{grid-column:1/-1;margin-top:2px} ' +
     '.jor li .prob-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--surface-alt);border:1px solid var(--border)} ' +
     '.jor li .prob-bar span{display:block;height:100%} .jor li .prob-bar .p1{background:#1f9bd8} ' +
     '.jor li .prob-bar .px{background:#cbd5e1} .jor li .prob-bar .p2{background:#d93a36}';
@@ -1390,17 +1390,21 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
     }
     wrap.append(bar);
     li.append(wrap);
-    li.title = 'Prem per veure la previsió segons mitjanes';
-    li.tabIndex = 0;
-    li.setAttribute('role', 'button');
-    li.setAttribute('aria-expanded', 'false');
+  }
+  for (const card of document.querySelectorAll('.cal .jor:not(.done)')) {
+    const wraps = [...card.querySelectorAll('li .prob')];
+    if (!wraps.length) continue;
+    card.title = 'Prem per veure les previsions segons mitjanes';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-expanded', 'false');
     const toggle = () => {
-      const show = wrap.style.display === 'none';
-      wrap.style.display = show ? 'block' : 'none';
-      li.setAttribute('aria-expanded', String(show));
+      const show = wraps.some(w => w.style.display === 'none');
+      for (const w of wraps) w.style.display = show ? 'block' : 'none';
+      card.setAttribute('aria-expanded', String(show));
     };
-    li.addEventListener('click', toggle);
-    li.addEventListener('keydown', e => {
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
     });
   }

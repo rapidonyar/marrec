@@ -1333,7 +1333,7 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
     '.jor li .prob-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--surface-alt);border:1px solid var(--border)} ' +
     '.jor li .prob-bar span{display:block;height:100%} .jor li .prob-bar .p1{background:#1f9bd8} ' +
     '.jor li .prob-bar .px{background:#cbd5e1} .jor li .prob-bar .p2{background:#d93a36} ' +
-    '.jor li .prob{position:relative} .prob-tip{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);' +
+    '.jor li .prob{position:relative;align-items:center;gap:8px} .prob .xg{font-weight:800;font-size:0.82rem;font-variant-numeric:tabular-nums;min-width:34px} .prob .xg-home{color:#1f9bd8;text-align:right} .prob .xg-away{color:#d93a36} .jor li .prob-bar{flex:1} .prob-tip{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);' +
     'background:#ffffff;border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 14px rgba(15,23,42,.18);' +
     'padding:5px 9px;font-size:0.82rem;color:var(--ink);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;z-index:5} ' +
     '.jor li .prob:hover .prob-tip{opacity:1} ' +
@@ -1399,7 +1399,13 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
       seg.style.width = (v * 100) + '%';
       bar.append(seg);
     }
-    wrap.append(bar, tip);
+    const xgHome = document.createElement('span');
+    xgHome.className = 'xg xg-home';
+    xgHome.textContent = p.xgLocal.toLocaleString('ca-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    const xgAway = document.createElement('span');
+    xgAway.className = 'xg xg-away';
+    xgAway.textContent = p.xgVisitant.toLocaleString('ca-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    wrap.append(xgHome, bar, xgAway, tip);
     li.append(wrap);
   }
   for (const card of document.querySelectorAll('.cal .jor:not(.done)')) {
@@ -1411,7 +1417,7 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
     card.setAttribute('aria-expanded', 'false');
     const toggle = () => {
       const show = wraps.some(w => w.style.display === 'none');
-      for (const w of wraps) w.style.display = show ? 'block' : 'none';
+      for (const w of wraps) w.style.display = show ? 'flex' : 'none';
       card.setAttribute('aria-expanded', String(show));
     };
     card.addEventListener('click', toggle);

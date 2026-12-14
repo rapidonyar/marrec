@@ -124,6 +124,13 @@ header.card::after {
 }
 .next-match .nm-teams { display: block; margin-top: 3px; font-size: 1.02rem; font-weight: 500; }
 .next-match .nm-teams strong { font-weight: 800; }
+.next-match .prob { display: flex; position: relative; align-items: center; gap: 8px; margin-top: 9px; padding: 5px 10px; background: rgba(255, 255, 255, 0.94); border-radius: 8px; }
+.next-match .prob-bar { display: flex; flex: 1; min-width: 130px; height: 8px; border-radius: 999px; overflow: hidden; background: var(--surface-alt); border: 1px solid var(--border); }
+.next-match .prob-bar span { display: block; height: 100%; }
+.next-match .prob-bar .p1 { background: #1f9bd8; }
+.next-match .prob-bar .px { background: #cbd5e1; }
+.next-match .prob-bar .p2 { background: #d93a36; }
+.next-match .prob:hover .prob-tip { opacity: 1; }
 .hero-brand {
   display: flex;
   align-items: center;
@@ -973,6 +980,22 @@ function renderNextMatch() {
   nextBtn.title = 'Clica per seleccionar els dos equips';
   nextBtn.setAttribute('aria-label', label);
 }
+function attachNextProb() {
+  if (!nextCard || !nextPair) return;
+  nextBtn.querySelector('.prob')?.remove();
+  const li = [...nextCard.querySelectorAll('li')].find(x => {
+    const n = [...x.querySelectorAll('[data-t]')].map(s => s.dataset.t);
+    return n.length === 2 && norm(n[0]) === norm(nextPair[0]) && norm(n[1]) === norm(nextPair[1]);
+  });
+  const src = li?.querySelector('.prob');
+  if (!src) return;
+  const line = src.cloneNode(true);
+  line.style.display = '';
+  nextBtn.append(line);
+  const extra = src.getAttribute('aria-label');
+  if (extra) nextBtn.setAttribute('aria-label', nextBtn.getAttribute('aria-label') + ' ' + extra + '.');
+}
+document.addEventListener('DOMContentLoaded', attachNextProb);
 function syncNextMatch() {
   if (!nextPair) return;
   const sel = [...chosen].map(id => clubOptions.find(c => c[0] === id)?.[1]).filter(Boolean).map(norm).sort().join('|');

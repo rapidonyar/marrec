@@ -939,7 +939,7 @@ el('btn-all').addEventListener('click', () => {
 
 // Proper partit de l'equip (llegit del calendari de la pàgina); en clicar-lo se seleccionen els dos equips
 const nextBtn = el('next-match');
-let nextPair = null;
+let nextPair = null, nextCard = null;
 function findNextMatch(team) {
   const target = norm(team);
   for (const jor of document.querySelectorAll('.cal .jor')) {
@@ -948,7 +948,7 @@ function findNextMatch(team) {
       const home = li.querySelector('.h')?.textContent.trim(), away = li.querySelector('.a')?.textContent.trim();
       if (home && away && (norm(home) === target || norm(away) === target)) {
         const h3 = jor.querySelector('h3');
-        return { home, away, round: h3.childNodes[0].textContent.trim(), date: h3.querySelector('small')?.textContent.trim() || '' };
+        return { home, away, card: jor, round: h3.childNodes[0].textContent.trim(), date: h3.querySelector('small')?.textContent.trim() || '' };
       }
     }
   }
@@ -957,6 +957,7 @@ function findNextMatch(team) {
 function renderNextMatch() {
   const m = findNextMatch(nextBtn.dataset.team);
   nextPair = m ? [m.home, m.away] : null;
+  nextCard = m ? m.card : null;
   nextBtn.hidden = !m;
   if (!m) return;
   nextBtn.replaceChildren();
@@ -979,6 +980,12 @@ function syncNextMatch() {
   nextBtn.setAttribute('aria-pressed', String(on));
   nextBtn.title = on ? 'Clica per tornar a només ' + nextBtn.dataset.team : 'Clica per seleccionar els dos equips';
 }
+// Obre o tanca la targeta de la jornada, que mostra les projeccions dels seus partits
+function toggleNextCard(open) {
+  if (!nextCard) return;
+  for (const w of nextCard.querySelectorAll('li .prob')) w.style.display = open ? 'flex' : 'none';
+  if (nextCard.hasAttribute('aria-expanded')) nextCard.setAttribute('aria-expanded', String(open));
+}
 nextBtn.addEventListener('click', () => {
   if (!nextPair) return;
   const pressed = nextBtn.getAttribute('aria-pressed') === 'true';
@@ -993,6 +1000,7 @@ nextBtn.addEventListener('click', () => {
   });
   repaint();
   filters.dispatchEvent(new Event('change', { bubbles: true }));
+  toggleNextCard(!pressed);
 });
 filters.addEventListener('change', syncNextMatch);
 for (const id of ['btn-ff', 'btn-marrec', 'btn-all']) el(id)?.addEventListener('click', () => setTimeout(syncNextMatch, 0));

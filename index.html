@@ -124,9 +124,10 @@ header.card::after {
 }
 .next-match .nm-teams { display: block; margin-top: 3px; font-size: 1.02rem; font-weight: 500; }
 .next-match .nm-teams strong { font-weight: 800; }
-.next-match .prob { display: flex; position: relative; align-items: center; gap: 8px; margin-top: 9px; padding: 5px 10px; background: rgba(6, 78, 59, 0.4); border: 1px solid rgba(110, 231, 183, 0.3); border-radius: 8px; }
+.next-match .prob { display: none; position: relative; align-items: center; gap: 8px; margin-top: 9px; padding: 5px 10px; background: rgba(6, 78, 59, 0.4); border: 1px solid rgba(110, 231, 183, 0.3); border-radius: 8px; }
 .next-match .prob .xg-home { color: #7dd3fc; }
 .next-match .prob .xg-away { color: #fca5a5; }
+.next-match[aria-pressed="true"] .prob { display: flex; }
 .next-match .prob-bar { display: flex; flex: 1; min-width: 130px; height: 8px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.25); }
 .next-match .prob-bar span { display: block; height: 100%; }
 .next-match .prob-bar .p1 { background: #1f9bd8; }

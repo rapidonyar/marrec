@@ -96,6 +96,21 @@ header.card::after {
 .hero-switch img { width: 32px; height: 32px; object-fit: contain; display: block; }
 .hero-switch:hover { background: rgba(255, 255, 255, 0.26); transform: translateY(-2px); }
 .hero-switch:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+.next-row { display: flex; gap: 10px; align-items: stretch; margin-top: 14px; }
+.next-row .next-match { margin-top: 0; }
+.training-link {
+  display: flex; align-items: center; justify-content: center;
+  width: 58px; flex: 0 0 auto;
+  color: #ffffff; text-decoration: none;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(110, 231, 183, 0.4);
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+  transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+.training-link:hover { background: rgba(16, 185, 129, 0.34); border-color: #6ee7b7; transform: translateY(-2px); }
+.training-link:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+.training-link svg { width: 30px; height: 30px; display: block; }
 .next-match {
   display: block;
   margin-top: 14px;
@@ -606,7 +621,7 @@ section[aria-labelledby=cl-t] td:nth-child(3), section[aria-labelledby=cl-t] the
         </div>
       </div>
       <p>Analitza l'evolució tàctica, compara els valors de HatStats i PStats i segueix la classificació jornada a jornada.</p>
-      <button type="button" class="next-match" id="next-match" data-team="FC Marrec" aria-pressed="false" hidden></button>
+      <div class="next-row"><button type="button" class="next-match" id="next-match" data-team="FC Marrec" aria-pressed="false" hidden></button><a class="training-link" href="ENTRENAMENT.html" title="Entrenament: com arriben els jugadors" aria-label="Entrenament: com arriben els jugadors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg></a></div>
       <div id="status" role="status">Les dades es carreguen des del llibre d’Excel.</div>
       <noscript><p>Si el canvas no s’executa, pots consultar les estadístiques als fulls de cada jornada.</p></noscript>
     </div>

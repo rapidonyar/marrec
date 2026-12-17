@@ -541,7 +541,14 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
 .jor.done[data-jornada] { cursor: pointer; }
 .jor.done[data-jornada]:focus-visible { outline: 3px solid var(--accent-mid); outline-offset: 2px; }
 .jor.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-light), var(--shadow-md); }
-.jor-stats { margin-top: 12px; border-top: 1px solid #bbf7d0; padding-top: 10px; }
+.jor-stats { }
+.jor-modal { border: none; border-radius: 18px; padding: 0; width: min(680px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); background: var(--surface); color: var(--ink); box-shadow: 0 24px 64px rgba(0,0,0,.35); }
+.jor-modal::backdrop { background: rgba(10, 25, 20, .55); backdrop-filter: blur(2px); }
+.jor-modal .modal-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px 12px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.jor-modal .modal-head h3 { margin: 0; font-size: 1.05rem; }
+.jor-modal .modal-close { flex: none; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--ink); font-size: 1rem; cursor: pointer; }
+.jor-modal .modal-close:hover { background: var(--accent-light); }
+.jor-modal .modal-body { padding: 14px 20px 20px; overflow-y: auto; }
 .jor-stats h4 { margin: 0 0 8px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-dark); }
 .jor.selected > ul { display: none; }
 .jor-stats .match { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
@@ -1118,13 +1125,19 @@ for (const [key, raw] of Object.entries(DADES)) {
     byRound.set(Number(m[1]), teams);
   } catch {}
 }
-let open = null;
-function close(card) {
-  if (!card) return;
-  card.classList.remove('selected');
-  card.setAttribute('aria-expanded', 'false');
-  card.querySelector('.jor-stats')?.remove();
-  if (open === card) open = null;
+const jorModal = document.createElement('dialog');
+jorModal.className = 'jor-modal';
+jorModal.innerHTML = '<div class="modal-head"><h3></h3><button type="button" class="modal-close" aria-label="Tanca">✕</button></div><div class="modal-body"></div>';
+document.body.append(jorModal);
+jorModal.querySelector('.modal-close').addEventListener('click', () => jorModal.close());
+jorModal.addEventListener('click', e => {
+  const r = jorModal.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) jorModal.close();
+});
+function showJornada(title, panel) {
+  jorModal.querySelector('.modal-head h3').textContent = title;
+  jorModal.querySelector('.modal-body').replaceChildren(panel);
+  if (!jorModal.open) jorModal.showModal();
 }
 
 const T_TLI = [0,0.002,0.004,0.002,0.015,0.026,0.042,0.037,0.075,0.075,0.088,0.107,0.119,0.145,0.160,0.178,0.175,0.213,0.231,0.262,0.276,0.316,0.394,0.455,0.541,0.589,0.630,0.672,0.682,0.685,0.728,0.729,0.765,0.781,0.776,0.793,0.841,0.824,0.859,0.839,0.906,0.912,0.929,0.930,0.959,0.896,0.891,0.926,0.875,0.889,0.928];
@@ -1228,12 +1241,10 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
   card.dataset.jornada = round;
   card.tabIndex = 0;
   card.setAttribute('role', 'button');
-  card.setAttribute('aria-expanded', 'false');
+  card.setAttribute('aria-haspopup', 'dialog');
   card.setAttribute('aria-label', `Jornada ${round}: prem per veure HatStats, PStats i probabilitats`);
   card.title = 'Prem per veure HatStats, PStats i probabilitats';
   const toggle = () => {
-    if (open === card) { close(card); return; }
-    close(open);
     const panel = document.createElement('div');
     panel.className = 'jor-stats';
     panel.setAttribute('role', 'region');
@@ -1255,10 +1266,7 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
       if (p) { const pr = probRow(rows[0], rows[1], p); if (pr) match.append(pr); }
       if (match.children.length) panel.append(match);
     }
-    card.append(panel);
-    card.classList.add('selected');
-    card.setAttribute('aria-expanded', 'true');
-    open = card;
+    showJornada(title, panel);
   };
   card.addEventListener('click', toggle);
   card.addEventListener('keydown', e => {

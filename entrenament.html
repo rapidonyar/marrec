@@ -87,7 +87,7 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3
 .hero h1{color:#fff;font-family:inherit;font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;line-height:1.15;margin:2px 0 0;letter-spacing:-.02em}
 .hero p.sub{color:#ecfdf5;margin:8px 0 0;font-size:.96rem;opacity:.92;position:relative;z-index:1}
 .hero .next-row{display:flex;gap:10px;align-items:stretch;margin-top:14px;position:relative;z-index:1}
-.hero .match-box{border:1px solid rgba(110,231,183,.4);background:rgba(16,185,129,.2);border-radius:12px;padding:10px 16px}
+.hero .match-box{display:block;margin:0;max-width:100%;padding:10px 16px;text-align:left;font:inherit;color:#fff;background:rgba(16,185,129,.2);border:1px solid rgba(110,231,183,.4);border-radius:12px;backdrop-filter:blur(4px)}
 .hero .match-box .lbl{display:block;color:#a7f3d0;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .hero .match-box .teams-line{display:block;margin-top:3px;font-size:1.02rem;font-weight:500}.hero .match-box .teams-line b{font-weight:800}
 .hero .back{width:58px;height:auto;margin:0;color:#fff;background:rgba(16,185,129,.2);border:1px solid rgba(110,231,183,.4);border-radius:12px}
@@ -112,7 +112,7 @@ details.subs summary{cursor:pointer;font-family:var(--display);font-size:12px;le
       <h1>Entrenament: FC Marrec</h1></div>
     </div>
     <p class="sub">Com arriben els jugadors al partit: forma, resistència i TSI de dijous a divendres, titulars i suplents.</p>
-    <div class="next-row"><div class="match-box"><div class="lbl">Proper partit · Jornada 6 · 19-12-2026</div><div class="teams-line"><b>FC Marrec</b> – Pana Futbol Club</div></div><a class="back" href="index.html" title="Torna a les estadístiques" aria-label="Torna a les estadístiques"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></a></div>
+    <div class="next-row"><button type="button" class="match-box"><div class="lbl">Proper partit · Jornada 6 · 19-12-2026</div><div class="teams-line"><b>FC Marrec</b> – Pana Futbol Club</div></button><a class="back" href="index.html" title="Torna a les estadístiques" aria-label="Torna a les estadístiques"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></a></div>
     <div class="status">
       <span class="pill"><b>Dijous</b> · dades carregades</span>
       <span class="pill pend" id="fripill"><b>Divendres 18/12</b> · pendent</span>

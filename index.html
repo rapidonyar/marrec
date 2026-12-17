@@ -812,7 +812,7 @@ function render(){
   const seen=detail.filter(r=>keys.some(i=>r.values[i]!==null));
   el('title').textContent=multi?'Comparació d’equips':clubs.length?`Estadístiques: ${clubs[0][1]}`:'Marrec | Estadístiques';
   const missing=[...datasets.values()].filter(x=>x===null).length;
-  el('status').textContent=(!clubs.length?'Marca com a mínim un equip.':!keys.length?'':`${multi?`${clubs.length} equips seleccionats · `:''}${new Set(seen.map(r=>r.round)).size} de ${rounds.length} jornades amb dades`)+(missing?` (${missing} sense carregar)`:'');
+  el('status').textContent=(!clubs.length?'Marca com a mínim un equip.':!keys.length?'':`${multi?`${clubs.length} equips seleccionats · `:''}${rounds.length} jugades i ${new Set(seen.map(r=>r.round)).size} amb dades`)+(missing?` (${missing} sense carregar)`:'');
   el('status').hidden=!el('status').textContent;
   const compare=el('compare');compare.hidden=!multi||!keys.length;
   const wanted=multi?keys.map(k=>'plot-c'+k):[];

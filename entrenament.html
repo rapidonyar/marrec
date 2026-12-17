@@ -107,7 +107,7 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3
     </div>
     <div class="legend" style="margin:10px 0 14px">
       <span><i class="hol"></i>Dijous</span><span><i class="fil"></i>Divendres</span>
-      <span style="color:var(--good)">▲ puja</span><span style="color:var(--bad)">▼ baixa</span>
+      <span style="color:var(--good)">▲ puja</span><span style="color:var(--bad)">▼ baixa</span><span><span style="color:#d93a36;font-weight:800">✚</span> lesionat</span><span>🟥 sancionat</span>
       <span class="note" id="scn">Escala de nivell 1 a 8</span>
     </div>
     <div class="teams" id="teams"></div>
@@ -125,6 +125,7 @@ const DATA = {"own": [{"n": "Zamarraga", "l": "PO", "tsi": 77750, "fo": 6, "re":
 
 const TEAMS=[{k:'own',name:'FC Marrec',col:'var(--own)',form:'3-5-2',role:'Local'},{k:'rival',name:'Pana Futbol Club',col:'var(--riv)',form:'2-5-3',role:'Visitant'}];
 const short=n=>n.replace(' FC','');
+const badge=p=>`${p.inj?' <span title="Lesionat" style="color:#d93a36;font-weight:800">✚</span>':''}${p.red?' <span title="Sancionat (vermella)">🟥</span>':''}`;
 const LN={PO:'Porter',DF:'Defenses',MC:'Mig del camp',DV:'Davanters'};
 let mode='f';
 const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
@@ -183,7 +184,7 @@ function renderTeams(){
         const gl=ticks.map(g=>`<div class="gl" style="left:${P(g)}"></div>`).join('');
         const tip=`${p.n}: ${lab} dijous ${T?nf(th0):th0}`+(fr0!=null?`, divendres ${T?nf(fr0):fr0}`:'');
         const txt=d==null?'pendent':d>0?'▲ +'+(T?nf(d):d):d<0?'▼ −'+(T?nf(-d):-d):'=';
-        body+=`<div class="row"><span class="nm">${p.n}</span><div class="track">${gl}${seg}
+        body+=`<div class="row"><span class="nm">${p.n}${badge(p)}</span><div class="track">${gl}${seg}
           <span class="dot" style="--c:${t.col};left:${P(th)}" title="${tip}"></span>
           ${fr!=null?`<span class="dot v" style="--c:${t.col};left:${P(fr)}" title="${tip}"></span>`:''}</div>
           <span class="dl ${d>0?'up':d<0?'dn':''}">${txt}</span></div>`;

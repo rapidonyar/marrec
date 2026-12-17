@@ -1,45 +1,45 @@
-equip;jugador;id;forma;resistencia;tsi;lesionat;sancionat
-FC Marrec;Zamarraga;477587011;6;8;77750;;
-FC Marrec;Gaona;476669881;8;7;188180;;
-FC Marrec;Tolboom;475684367;6;8;157290;;
-FC Marrec;Wieser;475025532;7;7;286900;;
-FC Marrec;Mallentin;474279220;8;7;374620;;
-FC Marrec;van der Steen;474376849;7;8;392840;;
-FC Marrec;Virgili;474454950;5;7;261830;;
-FC Marrec;Nyhus;475327115;6;8;305640;;
-FC Marrec;Türel;474080913;3;8;293960;;
-FC Marrec;Radin;475865018;6;7;304170;;
-FC Marrec;Ganji;476840868;7;8;360800;;
-FC Marrec;Perazo;459220212;5;3;0;;
-FC Marrec;Duggan;459220199;4;2;10;;
-FC Marrec;Dolay;474509191;7;8;423190;;
-FC Marrec;Bosschaerts;474717918;6;8;222190;;
-FC Marrec;Cardell;459220215;5;4;30;;
-FC Marrec;Schaltegger;473720828;6;8;412590;;
-FC Marrec;Silano;475422095;6;8;143190;si;
-FC Marrec;Alemany;502254054;6;7;1330;;
-FC Marrec;Durán;483132418;3;7;1850;;
-Pana Futbol Club;Astola;475620187;6;7;426770;;
-Pana Futbol Club;Andersson;474625458;7;7;300570;;
-Pana Futbol Club;Molins;477858088;5;7;360590;;
-Pana Futbol Club;Elordi;477734083;6;7;362400;;
-Pana Futbol Club;Tzenkov;476376795;7;7;410130;;
-Pana Futbol Club;Pacheco;477961077;7;7;406080;;
-Pana Futbol Club;Hellrung;474388220;6;7;383920;;
-Pana Futbol Club;Figan;477621744;6;7;175140;;
-Pana Futbol Club;Szczurko;473199699;7;6;225150;;
-Pana Futbol Club;Jotter;471257395;8;6;218150;;
-Pana Futbol Club;Zumalburu;499403436;4;5;440;;
-Pana Futbol Club;Lartuondo;516221141;5;6;270;;
-Pana Futbol Club;Mumtaz;480851333;6;8;98240;;
-Pana Futbol Club;Besemer;475921517;5;7;168980;;
-Pana Futbol Club;Olaya;415211962;4;1;0;si;
-Pana Futbol Club;Such;515628454;4;5;630;;
-Pana Futbol Club;Saurauer;416546898;3;1;0;;
-Pana Futbol Club;Milán;513432022;3;5;960;;
-Pana Futbol Club;Montagut;518331761;5;5;320;;
-Pana Futbol Club;Román;482514810;3;5;1090;;
-Pana Futbol Club;Argilés;472503483;5;4;2100;;
-Pana Futbol Club;Tamariz;516673814;4;5;370;;
-Pana Futbol Club;Pacheco S.;483560520;7;6;1400;;
-Pana Futbol Club;Kuhlenkamp;365647532;1;1;0;si;
+equip;jugador;id;forma;resistencia;tsi;lesionat;sancionat;darrera_posicio
+FC Marrec;Zamarraga;477587011;6;8;77750;;;GK
+FC Marrec;Gaona;476669881;8;7;188180;;;LW
+FC Marrec;Tolboom;475684367;6;8;157290;;;RW
+FC Marrec;Wieser;475025532;7;7;286900;;;IM
+FC Marrec;Mallentin;474279220;8;7;374620;;;IM
+FC Marrec;van der Steen;474376849;7;8;392840;;;IM
+FC Marrec;Virgili;474454950;5;7;261830;;;IM
+FC Marrec;Nyhus;475327115;6;8;305640;;;IM
+FC Marrec;Türel;474080913;3;8;293960;;;FW
+FC Marrec;Radin;475865018;6;7;304170;;;FW
+FC Marrec;Ganji;476840868;7;8;360800;;;LW
+FC Marrec;Perazo;459220212;5;3;0;;;RB
+FC Marrec;Duggan;459220199;4;2;10;;;GK
+FC Marrec;Dolay;474509191;7;8;423190;;;FW
+FC Marrec;Bosschaerts;474717918;6;8;222190;;;IM
+FC Marrec;Cardell;459220215;5;4;30;;;RW
+FC Marrec;Schaltegger;473720828;6;8;412590;;;FW
+FC Marrec;Silano;475422095;6;8;143190;;;RW
+FC Marrec;Alemany;502254054;6;7;1330;;;LB
+FC Marrec;Durán;483132418;3;7;1850;;;CD
+Pana Futbol Club;Astola;475620187;6;7;426770;;;LW
+Pana Futbol Club;Andersson;474625458;7;7;300570;;;RB
+Pana Futbol Club;Molins;477858088;5;7;360590;;;IM
+Pana Futbol Club;Elordi;477734083;6;7;362400;;;IM
+Pana Futbol Club;Tzenkov;476376795;7;7;410130;;;RW
+Pana Futbol Club;Pacheco;477961077;7;7;406080;;;IM
+Pana Futbol Club;Hellrung;474388220;6;7;383920;;;FW
+Pana Futbol Club;Figan;477621744;6;7;175140;;;CD
+Pana Futbol Club;Szczurko;473199699;7;6;225150;;;CD
+Pana Futbol Club;Jotter;471257395;8;6;218150;;;LW
+Pana Futbol Club;Zumalburu;499403436;4;5;440;;;RB
+Pana Futbol Club;Lartuondo;516221141;5;6;270;;;GK
+Pana Futbol Club;Mumtaz;480851333;6;8;98240;;;GK
+Pana Futbol Club;Besemer;475921517;5;7;168980;;;FW
+Pana Futbol Club;Olaya;415211962;4;1;0;si;;GK
+Pana Futbol Club;Such;515628454;4;5;630;;;CD
+Pana Futbol Club;Saurauer;416546898;3;1;0;;;FW
+Pana Futbol Club;Milán;513432022;3;5;960;;;FW
+Pana Futbol Club;Montagut;518331761;5;5;320;;;IM
+Pana Futbol Club;Román;482514810;3;5;1090;;;CD
+Pana Futbol Club;Argilés;472503483;5;4;2100;;;FW
+Pana Futbol Club;Tamariz;516673814;4;5;370;;;LW
+Pana Futbol Club;Pacheco;483560520;7;6;1400;;;IM
+Pana Futbol Club;Kuhlenkamp;365647532;1;1;0;si;;GK

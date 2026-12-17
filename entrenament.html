@@ -146,7 +146,7 @@ const pct=v=>((v-1)/8*100)+'%';
 
 function renderCmp(){
   const FR=hasFri('own')&&hasFri('rival');
-  const defs=[['Forma mitjana','f'],['Resistència mitjana','r'],['TSI dels titulars','t']];
+  const defs=[['Forma mitjana (titulars)','f'],['Resistència mitjana (titulars)','r'],['TSI dels titulars','t']];
   let h='';
   for(const [title,m] of defs){
     const agg=(t,fr)=>m==='t'?DATA[t.k].reduce((s,p)=>s+val(p,m,fr),0):avg(DATA[t.k].map(p=>val(p,m,fr)));
@@ -214,10 +214,10 @@ function renderTeams(){
     let sum;
     if(T){
       const tT=a.reduce((s,p)=>s+p.tsi,0),tF=a.reduce((s,p)=>s+p.tv,0),dd=tF-tT;
-      sum=`<div class="sum"><span>Total dijous <b>${nf(tT)}</b></span>`+(fri?`<span>Divendres <b>${nf(tF)}</b> <span class="dl ${dd>0?'up':dd<0?'dn':''}">${dd>0?'▲':dd<0?'▼':''} ${sn(dd)}</span></span>`:'<span class="note">Divendres pendent</span>')+'</div>';
+      sum=`<div class="sum"><span>Total titulars dijous <b>${nf(tT)}</b></span>`+(fri?`<span>Divendres <b>${nf(tF)}</b> <span class="dl ${dd>0?'up':dd<0?'dn':''}">${dd>0?'▲':dd<0?'▼':''} ${sn(dd)}</span></span>`:'<span class="note">Divendres pendent</span>')+'</div>';
     }else{
       const mTh=avg(a.map(p=>val(p,mode,false)));
-      sum=`<div class="sum"><span>Mitjana dijous <b>${f1(mTh)}</b></span>`;
+      sum=`<div class="sum"><span>Mitjana titulars dijous <b>${f1(mTh)}</b></span>`;
       if(fri){const mFr=avg(a.map(p=>val(p,mode,true)));const dd=mFr-mTh;
         sum+=`<span>Divendres <b>${f1(mFr)}</b> <span class="dl ${dd>0.04?'up':dd<-0.04?'dn':''}">${dd>0.04?'▲':dd<-0.04?'▼':''} ${sg(dd)}</span></span>`}
       else sum+=`<span class="note">Divendres pendent</span>`;

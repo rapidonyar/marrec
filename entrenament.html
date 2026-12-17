@@ -165,7 +165,7 @@ document.getElementById('teams').addEventListener('click',e=>{
     const i=+row.dataset.sub;
     selSub=(selSub&&selSub.k===k&&selSub.i===i)?null:{k,i,line:DATA[k+'Subs'][i].pos||'MC'};
     renderSwapbar();renderTeams();
-    document.querySelectorAll('details.subs').forEach(d=>d.open=true);
+    const idx=TEAMS.findIndex(t=>t.k===k);const det=document.querySelectorAll('details.subs')[idx];if(det)det.open=true;
     return;
   }
   if(!selSub||selSub.k!==k)return;

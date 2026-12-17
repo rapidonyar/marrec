@@ -183,7 +183,7 @@ function renderCmp(){
   for(const [title,m] of defs){
     const agg=(t,fr)=>m==='t'?DATA[t.k].reduce((s,p)=>s+val(p,m,fr),0):avg(DATA[t.k].map(p=>val(p,m,fr)));
     const vals=TEAMS.map(t=>agg(t,FR));
-    const mx=m==='t'?Math.max(...vals):8;
+    const mx=m==='t'?Math.max(...vals):m==='r'?9:8;
     const fmt=x=>m==='t'?kf(x):f1(x);
     h+=`<div class="card metric"><h2>${title}</h2>${FR?`<div class="eyebrow" style="margin-top:-6px">${m==='t'?'Total':'Mitjana'} dijous → divendres</div>`:''}<div class="bars">`+TEAMS.map((t,i)=>{
       const txt=FR?`<small>${fmt(agg(t,false))} →</small> ${fmt(vals[i])}`:fmt(vals[i]);
@@ -201,12 +201,12 @@ function renderCmp(){
 function renderTeams(){
   const T=mode==='t';
   const D=T?3000:0;
-  const lo=T?-D:1,hi=T?D:8;
+  const lo=T?-D:1,hi=T?D:(mode==='r'?9:8);
   const P=v=>((v-lo)/(hi-lo)*100)+'%';
-  const ticks=T?[-D,-D/2,0,D/2,D]:[...Array(8)].map((_,i)=>i+1);
+  const ticks=T?[-D,-D/2,0,D/2,D]:[...Array(mode==='r'?9:8)].map((_,i)=>i+1);
   const tl=x=>T?(x===0?'0':sn(x)):x;
   const lab=mode==='f'?'forma':mode==='r'?'resistència':'TSI';
-  document.getElementById('scn').textContent=T?'Canvi de TSI respecte a dijous':'Escala de nivell 1 a 8';
+  document.getElementById('scn').textContent=T?'Canvi de TSI respecte a dijous':mode==='r'?'Escala de nivell 1 a 9 (formidable)':'Escala de nivell 1 a 8 (excel·lent)';
   document.getElementById('teams').innerHTML=TEAMS.map(t=>{
     const a=DATA[t.k],fri=hasFri(t.k);
     let body='';

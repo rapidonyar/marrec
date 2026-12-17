@@ -83,6 +83,9 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3
 .back{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none}
 .back:hover{background:var(--panel)}
 details.subs{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.row{cursor:pointer;border-radius:6px}.row:hover{background:var(--panel)}.row.sel{outline:2px solid var(--yellow);background:var(--panel)}
+.swapbar{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border:1px solid var(--yellow);border-radius:10px;background:var(--panel);font-size:14px}
+.swapbar.on{display:flex}.swapbar button{font:inherit;font-weight:600;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}.swapbar button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 details.subs summary{cursor:pointer;font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);font-weight:600;padding:4px 0}
 </style>
 <div class="wrap">
@@ -115,6 +118,8 @@ details.subs summary{cursor:pointer;font-family:var(--display);font-size:12px;le
       <span style="color:var(--good)">▲ puja</span><span style="color:var(--bad)">▼ baixa</span><span><span style="color:#d93a36;font-weight:800">✚</span> lesionat</span><span>🟥 sancionat</span>
       <span class="note" id="scn">Escala de nivell 1 a 8</span>
     </div>
+    <div class="swapbar" id="swapbar"></div>
+    <p class="note" style="margin:0 0 10px">Prem un suplent per marcar-lo, tria la línia on entra i prem el titular que surt: s’intercanvien i les mitjanes es recalculen.</p>
     <div class="teams" id="teams"></div>
   </section>
 
@@ -144,6 +149,33 @@ const skf=x=>x===0?'=':(x>0?'+':'−')+kf(Math.abs(x));
 const sn=x=>x===0?'=':(x>0?'+':'−')+nf(Math.abs(x));
 const pct=v=>((v-1)/8*100)+'%';
 
+let selSub=null;
+function renderSwapbar(){
+  const bar=document.getElementById('swapbar');
+  if(!selSub){bar.className='swapbar';bar.innerHTML='';return;}
+  const p=DATA[selSub.k+'Subs'][selSub.i];
+  bar.className='swapbar on';
+  bar.innerHTML=`<span>Entra <b>${p.n}</b> com a:</span>`+[['PO','Porter'],['DF','Defensa'],['MC','Mig del camp'],['DV','Davantera']].map(([l,n])=>`<button type="button" data-line="${l}" aria-pressed="${selSub.line===l}">${n}</button>`).join('')+`<span class="note">Ara prem el titular que surt.</span><button type="button" data-line="">Cancel·la</button>`;
+  bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!b.dataset.line){selSub=null;}else{selSub.line=b.dataset.line;}renderSwapbar();renderTeams();});
+}
+document.getElementById('teams').addEventListener('click',e=>{
+  const row=e.target.closest('.row');if(!row)return;
+  const k=row.dataset.k;
+  if(row.dataset.sub!==undefined){
+    const i=+row.dataset.sub;
+    selSub=(selSub&&selSub.k===k&&selSub.i===i)?null:{k,i,line:'MC'};
+    renderSwapbar();renderTeams();
+    document.querySelectorAll('details.subs').forEach(d=>d.open=true);
+    return;
+  }
+  if(!selSub||selSub.k!==k)return;
+  const i=+row.dataset.i;
+  const starter=DATA[k][i],sub=DATA[k+'Subs'][selSub.i];
+  sub.l=selSub.line;starter.l='SU';
+  DATA[k][i]=sub;DATA[k+'Subs'][selSub.i]=starter;
+  DATA[k+'Subs'].sort((a,b)=>b.tsi-a.tsi);
+  selSub=null;renderSwapbar();renderCmp();renderTeams();renderLines();
+});
 function renderCmp(){
   const FR=hasFri('own')&&hasFri('rival');
   const defs=[['Forma mitjana (titulars)','f'],['Resistència mitjana (titulars)','r'],['TSI dels titulars','t']];
@@ -180,7 +212,7 @@ function renderTeams(){
     let body='';
     for(const l of ['PO','DF','MC','DV']){
       body+=`<div class="line">${LN[l]}</div>`;
-      for(const p of a.filter(x=>x.l===l)){
+      for(const p of a.filter(x=>x.l===l)){const pi=a.indexOf(p);
         const th0=val(p,mode,false),fr0=fri?val(p,mode,true):null;
         const d=fr0==null?null:fr0-th0;
         const th=T?0:th0,fr=fr0==null?null:(T?d:fr0);
@@ -189,7 +221,7 @@ function renderTeams(){
         const gl=ticks.map(g=>`<div class="gl" style="left:${P(g)}"></div>`).join('');
         const tip=`${p.n}: ${lab} dijous ${T?nf(th0):th0}`+(fr0!=null?`, divendres ${T?nf(fr0):fr0}`:'');
         const txt=d==null?'pendent':d>0?'▲ +'+(T?nf(d):d):d<0?'▼ −'+(T?nf(-d):-d):'=';
-        body+=`<div class="row"><span class="nm">${p.n}${badge(p)}</span><div class="track">${gl}${seg}
+        body+=`<div class="row" data-k="${t.k}" data-i="${pi}" title="Prem per intercanviar"><span class="nm">${p.n}${badge(p)}</span><div class="track">${gl}${seg}
           <span class="dot" style="--c:${t.col};left:${P(th)}" title="${tip}"></span>
           ${fr!=null?`<span class="dot v" style="--c:${t.col};left:${P(fr)}" title="${tip}"></span>`:''}</div>
           <span class="dl ${d>0?'up':d<0?'dn':''}">${txt}</span></div>`;
@@ -198,7 +230,7 @@ function renderTeams(){
     const subs=DATA[t.k+'Subs']||[];
     if(subs.length){
       let sb='';
-      for(const p of subs){
+      for(const p of subs){const pi=subs.indexOf(p);
         const th0=val(p,mode,false),fr0=p.fv!=null?val(p,mode,true):null;
         const dd=fr0==null?null:fr0-th0;
         const th=T?0:th0,fr=fr0==null?null:(T?dd:fr0);
@@ -207,7 +239,7 @@ function renderTeams(){
         const gl=ticks.map(g=>`<div class="gl" style="left:${P(g)}"></div>`).join('');
         const tip=`${p.n}: ${lab} dijous ${T?nf(th0):th0}`+(fr0!=null?`, divendres ${T?nf(fr0):fr0}`:'');
         const txt=dd==null?'pendent':dd>0?'▲ +'+(T?nf(dd):dd):dd<0?'▼ −'+(T?nf(-dd):-dd):'=';
-        sb+=`<div class="row"><span class="nm">${p.n}${badge(p)}</span><div class="track">${gl}${seg}<span class="dot" style="--c:${t.col};left:${P(th)}" title="${tip}"></span>${fr!=null?`<span class="dot v" style="--c:${t.col};left:${P(fr)}" title="${tip}"></span>`:''}</div><span class="dl ${dd>0?'up':dd<0?'dn':''}">${txt}</span></div>`;
+        sb+=`<div class="row ${selSub&&selSub.k===t.k&&selSub.i===pi?'sel':''}" data-k="${t.k}" data-sub="${pi}" title="Prem per marcar-lo"><span class="nm">${p.n}${badge(p)}</span><div class="track">${gl}${seg}<span class="dot" style="--c:${t.col};left:${P(th)}" title="${tip}"></span>${fr!=null?`<span class="dot v" style="--c:${t.col};left:${P(fr)}" title="${tip}"></span>`:''}</div><span class="dl ${dd>0?'up':dd<0?'dn':''}">${txt}</span></div>`;
       }
       body+=`<details class="subs"><summary>Suplents (${subs.length})</summary>${sb}</details>`;
     }

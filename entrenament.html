@@ -101,8 +101,8 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3
 .back:hover{background:var(--panel)}
 details.subs{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
 .row{cursor:pointer;border-radius:6px}.row:hover{background:var(--panel)}.row.sel{outline:2px solid var(--yellow);background:var(--panel)}
-.swapbar{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border:1px solid var(--yellow);border-radius:10px;background:var(--panel);font-size:14px}
-.swapbar.on{display:flex}.swapbar button{font:inherit;font-weight:600;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}.swapbar button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.swapbar{border:1px solid var(--yellow);border-radius:14px;background:var(--panel);color:var(--ink);padding:18px;max-width:min(92vw,420px);font-size:15px}.swapbar::backdrop{background:rgba(0,0,0,.45)}.swapbar .opts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.swapbar button{font:inherit;font-weight:600;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}.swapbar button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 details.subs summary{cursor:pointer;font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);font-weight:600;padding:4px 0}
 </style>
 <div class="wrap">
@@ -136,7 +136,7 @@ details.subs summary{cursor:pointer;font-family:var(--display);font-size:12px;le
       <span style="color:var(--good)">▲ puja</span><span style="color:var(--bad)">▼ baixa</span><span><span style="color:#d93a36;font-weight:800">✚</span> lesionat</span><span>🟥 sancionat</span>
       <span class="note" id="scn">Escala de nivell 1 a 8</span>
     </div>
-    <div class="swapbar" id="swapbar"></div>
+    <dialog class="swapbar" id="swapbar"></dialog>
     <p class="note" style="margin:0 0 10px">Prem un suplent per marcar-lo, tria la línia on entra i prem el titular que surt: s’intercanvien i les mitjanes es recalculen.</p>
     <div class="teams" id="teams"></div>
   </section>
@@ -170,11 +170,11 @@ const pct=v=>((v-1)/8*100)+'%';
 let selSub=null;
 function renderSwapbar(){
   const bar=document.getElementById('swapbar');
-  if(!selSub){bar.className='swapbar';bar.innerHTML='';return;}
+  if(!selSub){if(bar.open)bar.close();bar.innerHTML='';return;}
   const p=DATA[selSub.k+'Subs'][selSub.i];
-  bar.className='swapbar on';
-  bar.innerHTML=`<span>Entra <b>${p.n}</b> com a:</span>`+[['PO','Porter'],['DF','Defensa'],['MC','Mig del camp'],['DV','Davantera']].map(([l,n])=>`<button type="button" data-line="${l}" aria-pressed="${selSub.line===l}">${n}</button>`).join('')+`<span class="note">Ara prem el titular que surt.</span><button type="button" data-line="">Cancel·la</button>`;
-  bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!b.dataset.line){selSub=null;}else{selSub.line=b.dataset.line;}renderSwapbar();renderTeams();});
+  bar.innerHTML=`<span>Entra <b>${p.n}</b> com a:</span><div class="opts">`+[['PO','Porter'],['DF','Defensa'],['MC','Mig del camp'],['DV','Davantera']].map(([l,n])=>`<button type="button" data-line="${l}" aria-pressed="${selSub.line===l}">${n}</button>`).join('')+`</div><span class="note">Tria la posició i després prem el titular que surt.</span> <button type="button" data-line="">Cancel·la</button>`;
+  bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!b.dataset.line){selSub=null;renderSwapbar();renderTeams();}else{selSub.line=b.dataset.line;bar.close();renderTeams();}});
+  if(!bar.open)bar.showModal();
 }
 document.getElementById('teams').addEventListener('click',e=>{
   const row=e.target.closest('.row');if(!row)return;

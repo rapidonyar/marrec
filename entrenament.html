@@ -217,13 +217,13 @@ function renderCmp(){
 
 function renderTeams(){
   const T=mode==='t';
-  const D=T?3000:0;
+  const D=T?25:0;
   const lo=T?-D:1,hi=T?D:(mode==='r'?9:8);
   const P=v=>((v-lo)/(hi-lo)*100)+'%';
   const ticks=T?[-D,-D/2,0,D/2,D]:[...Array(mode==='r'?9:8)].map((_,i)=>i+1);
-  const tl=x=>T?(x===0?'0':sn(x)):x;
+  const tl=x=>T?(x===0?'0':(x>0?'+':'−')+f1(Math.abs(x))+'%'):x;
   const lab=mode==='f'?'forma':mode==='r'?'resistència':'TSI';
-  document.getElementById('scn').textContent=T?'Canvi de TSI respecte a dijous':mode==='r'?'Escala de nivell 1 a 9 (formidable)':'Escala de nivell 1 a 8 (excel·lent)';
+  document.getElementById('scn').textContent=T?'Canvi de TSI respecte a dijous (%)':mode==='r'?'Escala de nivell 1 a 9 (formidable)':'Escala de nivell 1 a 8 (excel·lent)';
   document.getElementById('teams').innerHTML=TEAMS.map(t=>{
     const a=DATA[t.k],fri=hasFri(t.k);
     let body='';
@@ -232,7 +232,7 @@ function renderTeams(){
       for(const p of a.filter(x=>x.l===l)){const pi=a.indexOf(p);
         const th0=val(p,mode,false),fr0=fri?val(p,mode,true):null;
         const d=fr0==null?null:fr0-th0;
-        const th=T?0:th0,fr=fr0==null?null:(T?d:fr0);
+        const th=T?0:th0,fr=fr0==null?null:(T?Math.max(-25,Math.min(25,d/th0*100)):fr0);
         let seg='';
         if(d) seg=`<div class="seg ${d>0?'up':'dn'}" style="left:${P(Math.min(th,fr))};width:calc(${P(Math.max(th,fr))} - ${P(Math.min(th,fr))})"></div>`;
         const gl=ticks.map(g=>`<div class="gl" style="left:${P(g)}"></div>`).join('');
@@ -250,7 +250,7 @@ function renderTeams(){
       for(const p of subs){const pi=subs.indexOf(p);
         const th0=val(p,mode,false),fr0=p.fv!=null?val(p,mode,true):null;
         const dd=fr0==null?null:fr0-th0;
-        const th=T?0:th0,fr=fr0==null?null:(T?dd:fr0);
+        const th=T?0:th0,fr=fr0==null?null:(T?Math.max(-25,Math.min(25,dd/th0*100)):fr0);
         let seg='';
         if(dd) seg=`<div class="seg ${dd>0?'up':'dn'}" style="left:${P(Math.min(th,fr))};width:calc(${P(Math.max(th,fr))} - ${P(Math.min(th,fr))})"></div>`;
         const gl=ticks.map(g=>`<div class="gl" style="left:${P(g)}"></div>`).join('');

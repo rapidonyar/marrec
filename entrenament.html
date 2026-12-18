@@ -136,7 +136,7 @@ details.subs summary{cursor:pointer;font-family:var(--display);font-size:12px;le
       <span class="note" id="scn">Escala de nivell 1 a 8</span>
     </div>
     <dialog class="swapbar" id="swapbar"></dialog>
-    <p class="note" style="margin:0 0 10px">Prem un suplent per marcar-lo, tria la línia on entra i prem el titular que surt: s’intercanvien i les mitjanes es recalculen.</p>
+    <p class="note" style="margin:0 0 10px">Prem un suplent per marcar-lo, tria la línia on entra i prem el titular que surt: s’intercanvien i les mitjanes es recalculen. Els canvis queden desats en aquest navegador. <button type="button" id="resetXI" style="font:inherit;font-weight:600;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink2);cursor:pointer;padding:2px 10px">Restableix l’onze inicial</button></p>
     <div class="teams" id="teams"></div>
   </section>
 
@@ -166,6 +166,19 @@ const skf=x=>x===0?'=':(x>0?'+':'−')+kf(Math.abs(x));
 const sn=x=>x===0?'=':(x>0?'+':'−')+nf(Math.abs(x));
 const pct=v=>((v-1)/8*100)+'%';
 
+
+const XI_KEY='entrenament-xi:'+location.pathname+':'+[...DATA.own,...DATA.rival].map(p=>p.n).join('|');
+const XI0=JSON.parse(JSON.stringify(DATA));
+function desaXI(){try{const o={};for(const k of ['own','rival']){o[k]=DATA[k].map(p=>[p.n,p.l]);o[k+'Subs']=DATA[k+'Subs'].map(p=>p.n)}localStorage.setItem(XI_KEY,JSON.stringify(o))}catch(e){}}
+(function restauraXI(){try{const o=JSON.parse(localStorage.getItem(XI_KEY)||'null');if(!o)return;
+ for(const k of ['own','rival']){const tots={};[...DATA[k],...DATA[k+'Subs']].forEach(p=>tots[p.n]=p);
+  if(!o[k]||!o[k].every(([n])=>tots[n]))continue;
+  DATA[k]=o[k].map(([n,l])=>{tots[n].l=l;return tots[n]});
+  DATA[k+'Subs']=(o[k+'Subs']||[]).filter(n=>tots[n]&&!o[k].some(([m])=>m===n)).map(n=>{tots[n].l='SU';return tots[n]});
+  DATA[k+'Subs'].sort((a,b)=>b.tsi-a.tsi)}}catch(e){}})();
+document.getElementById('resetXI').onclick=()=>{try{localStorage.removeItem(XI_KEY)}catch(e){}
+ for(const k of ['own','rival','ownSubs','rivalSubs'])DATA[k]=JSON.parse(JSON.stringify(XI0[k]));
+ selSub=null;renderSwapbar();renderCmp();renderTeams();renderLines()};
 let selSub=null;
 function renderSwapbar(){
   const bar=document.getElementById('swapbar');
@@ -191,7 +204,7 @@ document.getElementById('teams').addEventListener('click',e=>{
   sub.l=selSub.line;starter.l='SU';
   DATA[k][i]=sub;DATA[k+'Subs'][selSub.i]=starter;
   DATA[k+'Subs'].sort((a,b)=>b.tsi-a.tsi);
-  selSub=null;renderSwapbar();renderCmp();renderTeams();renderLines();
+  selSub=null;desaXI();renderSwapbar();renderCmp();renderTeams();renderLines();
 });
 function renderCmp(){
   const FR=hasFri('own')&&hasFri('rival');

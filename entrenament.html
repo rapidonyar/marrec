@@ -237,7 +237,7 @@ function renderTeams(){
         if(d) seg=`<div class="seg ${d>0?'up':'dn'}" style="left:${P(Math.min(th,fr))};width:calc(${P(Math.max(th,fr))} - ${P(Math.min(th,fr))})"></div>`;
         const gl=ticks.map(g=>`<div class="gl" style="left:${P(g)}"></div>`).join('');
         const tip=`${p.n}: ${lab} dijous ${T?nf(th0):th0}`+(fr0!=null?`, divendres ${T?nf(fr0):fr0}`:'');
-        const txt=d==null?'pendent':d>0?'▲ +'+(T?nf(d):d):d<0?'▼ −'+(T?nf(-d):-d):'=';
+        const txt=d==null?'pendent':d>0?'▲ +'+(T?f1(d/th0*100)+'%':d):d<0?'▼ −'+(T?f1(-d/th0*100)+'%':-d):'=';
         body+=`<div class="row" data-k="${t.k}" data-i="${pi}" title="Prem per intercanviar"><span class="nm">${p.n}${badge(p)}</span><div class="track">${gl}${seg}
           <span class="dot" style="--c:${t.col};left:${P(th)}" title="${tip}"></span>
           ${fr!=null?`<span class="dot v" style="--c:${t.col};left:${P(fr)}" title="${tip}"></span>`:''}</div>
@@ -255,7 +255,7 @@ function renderTeams(){
         if(dd) seg=`<div class="seg ${dd>0?'up':'dn'}" style="left:${P(Math.min(th,fr))};width:calc(${P(Math.max(th,fr))} - ${P(Math.min(th,fr))})"></div>`;
         const gl=ticks.map(g=>`<div class="gl" style="left:${P(g)}"></div>`).join('');
         const tip=`${p.n}: ${lab} dijous ${T?nf(th0):th0}`+(fr0!=null?`, divendres ${T?nf(fr0):fr0}`:'');
-        const txt=dd==null?'pendent':dd>0?'▲ +'+(T?nf(dd):dd):dd<0?'▼ −'+(T?nf(-dd):-dd):'=';
+        const txt=dd==null?'pendent':dd>0?'▲ +'+(T?f1(dd/th0*100)+'%':dd):dd<0?'▼ −'+(T?f1(-dd/th0*100)+'%':-dd):'=';
         sb+=`<div class="row ${selSub&&selSub.k===t.k&&selSub.i===pi?'sel':''}" data-k="${t.k}" data-sub="${pi}" title="Prem per marcar-lo"><span class="nm">${p.n}${badge(p)}</span><div class="track">${gl}${seg}<span class="dot" style="--c:${t.col};left:${P(th)}" title="${tip}"></span>${fr!=null?`<span class="dot v" style="--c:${t.col};left:${P(fr)}" title="${tip}"></span>`:''}</div><span class="dl ${dd>0?'up':dd<0?'dn':''}">${txt}</span></div>`;
       }
       body+=`<details class="subs"><summary>Suplents (${subs.length})</summary>${sb}</details>`;

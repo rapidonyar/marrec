@@ -1262,9 +1262,34 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
       const rows = names.map(name => teams.get(name.trim().toLocaleLowerCase('ca-ES')));
       const p = rows[0] && rows[1] ? probabilitats(rows[0], rows[1]) : null;
       names.forEach((name, i) => {
-        if (rows[i]) match.append(statsRow(name, rows[i], score ? score[i + 1] : null, p ? (i === 0 ? p.xgLocal : p.xgVisitant) : null));
+        if (rows[i]) { match.append(statsRow(name, rows[i], score ? score[i + 1] : null, p ? (i === 0 ? p.xgLocal : p.xgVisitant) : null)); return; }
+        const wrap = document.createElement('div');
+        const line = document.createElement('div');
+        line.className = 'row';
+        const team = document.createElement('span');
+        team.className = 'team';
+        team.textContent = name;
+        if (score) {
+          const badge = document.createElement('span');
+          badge.className = 'goals';
+          badge.textContent = score[i + 1];
+          badge.title = 'Gols marcats';
+          team.append(badge);
+        }
+        const vals = document.createElement('span');
+        vals.className = 'vals';
+        vals.textContent = 'Sense valoracions';
+        line.append(team, vals);
+        wrap.append(line);
+        match.append(wrap);
       });
       if (p) { const pr = probRow(rows[0], rows[1], p); if (pr) match.append(pr); }
+      else if (names[0] === 'Andamiajes Galocha FC' && names[1] === 'Keltoi Vigo') {
+        const note = document.createElement('div');
+        note.className = 'prob';
+        note.textContent = 'No presentació del Keltoi Vigo: sense HatStats, PStats ni probabilitats.';
+        match.append(note);
+      }
       if (match.children.length) panel.append(match);
     }
     showJornada(title, panel);

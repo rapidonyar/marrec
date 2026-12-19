@@ -559,7 +559,8 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
 .jor-stats .xg { display: block; margin-top: 1px; color: var(--muted); font-weight: 600; font-size: 0.82rem; white-space: nowrap; }
 .jor-stats .vals { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
 .jor-stats .vals strong { color: var(--ink); }
-.jor-stats .sectors { font-size: 0.76rem; color: var(--muted); text-align: right; }
+.jor-stats .stats-col { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.jor-stats .sectors { font-size: 0.76rem; color: var(--muted); text-align: right; margin-top: 1px; white-space: nowrap; }
 
 
 .jor-stats .prob { margin-top: 6px; font-size: 0.82rem; color: var(--muted); }
@@ -1225,11 +1226,15 @@ function statsRow(name, row, goals, xg) {
   const vals = document.createElement('span');
   vals.className = 'vals';
   vals.innerHTML = `HatStats <strong>${nf.format(row[10])}</strong> · PStats <strong>${pf.format(row[11])}</strong>`;
-  line.append(team, vals);
+  const statsCol = document.createElement('span');
+  statsCol.className = 'stats-col';
+  statsCol.append(vals);
+  line.append(team, statsCol);
   const sectors = document.createElement('div');
   sectors.className = 'sectors';
   sectors.textContent = `Defensa ${nf.format(row[12])} · Mig camp ${nf.format(row[13])} · Atac ${nf.format(row[14])}`;
-  wrap.append(line, sectors);
+  statsCol.append(sectors);
+  wrap.append(line);
   return wrap;
 }
 for (const card of document.querySelectorAll('.cal .jor.done')) {

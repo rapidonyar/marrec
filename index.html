@@ -615,9 +615,7 @@ section[aria-labelledby=cl-t] td:nth-child(3), section[aria-labelledby=cl-t] the
   .metrics-card .metric-options { flex-direction: row; }
 }
 </style>
-<style>
-.cmp-open{background:#047857;color:white;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}.cmp-modal{border:0;border-radius:18px;width:min(1120px,96vw);max-height:92vh;padding:0;color:var(--ink);background:white;box-shadow:0 20px 60px #0005}.cmp-modal::backdrop{background:#0f172a99}.cmp-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid #ddd}.cmp-body{padding:18px 22px;overflow:auto;max-height:calc(92vh - 75px)}.cmp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.cmp-side{min-width:0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px}.cmp-side select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;background:white}.cmp-list{max-height:320px;overflow:auto;margin:12px 0}.cmp-match{display:flex;gap:9px;align-items:flex-start;padding:9px 4px;border-bottom:1px solid #e2e8f0;font-size:.86rem;cursor:pointer}.cmp-match input{margin-top:3px}.cmp-result{overflow-x:auto;margin-top:15px}.cmp-result th,.cmp-result td{padding:8px;text-align:right}.cmp-result th:first-child{text-align:left}.cmp-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.cmp-actions button,.cmp-close{border:1px solid #cbd5e1;background:white;border-radius:8px;padding:7px 10px;cursor:pointer}.cmp-note{font-size:.85rem;color:#475569}@media(max-width:720px){.cmp-grid{grid-template-columns:1fr}.cmp-body{padding:12px}.cmp-head{padding:12px}}
-</style></head>
+</head>
 <body>
 <div id="chart-tooltip" role="tooltip"></div>
 <main>
@@ -742,10 +740,6 @@ section[aria-labelledby=cl-t] td:nth-child(3), section[aria-labelledby=cl-t] the
       <tbody id="averages-body"></tbody>
     </table>
   </section>
-
-
-  <section class="card" aria-labelledby="cmp-title"><div class="sec-head"><h2 id="cmp-title">⚖️ Comparador personalitzat de dos equips</h2><p>Escull els partits que compten a cada mitjana i descarta els rivals bots.</p></div><button type="button" class="cmp-open" id="cmp-open">Comparar 2 equips · seleccionar partits</button></section>
-<dialog id="cmp-modal" class="cmp-modal" aria-labelledby="cmp-dialog-title"><div class="cmp-head"><h2 id="cmp-dialog-title">Comparació de dos equips</h2><button type="button" class="cmp-close" id="cmp-close" aria-label="Tancar">✕</button></div><div class="cmp-body"><p class="cmp-note">Marca només els partits que vols incloure. Les mitjanes es calculen de manera independent per a cada equip.</p><div class="cmp-grid"><div class="cmp-side" id="cmp-side-0"></div><div class="cmp-side" id="cmp-side-1"></div></div><div id="cmp-results" class="cmp-result" aria-live="polite"></div></div></dialog>
 <section aria-labelledby="ca-t" class="card">
     <div class="sec-head">
       <h2 id="ca-t">📅 Calendari i resultats</h2>
@@ -772,6 +766,18 @@ section[aria-labelledby=cl-t] td:nth-child(3), section[aria-labelledby=cl-t] the
 
 <script>
 const DADES={"jornada1": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\", \"TLI defensa\", \"TLI atac\"], [\"FC Marrec\", 773670, 773711780, 12.0, 16.5, 16.25, 17.25, 15.0, 12.25, 13.75, 481.0, 51.022, 191.0, 135.0, 155.0, 9.5, 9.0], [\"Starkhs\", 1590474, 773711780, 4.5, 16.0, 15.5, 18.5, 5.5, 9.75, 10.25, 329.0, 30.884, 191.0, 45.0, 93.0, 8.0, 5.75], [\"Pana Futbol Club\", 1592319, 773711782, 11.5, 13.25, 12.0, 8.0, 16.25, 18.5, 10.75, 426.0, 47.834, 124.0, 129.0, 173.0, 9.25, 7.5], [\"Neymar & Friends\", 310336, 773711782, 5.75, 15.0, 16.25, 14.75, 7.25, 17.5, 7.25, 354.0, 35.682, 175.0, 60.0, 119.0, 13.75, 12.5], [\"Andamiajes Galocha FC\", 124291, 773711783, 10.25, 11.0, 7.75, 11.75, 17.75, 11.5, 17.25, 404.0, 43.922, 113.0, 114.0, 177.0, 8.75, 7.25], [\"Quatretonda C. F.\", 1461669, 773711783, 9.5, 19.5, 23.75, 20.0, 4.25, 2.75, 4.5, 386.0, 38.036, 244.0, 105.0, 37.0, 13.5, 11.0], [\"Keltoi Vigo\", 1583433, 773711788, 4.0, 6.25, 4.5, 3.0, 3.0, 3.25, 4.75, 120.0, 13.026, 46.0, 39.0, 35.0, 4.0, 6.0], [\"J.NAVARRO\", 1365691, 773711788, 3.5, 5.0, 6.5, 5.0, 3.0, 5.5, 3.0, 127.0, 13.488, 57.0, 33.0, 37.0, 5.0, 5.5]]", "jornada2": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\", \"TLI defensa\", \"TLI atac\"], [\"J.NAVARRO\", 1365691, 773711781, 4.5, 4.5, 5.5, 4.0, 3.25, 6.0, 3.25, 133.0, 15.028, 47.0, 45.0, 41.0, 5.0, 5.5], [\"FC Marrec\", 773670, 773711781, 7.75, 10.25, 13.75, 12.5, 11.75, 8.0, 10.75, 334.0, 34.842, 137.0, 84.0, 113.0, 10.0, 7.25], [\"Neymar & Friends\", 310336, 773711784, 8.5, 10.5, 12.75, 10.25, 5.75, 12.5, 6.25, 307.0, 33.614, 125.0, 93.0, 89.0, 10.75, 11.25], [\"Keltoi Vigo\", 1583433, 773711784, 5.25, 4.75, 6.25, 4.25, 3.75, 4.0, 4.75, 147.0, 16.548, 52.0, 54.0, 41.0, 4.5, 6.5], [\"Quatretonda C. F.\", 1461669, 773711785, 13.5, 19.75, 23.75, 19.75, 4.75, 2.75, 4.5, 436.0, 45.588, 244.0, 153.0, 39.0, 13.25, 10.75], [\"Pana Futbol Club\", 1592319, 773711785, 14.0, 8.5, 10.5, 11.0, 10.5, 16.75, 17.5, 440.0, 50.932, 111.0, 159.0, 170.0, 9.75, 7.0], [\"Starkhs\", 1590474, 773711787, 6.25, 18.5, 14.0, 17.25, 9.5, 9.0, 6.0, 345.0, 33.426, 190.0, 66.0, 89.0, 7.75, 5.75], [\"Andamiajes Galocha FC\", 124291, 773711787, 10.25, 11.5, 11.5, 12.75, 14.5, 11.25, 13.25, 395.0, 42.726, 134.0, 114.0, 147.0, 8.25, 5.75]]", "jornada3": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\", \"TLI defensa\", \"TLI atac\"], [\"Keltoi Vigo\", 1583433, 773711786, 5.0, 5.5, 5.0, 3.25, 4.25, 3.0, 4.75, 136.0, 15.262, 46.0, 51.0, 39.0, 4.5, 6.0], [\"Starkhs\", 1590474, 773711786, 7.0, 14.75, 18.5, 15.0, 7.25, 8.75, 5.5, 336.0, 33.622, 184.0, 75.0, 77.0, 7.25, 6.5], [\"Pana Futbol Club\", 1592319, 773711789, 13.75, 14.25, 14.5, 14.5, 11.75, 12.25, 12.0, 455.0, 50.386, 164.0, 156.0, 135.0, 7.5, 7.0], [\"Andamiajes Galocha FC\", 124291, 773711789, 8.0, 10.75, 12.0, 11.5, 9.5, 9.25, 10.5, 323.0, 34.234, 128.0, 87.0, 108.0, 8.25, 5.5], [\"Neymar & Friends\", 310336, 773711790, 8.75, 13.0, 15.75, 12.0, 6.0, 12.5, 6.0, 339.0, 36.252, 154.0, 96.0, 89.0, 11.25, 11.75], [\"J.NAVARRO\", 1365691, 773711790, 3.75, 6.0, 6.25, 4.75, 3.5, 6.0, 3.25, 137.0, 14.602, 59.0, 36.0, 42.0, 5.25, 5.5], [\"FC Marrec\", 773670, 773711791, 15.75, 9.5, 10.0, 12.5, 18.0, 14.0, 23.5, 512.0, 58.412, 119.0, 180.0, 213.0, 10.0, 9.0], [\"Quatretonda C. F.\", 1461669, 773711791, 11.5, 21.0, 24.0, 24.75, 4.25, 3.0, 4.75, 438.0, 43.678, 270.0, 129.0, 39.0, 14.0, 11.5]]", "jornada4": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\", \"TLI defensa\", \"TLI atac\"], [\"Quatretonda C. F.\", 1461669, 773711792, 11.0, 17.75, 18.5, 18.0, 5.25, 3.0, 7.0, 383.0, 39.43, 208.0, 123.0, 52.0, 13.25, 11.0], [\"Keltoi Vigo\", 1583433, 773711792, 3.75, 4.0, 5.75, 5.0, 4.5, 3.0, 3.0, 119.0, 12.716, 50.0, 36.0, 33.0, 4.25, 6.25], [\"J.NAVARRO\", 1365691, 773711793, 5.0, 6.25, 7.25, 5.5, 3.5, 6.25, 3.25, 161.0, 17.646, 67.0, 51.0, 43.0, 5.75, 6.25], [\"Pana Futbol Club\", 1592319, 773711793, 8.5, 11.5, 10.25, 12.5, 13.25, 9.5, 11.25, 348.0, 36.856, 128.0, 93.0, 127.0, 8.25, 7.0], [\"Andamiajes Galocha FC\", 124291, 773711794, 11.0, 11.5, 11.25, 12.0, 11.75, 9.5, 15.25, 390.0, 42.636, 130.0, 123.0, 137.0, 8.75, 6.75], [\"FC Marrec\", 773670, 773711794, 12.5, 18.5, 18.0, 17.0, 12.5, 12.25, 11.25, 481.0, 51.1, 205.0, 141.0, 135.0, 10.25, 8.0], [\"Starkhs\", 1590474, 773711795, 6.25, 15.25, 15.75, 15.0, 9.25, 9.75, 7.0, 336.0, 33.262, 175.0, 66.0, 95.0, 7.75, 5.75], [\"Neymar & Friends\", 310336, 773711795, 6.25, 14.25, 15.75, 14.25, 8.25, 19.75, 8.0, 369.0, 37.92, 168.0, 66.0, 135.0, 13.0, 12.25]]", "jornada5": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\", \"TLI defensa\", \"TLI atac\"], [\"Keltoi Vigo\", 1583433, 773711796, 3.75, 2.25, 2.5, 2.25, 5.75, 2.5, 5.25, 100.0, 11.472, 19.0, 36.0, 45.0, 3.0, 4.75], [\"FC Marrec\", 773670, 773711796, 7.25, 14.25, 17.0, 12.75, 8.25, 8.75, 8.5, 338.0, 34.364, 167.0, 78.0, 93.0, 10.0, 6.75], [\"Neymar & Friends\", 310336, 773711797, 8.5, 14.5, 16.25, 14.5, 6.75, 16.0, 6.5, 373.0, 39.296, 172.0, 93.0, 108.0, 13.0, 11.75], [\"Andamiajes Galocha FC\", 124291, 773711797, 7.25, 11.5, 12.0, 11.0, 10.5, 11.5, 10.5, 328.0, 34.456, 129.0, 78.0, 121.0, 8.25, 6.5], [\"Pana Futbol Club\", 1592319, 773711798, 13.0, 15.0, 16.25, 13.75, 14.25, 14.5, 11.75, 471.0, 51.638, 171.0, 147.0, 153.0, 9.75, 7.0], [\"Starkhs\", 1590474, 773711798, 5.25, 15.0, 16.0, 15.0, 9.25, 9.75, 7.0, 324.0, 31.444, 175.0, 54.0, 95.0, 7.75, 5.75], [\"J.NAVARRO\", 1365691, 773711799, 4.75, 6.25, 7.25, 5.5, 3.5, 6.0, 3.25, 157.0, 17.058, 67.0, 48.0, 42.0, 5.75, 6.25], [\"Quatretonda C. F.\", 1461669, 773711799, 9.0, 20.5, 18.25, 16.5, 5.5, 3.25, 7.0, 365.0, 36.216, 212.0, 99.0, 54.0, 13.25, 11.0]]", "jornada6": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\", \"TLI defensa\", \"TLI atac\"], [\"FC Marrec\", 773670, 773711800, 15.5, 16.75, 17.0, 17.0, 17.25, 14.25, 17.0, 556.0, 60.862, 194.0, 177.0, 185.0, 10.5, 8.5], [\"Pana Futbol Club\", 1592319, 773711800, 15.0, 17.5, 18.5, 17.5, 13.5, 13.25, 12.0, 522.0, 56.928000000000004, 205.0, 171.0, 146.0, 10.25, 7.25], [\"Quatretonda C. F.\", 1461669, 773711802, 12.0, 23.0, 30.75, 23.25, 4.25, 2.0, 4.0, 466.0, 46.306, 299.0, 135.0, 32.0, 14.0, 11.25], [\"Neymar & Friends\", 310336, 773711802, 6.25, 13.0, 14.5, 13.25, 7.25, 17.5, 7.25, 339.0, 35.062000000000005, 154.0, 66.0, 119.0, 11.75, 12.0], [\"Starkhs\", 1590474, 773711804, 7.5, 11.75, 12.75, 12.5, 8.5, 9.75, 8.0, 316.0, 33.018, 139.0, 81.0, 96.0, 6.75, 6.0], [\"J.NAVARRO\", 1365691, 773711804, 5.0, 6.5, 7.5, 5.5, 3.25, 5.75, 3.0, 159.0, 17.352, 69.0, 51.0, 39.0, 5.75, 6.0]]"};
+const MARREC_FILTER_KEY='marrec_excluded_matches_v1';
+let MARREC_EXCLUDED=[];
+try{const a=JSON.parse(localStorage.getItem(MARREC_FILTER_KEY)||'[]');if(Array.isArray(a))MARREC_EXCLUDED=a.map(String)}catch{}
+const MARREC_EXCLUDED_SET=new Set(MARREC_EXCLUDED);
+const MARREC_ORIGINAL={};
+for(const [key,raw] of Object.entries(DADES)){
+ const table=JSON.parse(raw);MARREC_ORIGINAL[key]=table;
+ DADES[key]=JSON.stringify([table[0],...table.slice(1).filter(r=>!MARREC_EXCLUDED_SET.has(String(r[2])))]);
+}
+window.MARREC_EXCLUDED_SET=MARREC_EXCLUDED_SET;
+window.MARREC_FILTER_KEY=MARREC_FILTER_KEY;
+window.MARREC_ORIGINAL=MARREC_ORIGINAL;
 window.getDataBindingValue=k=>Promise.resolve(DADES[k]);
 </script>
 
@@ -1114,6 +1120,61 @@ document.getElementById('btn-all').addEventListener('click',()=>setTimeout(mark,
 new MutationObserver(mark).observe(document.getElementById('averages-body'),{childList:true});
 new MutationObserver(mark).observe(document.getElementById('teams'),{childList:true});
 mark();})();
+</script>
+<style>
+.cal .jor.done li{grid-template-columns:1fr auto 1fr auto;}
+.cal .jor.done li .ff-include{display:flex;align-items:center;gap:3px;justify-content:flex-end;cursor:pointer;padding:0 2px 0 8px;}
+.cal .jor.done li.ff-excluded{opacity:.48;text-decoration:line-through;}
+.cal .jor.done li.ff-excluded .ff-include{text-decoration:none;opacity:1;}
+.cal .jor.done li .ff-include input{width:18px;height:18px;accent-color:#047857;}
+.ff-filter-note{margin-top:8px;color:#475569;font-size:.83rem}
+</style>
+<script>
+(()=>{
+ const excluded=window.MARREC_EXCLUDED_SET;
+ const all=window.MARREC_ORIGINAL;
+ const mapping=new Map();
+ for(const [key,table] of Object.entries(all)){
+  const round=Number(key.match(/jornada(\d+)/)?.[1]);if(!round)continue;
+  for(const row of table.slice(1)){
+   const id=String(row[2]);const name=String(row[0]);
+   mapping.set(round+'|'+name,id);
+  }
+ }
+ const played=document.querySelectorAll('.cal .jor.done');
+ played.forEach(card=>{
+  const round=Number(card.querySelector('h3')?.textContent.match(/Jornada\s+(\d+)/)?.[1]);
+  for(const li of card.querySelectorAll('li')){
+   const name=li.querySelector('.h [data-t]')?.dataset.t;
+   let id=mapping.get(round+'|'+name);
+   if(!id && typeof RESULTATS_PARTITS!=='undefined'){
+    const home=li.querySelector('.h [data-t]')?.dataset.t,away=li.querySelector('.a [data-t]')?.dataset.t;
+    id=Object.keys(RESULTATS_PARTITS).find(k=>RESULTATS_PARTITS[k].home===home&&RESULTATS_PARTITS[k].away===away);
+   }
+   if(!id && round===6 && name==='Andamiajes Galocha FC')id='773711801';
+   if(!id)continue;
+   li.dataset.matchId=id;
+   const label=document.createElement('label');label.className='ff-include';
+   label.title='Inclou aquest partit en tots els càlculs';
+   const input=document.createElement('input');input.type='checkbox';input.checked=!excluded.has(id);
+   input.setAttribute('aria-label','Incloure partit de jornada '+round+': '+li.querySelector('.h')?.textContent+' contra '+li.querySelector('.a')?.textContent);
+   li.classList.toggle('ff-excluded',!input.checked);
+   input.addEventListener('click',e=>e.stopPropagation());
+   label.addEventListener('click',e=>e.stopPropagation());
+   input.addEventListener('change',e=>{
+    e.stopPropagation();if(input.checked)excluded.delete(id);else excluded.add(id);
+    try{localStorage.setItem(window.MARREC_FILTER_KEY,JSON.stringify([...excluded]));location.reload()}
+    catch(err){alert('No s’ha pogut desar la selecció: '+err.message)}
+   });
+   label.append(input);li.append(label);
+  }
+ });
+ const subtitle=document.querySelector('#ca-t')?.parentElement?.querySelector('p');
+ if(subtitle){const note=document.createElement('p');note.className='ff-filter-note';
+  note.textContent='Desmarca un partit per excloure’l només de les estadístiques i projeccions. La classificació oficial, els resultats i els punts es mantenen intactes. La selecció es desa en aquest navegador.';
+  subtitle.after(note);
+ }
+})();
 </script>
 <script>
 (() => {
@@ -1652,100 +1713,6 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
   calSection.after(section);
 })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ec01406326df421c86223388f28f4ca9"}'></script><!-- End Cloudflare Web Analytics --><script>
-(()=>{
-const dlg=document.getElementById('cmp-modal'), sides=[0,1].map(i=>document.getElementById('cmp-side-'+i)), result=document.getElementById('cmp-results');
-const fixtures=new Map();
-for(const card of document.querySelectorAll('.cal .jor.done')){
- const round=Number(card.querySelector('h3')?.textContent.match(/Jornada\s+(\d+)/)?.[1]);
- for(const li of card.querySelectorAll('li')){
-  const ns=[...li.querySelectorAll('[data-t]')].map(x=>x.dataset.t);
-  if(ns.length!==2)continue;
-  const score=li.querySelector('b')?.textContent.trim()||'';
-  fixtures.set(round+'|'+ns[0],{opponent:ns[1],venue:'Local',score});
-  fixtures.set(round+'|'+ns[1],{opponent:ns[0],venue:'Visitant',score});
- }
-}
-const games=new Map();
-for(const [key,raw] of Object.entries(DADES)){
- const round=Number(key.match(/^jornada(\d+)$/)?.[1]);if(!round)continue;
- let data;try{data=JSON.parse(raw)}catch{continue}
- for(const r of data.slice(1)){
-  const name=String(r[0]).trim();if(!games.has(name))games.set(name,[]);
-  games.get(name).push({round,row:r,fixture:fixtures.get(round+'|'+name)||{opponent:'Rival no identificat',venue:'?',score:''}});
- }
-}
-const names=[...games.keys()].sort((a,b)=>a.localeCompare(b,'ca'));
-const selections=[new Set(),new Set()];let selected=[names.find(x=>x==='FC Marrec')||names[0],names.find(x=>x!=='FC Marrec')||names[1]];
-const metrics=[['HatStats',10],['PStats',11],['Defensa',12],['Mig del camp',13],['Atac',14],['TLI defensa',15],['TLI atac',16]];
-const format=(v,k)=>v===null?'—':v.toLocaleString('ca-ES',{minimumFractionDigits:k===11?2:1,maximumFractionDigits:2});
-function average(i,k){const arr=(games.get(selected[i])||[]).filter(g=>selections[i].has(g.round)).map(g=>Number(g.row[k])).filter(Number.isFinite);return arr.length?arr.reduce((a,b)=>a+b,0)/arr.length:null}
-// Projecció basada en els valors sectorials i TLI dels partits triats.
-let projectedHome=0;
-function projectedRow(i,isHome){
- const chosenGames=(games.get(selected[i])||[]).filter(g=>selections[i].has(g.round)&&g.row.length>=17);
- if(!chosenGames.length)return null;
- const r=new Array(17).fill(0);
- for(const col of [3,4,5,6,7,8,9,10,11,12,13,14,15,16]){
-  const vals=chosenGames.map(g=>{
-   let v=Number(g.row[col]);
-   if(col===3&&g.fixture.venue==='Local')v=((4*v-3)/1.19892+3)/4;
-   return v;
-  }).filter(Number.isFinite);
-  if(!vals.length)return null;
-  r[col]=vals.reduce((a,b)=>a+b,0)/vals.length;
- }
- if(isHome)r[3]=((4*r[3]-3)*1.19892+3)/4;
- return r;
-}
-function projectedScore(x,y){
- const poisson=(lambda,k)=>{let p=Math.exp(-lambda);for(let j=1;j<=k;j++)p*=lambda/j;return p};
- let best=[0,0],max=-1;
- for(let a=0;a<=15;a++)for(let b=0;b<=15;b++){
-  const v=poisson(x,a)*poisson(y,b);if(v>max){max=v;best=[a,b]}
- }
- return best.join(' – ');
-}
-function projectionHTML(){
- const home=projectedHome,away=1-home;
- const local=projectedRow(home,true),visitant=projectedRow(away,false);
- if(!local||!visitant)return '<p class="cmp-note">Selecciona almenys un partit amb dades per a cada equip per calcular la projecció.</p>';
- const p=window.__probabilitats?.(local,visitant);
- if(!p||![p.xgLocal,p.xgVisitant,p.victoriaLocal,p.empat,p.victoriaVisitant].every(Number.isFinite))return '<p class="cmp-note">No es pot calcular una projecció vàlida amb aquesta selecció.</p>';
- const pct=v=>(v*100).toLocaleString('ca-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
- const n=v=>v.toLocaleString('ca-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
- return '<h3>🔮 Resultat projectat: '+escapeHTML(selected[home])+' (local) vs '+escapeHTML(selected[away])+' (visitant)</h3>'+
- '<p style="font-size:1.6rem;font-weight:800;color:var(--accent-dark)">'+projectedScore(p.xgLocal,p.xgVisitant)+'</p>'+
- '<p>Gols esperats (xG): '+n(p.xgLocal)+' – '+n(p.xgVisitant)+'</p>'+
- '<p>Probabilitats: 1 <strong>'+pct(p.victoriaLocal)+'</strong> · X <strong>'+pct(p.empat)+'</strong> · 2 <strong>'+pct(p.victoriaVisitant)+'</strong></p>'+
- '<p class="cmp-note">Projecció orientativa amb mig camp, defensa i atac sectorials i TLI defensiu/ofensiu mitjans dels partits marcats. Es neutralitza el bonus de mig camp dels partits jugats a casa i es reaplica al local projectat. El marcador és el resultat exacte més probable segons Poisson, no una garantia.</p>';
-}
-function renderResult(){
- const counts=selected.map((n,i)=>selections[i].size);
- let html='<table><thead><tr><th>Mètrica</th><th>'+escapeHTML(selected[0])+' ('+counts[0]+')</th><th>'+escapeHTML(selected[1])+' ('+counts[1]+')</th><th>Diferència 1 − 2</th></tr></thead><tbody>';
- for(const [label,k] of metrics){const a=average(0,k),b=average(1,k);html+='<tr><th>'+label+'</th><td>'+format(a,k)+'</td><td>'+format(b,k)+'</td><td>'+(a===null||b===null?'—':format(a-b,k))+'</td></tr>'}
- result.innerHTML=html+'</tbody></table><p class="cmp-note">Mitjana aritmètica dels partits marcats. Les estadístiques corresponen al rendiment real registrat en cada partit, inclòs el factor local/visitant.</p>';
- const block=document.createElement('section');block.className='cmp-projection';
- block.style.cssText='margin-top:20px;padding:16px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px';
- const chooser=document.createElement('label');chooser.textContent='Equip que juga com a local: ';
- const venue=document.createElement('select');venue.setAttribute('aria-label','Equip local de la projecció');
- selected.forEach((name,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=name;o.selected=i===projectedHome;venue.append(o)});
- venue.addEventListener('change',()=>{projectedHome=Number(venue.value);renderResult()});chooser.append(venue);block.append(chooser);
- const output=document.createElement('div');output.innerHTML=projectionHTML();block.append(output);result.append(block);
-}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderSide(i){const root=sides[i];root.replaceChildren();const h=document.createElement('h3');h.textContent='Equip '+(i+1);root.append(h);
- const select=document.createElement('select');select.setAttribute('aria-label','Equip '+(i+1));for(const name of names){const o=document.createElement('option');o.value=name;o.textContent=name;o.selected=name===selected[i];o.disabled=name===selected[1-i];select.append(o)}root.append(select);
- const actions=document.createElement('div');actions.className='cmp-actions';for(const [label,fn] of [['Tots',()=>new Set((games.get(selected[i])||[]).map(g=>g.round))],['Cap',()=>new Set()],['Només local',()=>new Set((games.get(selected[i])||[]).filter(g=>g.fixture.venue==='Local').map(g=>g.round))],['Només visitant',()=>new Set((games.get(selected[i])||[]).filter(g=>g.fixture.venue==='Visitant').map(g=>g.round))]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>{selections[i]=fn();renderSide(i);renderResult()});actions.append(b)}root.append(actions);
- const list=document.createElement('div');list.className='cmp-list';for(const g of games.get(selected[i])||[]){const label=document.createElement('label');label.className='cmp-match';const cb=document.createElement('input');cb.type='checkbox';cb.checked=selections[i].has(g.round);cb.addEventListener('change',()=>{if(cb.checked)selections[i].add(g.round);else selections[i].delete(g.round);renderResult()});const text=document.createElement('span');text.textContent='J'+g.round+' · '+g.fixture.venue+' contra '+g.fixture.opponent+' · '+g.fixture.score+' · HatStats '+format(Number(g.row[10]),10)+' · PStats '+format(Number(g.row[11]),11);label.append(cb,text);list.append(label)}root.append(list);
- const note=document.createElement('p');note.className='cmp-note';note.textContent=selections[i].size+' partits seleccionats de '+(games.get(selected[i])||[]).length;root.append(note);
- select.addEventListener('change',()=>{selected[i]=select.value;selections[i]=new Set((games.get(selected[i])||[]).map(g=>g.round));renderSide(0);renderSide(1);renderResult()});
-}
-for(let i=0;i<2;i++)selections[i]=new Set((games.get(selected[i])||[]).map(g=>g.round));
-document.getElementById('cmp-open').addEventListener('click',()=>{renderSide(0);renderSide(1);renderResult();dlg.showModal()});
-document.getElementById('cmp-close').addEventListener('click',()=>dlg.close());
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-})();
-</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ec01406326df421c86223388f28f4ca9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -1677,14 +1677,61 @@ for(const [key,raw] of Object.entries(DADES)){
 }
 const names=[...games.keys()].sort((a,b)=>a.localeCompare(b,'ca'));
 const selections=[new Set(),new Set()];let selected=[names.find(x=>x==='FC Marrec')||names[0],names.find(x=>x!=='FC Marrec')||names[1]];
-const metrics=[['HatStats',10],['PStats',11],['Defensa',12],['Mig del camp',13],['Atac',14]];
+const metrics=[['HatStats',10],['PStats',11],['Defensa',12],['Mig del camp',13],['Atac',14],['TLI defensa',15],['TLI atac',16]];
 const format=(v,k)=>v===null?'—':v.toLocaleString('ca-ES',{minimumFractionDigits:k===11?2:1,maximumFractionDigits:2});
 function average(i,k){const arr=(games.get(selected[i])||[]).filter(g=>selections[i].has(g.round)).map(g=>Number(g.row[k])).filter(Number.isFinite);return arr.length?arr.reduce((a,b)=>a+b,0)/arr.length:null}
+// Projecció basada en els valors sectorials i TLI dels partits triats.
+let projectedHome=0;
+function projectedRow(i,isHome){
+ const chosenGames=(games.get(selected[i])||[]).filter(g=>selections[i].has(g.round)&&g.row.length>=17);
+ if(!chosenGames.length)return null;
+ const r=new Array(17).fill(0);
+ for(const col of [3,4,5,6,7,8,9,10,11,12,13,14,15,16]){
+  const vals=chosenGames.map(g=>{
+   let v=Number(g.row[col]);
+   if(col===3&&g.fixture.venue==='Local')v=((4*v-3)/1.19892+3)/4;
+   return v;
+  }).filter(Number.isFinite);
+  if(!vals.length)return null;
+  r[col]=vals.reduce((a,b)=>a+b,0)/vals.length;
+ }
+ if(isHome)r[3]=((4*r[3]-3)*1.19892+3)/4;
+ return r;
+}
+function projectedScore(x,y){
+ const poisson=(lambda,k)=>{let p=Math.exp(-lambda);for(let j=1;j<=k;j++)p*=lambda/j;return p};
+ let best=[0,0],max=-1;
+ for(let a=0;a<=15;a++)for(let b=0;b<=15;b++){
+  const v=poisson(x,a)*poisson(y,b);if(v>max){max=v;best=[a,b]}
+ }
+ return best.join(' – ');
+}
+function projectionHTML(){
+ const home=projectedHome,away=1-home;
+ const local=projectedRow(home,true),visitant=projectedRow(away,false);
+ if(!local||!visitant)return '<p class="cmp-note">Selecciona almenys un partit amb dades per a cada equip per calcular la projecció.</p>';
+ const p=window.__probabilitats?.(local,visitant);
+ if(!p||![p.xgLocal,p.xgVisitant,p.victoriaLocal,p.empat,p.victoriaVisitant].every(Number.isFinite))return '<p class="cmp-note">No es pot calcular una projecció vàlida amb aquesta selecció.</p>';
+ const pct=v=>(v*100).toLocaleString('ca-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+ const n=v=>v.toLocaleString('ca-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+ return '<h3>🔮 Resultat projectat: '+escapeHTML(selected[home])+' (local) vs '+escapeHTML(selected[away])+' (visitant)</h3>'+
+ '<p style="font-size:1.6rem;font-weight:800;color:var(--accent-dark)">'+projectedScore(p.xgLocal,p.xgVisitant)+'</p>'+
+ '<p>Gols esperats (xG): '+n(p.xgLocal)+' – '+n(p.xgVisitant)+'</p>'+
+ '<p>Probabilitats: 1 <strong>'+pct(p.victoriaLocal)+'</strong> · X <strong>'+pct(p.empat)+'</strong> · 2 <strong>'+pct(p.victoriaVisitant)+'</strong></p>'+
+ '<p class="cmp-note">Projecció orientativa amb mig camp, defensa i atac sectorials i TLI defensiu/ofensiu mitjans dels partits marcats. Es neutralitza el bonus de mig camp dels partits jugats a casa i es reaplica al local projectat. El marcador és el resultat exacte més probable segons Poisson, no una garantia.</p>';
+}
 function renderResult(){
  const counts=selected.map((n,i)=>selections[i].size);
  let html='<table><thead><tr><th>Mètrica</th><th>'+escapeHTML(selected[0])+' ('+counts[0]+')</th><th>'+escapeHTML(selected[1])+' ('+counts[1]+')</th><th>Diferència 1 − 2</th></tr></thead><tbody>';
  for(const [label,k] of metrics){const a=average(0,k),b=average(1,k);html+='<tr><th>'+label+'</th><td>'+format(a,k)+'</td><td>'+format(b,k)+'</td><td>'+(a===null||b===null?'—':format(a-b,k))+'</td></tr>'}
  result.innerHTML=html+'</tbody></table><p class="cmp-note">Mitjana aritmètica dels partits marcats. Les estadístiques corresponen al rendiment real registrat en cada partit, inclòs el factor local/visitant.</p>';
+ const block=document.createElement('section');block.className='cmp-projection';
+ block.style.cssText='margin-top:20px;padding:16px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px';
+ const chooser=document.createElement('label');chooser.textContent='Equip que juga com a local: ';
+ const venue=document.createElement('select');venue.setAttribute('aria-label','Equip local de la projecció');
+ selected.forEach((name,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=name;o.selected=i===projectedHome;venue.append(o)});
+ venue.addEventListener('change',()=>{projectedHome=Number(venue.value);renderResult()});chooser.append(venue);block.append(chooser);
+ const output=document.createElement('div');output.innerHTML=projectionHTML();block.append(output);result.append(block);
 }
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderSide(i){const root=sides[i];root.replaceChildren();const h=document.createElement('h3');h.textContent='Equip '+(i+1);root.append(h);

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ca-ES">
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Marrec | Estadístiques</title>
@@ -615,7 +615,9 @@ section[aria-labelledby=cl-t] td:nth-child(3), section[aria-labelledby=cl-t] the
   .metrics-card .metric-options { flex-direction: row; }
 }
 </style>
-</head>
+<style>
+.cmp-open{background:#047857;color:white;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}.cmp-modal{border:0;border-radius:18px;width:min(1120px,96vw);max-height:92vh;padding:0;color:var(--ink);background:white;box-shadow:0 20px 60px #0005}.cmp-modal::backdrop{background:#0f172a99}.cmp-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid #ddd}.cmp-body{padding:18px 22px;overflow:auto;max-height:calc(92vh - 75px)}.cmp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.cmp-side{min-width:0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px}.cmp-side select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;background:white}.cmp-list{max-height:320px;overflow:auto;margin:12px 0}.cmp-match{display:flex;gap:9px;align-items:flex-start;padding:9px 4px;border-bottom:1px solid #e2e8f0;font-size:.86rem;cursor:pointer}.cmp-match input{margin-top:3px}.cmp-result{overflow-x:auto;margin-top:15px}.cmp-result th,.cmp-result td{padding:8px;text-align:right}.cmp-result th:first-child{text-align:left}.cmp-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.cmp-actions button,.cmp-close{border:1px solid #cbd5e1;background:white;border-radius:8px;padding:7px 10px;cursor:pointer}.cmp-note{font-size:.85rem;color:#475569}@media(max-width:720px){.cmp-grid{grid-template-columns:1fr}.cmp-body{padding:12px}.cmp-head{padding:12px}}
+</style></head>
 <body>
 <div id="chart-tooltip" role="tooltip"></div>
 <main>
@@ -742,7 +744,9 @@ section[aria-labelledby=cl-t] td:nth-child(3), section[aria-labelledby=cl-t] the
   </section>
 
 
-  <section aria-labelledby="ca-t" class="card">
+  <section class="card" aria-labelledby="cmp-title"><div class="sec-head"><h2 id="cmp-title">⚖️ Comparador personalitzat de dos equips</h2><p>Escull els partits que compten a cada mitjana i descarta els rivals bots.</p></div><button type="button" class="cmp-open" id="cmp-open">Comparar 2 equips · seleccionar partits</button></section>
+<dialog id="cmp-modal" class="cmp-modal" aria-labelledby="cmp-dialog-title"><div class="cmp-head"><h2 id="cmp-dialog-title">Comparació de dos equips</h2><button type="button" class="cmp-close" id="cmp-close" aria-label="Tancar">✕</button></div><div class="cmp-body"><p class="cmp-note">Marca només els partits que vols incloure. Les mitjanes es calculen de manera independent per a cada equip.</p><div class="cmp-grid"><div class="cmp-side" id="cmp-side-0"></div><div class="cmp-side" id="cmp-side-1"></div></div><div id="cmp-results" class="cmp-result" aria-live="polite"></div></div></dialog>
+<section aria-labelledby="ca-t" class="card">
     <div class="sec-head">
       <h2 id="ca-t">📅 Calendari i resultats</h2>
       <p>Temporada regular · 14 jornades · Prem una jornada jugada per veure’n HatStats, PStats i probabilitats</p>
@@ -1648,5 +1652,53 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
   calSection.after(section);
 })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ec01406326df421c86223388f28f4ca9"}'></script><!-- End Cloudflare Web Analytics --></body>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ec01406326df421c86223388f28f4ca9"}'></script><!-- End Cloudflare Web Analytics --><script>
+(()=>{
+const dlg=document.getElementById('cmp-modal'), sides=[0,1].map(i=>document.getElementById('cmp-side-'+i)), result=document.getElementById('cmp-results');
+const fixtures=new Map();
+for(const card of document.querySelectorAll('.cal .jor.done')){
+ const round=Number(card.querySelector('h3')?.textContent.match(/Jornada\s+(\d+)/)?.[1]);
+ for(const li of card.querySelectorAll('li')){
+  const ns=[...li.querySelectorAll('[data-t]')].map(x=>x.dataset.t);
+  if(ns.length!==2)continue;
+  const score=li.querySelector('b')?.textContent.trim()||'';
+  fixtures.set(round+'|'+ns[0],{opponent:ns[1],venue:'Local',score});
+  fixtures.set(round+'|'+ns[1],{opponent:ns[0],venue:'Visitant',score});
+ }
+}
+const games=new Map();
+for(const [key,raw] of Object.entries(DADES)){
+ const round=Number(key.match(/^jornada(\d+)$/)?.[1]);if(!round)continue;
+ let data;try{data=JSON.parse(raw)}catch{continue}
+ for(const r of data.slice(1)){
+  const name=String(r[0]).trim();if(!games.has(name))games.set(name,[]);
+  games.get(name).push({round,row:r,fixture:fixtures.get(round+'|'+name)||{opponent:'Rival no identificat',venue:'?',score:''}});
+ }
+}
+const names=[...games.keys()].sort((a,b)=>a.localeCompare(b,'ca'));
+const selections=[new Set(),new Set()];let selected=[names.find(x=>x==='FC Marrec')||names[0],names.find(x=>x!=='FC Marrec')||names[1]];
+const metrics=[['HatStats',10],['PStats',11],['Defensa',12],['Mig del camp',13],['Atac',14]];
+const format=(v,k)=>v===null?'—':v.toLocaleString('ca-ES',{minimumFractionDigits:k===11?2:1,maximumFractionDigits:2});
+function average(i,k){const arr=(games.get(selected[i])||[]).filter(g=>selections[i].has(g.round)).map(g=>Number(g.row[k])).filter(Number.isFinite);return arr.length?arr.reduce((a,b)=>a+b,0)/arr.length:null}
+function renderResult(){
+ const counts=selected.map((n,i)=>selections[i].size);
+ let html='<table><thead><tr><th>Mètrica</th><th>'+escapeHTML(selected[0])+' ('+counts[0]+')</th><th>'+escapeHTML(selected[1])+' ('+counts[1]+')</th><th>Diferència 1 − 2</th></tr></thead><tbody>';
+ for(const [label,k] of metrics){const a=average(0,k),b=average(1,k);html+='<tr><th>'+label+'</th><td>'+format(a,k)+'</td><td>'+format(b,k)+'</td><td>'+(a===null||b===null?'—':format(a-b,k))+'</td></tr>'}
+ result.innerHTML=html+'</tbody></table><p class="cmp-note">Mitjana aritmètica dels partits marcats. Les estadístiques corresponen al rendiment real registrat en cada partit, inclòs el factor local/visitant.</p>';
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderSide(i){const root=sides[i];root.replaceChildren();const h=document.createElement('h3');h.textContent='Equip '+(i+1);root.append(h);
+ const select=document.createElement('select');select.setAttribute('aria-label','Equip '+(i+1));for(const name of names){const o=document.createElement('option');o.value=name;o.textContent=name;o.selected=name===selected[i];o.disabled=name===selected[1-i];select.append(o)}root.append(select);
+ const actions=document.createElement('div');actions.className='cmp-actions';for(const [label,fn] of [['Tots',()=>new Set((games.get(selected[i])||[]).map(g=>g.round))],['Cap',()=>new Set()],['Només local',()=>new Set((games.get(selected[i])||[]).filter(g=>g.fixture.venue==='Local').map(g=>g.round))],['Només visitant',()=>new Set((games.get(selected[i])||[]).filter(g=>g.fixture.venue==='Visitant').map(g=>g.round))]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>{selections[i]=fn();renderSide(i);renderResult()});actions.append(b)}root.append(actions);
+ const list=document.createElement('div');list.className='cmp-list';for(const g of games.get(selected[i])||[]){const label=document.createElement('label');label.className='cmp-match';const cb=document.createElement('input');cb.type='checkbox';cb.checked=selections[i].has(g.round);cb.addEventListener('change',()=>{if(cb.checked)selections[i].add(g.round);else selections[i].delete(g.round);renderResult()});const text=document.createElement('span');text.textContent='J'+g.round+' · '+g.fixture.venue+' contra '+g.fixture.opponent+' · '+g.fixture.score+' · HatStats '+format(Number(g.row[10]),10)+' · PStats '+format(Number(g.row[11]),11);label.append(cb,text);list.append(label)}root.append(list);
+ const note=document.createElement('p');note.className='cmp-note';note.textContent=selections[i].size+' partits seleccionats de '+(games.get(selected[i])||[]).length;root.append(note);
+ select.addEventListener('change',()=>{selected[i]=select.value;selections[i]=new Set((games.get(selected[i])||[]).map(g=>g.round));renderSide(0);renderSide(1);renderResult()});
+}
+for(let i=0;i<2;i++)selections[i]=new Set((games.get(selected[i])||[]).map(g=>g.round));
+document.getElementById('cmp-open').addEventListener('click',()=>{renderSide(0);renderSide(1);renderResult();dlg.showModal()});
+document.getElementById('cmp-close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+})();
+</script>
+</body>
 </html>

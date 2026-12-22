@@ -788,6 +788,7 @@ const RESULTATS_PARTITS={"773711780": {"home": "FC Marrec", "away": "Starkhs", "
 const el=id=>document.getElementById(id), teams=el('teams'), all={checked:false}, filters=el('filters');
 const names=['Hatstats','PStats','Defensa Hatstats','Mig camp Hatstats','Atac Hatstats'];
 const choices=Array.from(document.querySelectorAll('#metrics input'));
+try{const m=JSON.parse(localStorage.getItem('marrec_selected_metrics_v1'));if(Array.isArray(m))choices.forEach(c=>{c.checked=m.includes(c.value);})}catch{}
 const active=()=>choices.filter(c=>c.checked&&!c.disabled).map(c=>Number(c.value));
 const nf=new Intl.NumberFormat('ca-ES',{maximumFractionDigits:2});
 const pf=new Intl.NumberFormat('ca-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -906,7 +907,7 @@ function draw({suffix,keys,byClub,multi}){
 function redraw(){try{for(const chart of charts)draw(chart);}catch{fallback('No s’ha pogut mostrar el gràfic.');}}
 if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(redraw);observer.observe(el('plot'));observer.observe(el('plot-p'));observer.observe(el('compare'));}
 window.addEventListener('resize',redraw);
-function repaint(){if(initialized)try{localStorage.setItem('marrec_selected_teams_v1',JSON.stringify([...chosen]))}catch{}try{render();}catch{fallback('No s’han pogut mostrar les estadístiques.');}}
+function repaint(){if(initialized)try{localStorage.setItem('marrec_selected_teams_v1',JSON.stringify([...chosen]));localStorage.setItem('marrec_selected_metrics_v1',JSON.stringify(choices.filter(c=>c.checked).map(c=>c.value)))}catch{}try{render();}catch{fallback('No s’han pogut mostrar les estadístiques.');}}
 
 async function readRound(key){
   const ticket=(tickets.get(key)||0)+1;tickets.set(key,ticket);

@@ -906,7 +906,7 @@ function draw({suffix,keys,byClub,multi}){
 function redraw(){try{for(const chart of charts)draw(chart);}catch{fallback('No s’ha pogut mostrar el gràfic.');}}
 if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(redraw);observer.observe(el('plot'));observer.observe(el('plot-p'));observer.observe(el('compare'));}
 window.addEventListener('resize',redraw);
-function repaint(){try{render();}catch{fallback('No s’han pogut mostrar les estadístiques.');}}
+function repaint(){if(initialized)try{localStorage.setItem('marrec_selected_teams_v1',JSON.stringify([...chosen]))}catch{}try{render();}catch{fallback('No s’han pogut mostrar les estadístiques.');}}
 
 async function readRound(key){
   const ticket=(tickets.get(key)||0)+1;tickets.set(key,ticket);
@@ -940,7 +940,7 @@ async function refresh(keys){
   if(!clubs.size){fallback([...datasets.values()].some(Boolean)?'No hi ha cap equip als fulls de jornada.':'No s’han pogut carregar les dades dels fulls de jornada.');return;}
   for(const [i,c] of choices.entries()){c.disabled=![...datasets.values()].some(d=>d?.cols[i]>=0);c.parentElement.hidden=c.disabled;}
   const options=[...clubs].sort((a,b)=>collator.compare(a[1],b[1]));
-  if(!initialized){chosen.add((options.find(([,name])=>norm(name)==='fc marrec')||options[0])[0]);initialized=true;}
+  if(!initialized){let saved=null;try{saved=JSON.parse(localStorage.getItem('marrec_selected_teams_v1'))}catch{}if(Array.isArray(saved))saved.forEach(id=>chosen.add(String(id)));else chosen.add((options.find(([,name])=>norm(name)==='fc marrec')||options[0])[0]);initialized=true;}
   if(JSON.stringify(options)!==JSON.stringify(clubOptions)){
     clubOptions=options;
     const existing=new Map(Array.from(teams.querySelectorAll('input'),input=>[input.value,input.parentElement]));
@@ -956,6 +956,7 @@ async function refresh(keys){
     });
   }
   repaint();
+  syncNextMatch();
 }
 
 el('metrics').addEventListener('change',()=>repaint());

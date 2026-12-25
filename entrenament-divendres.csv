@@ -1,45 +1,41 @@
 equip;jugador;id;forma;resistencia;tsi;lesionat;sancionat;darrera_posicio
-FC Marrec;Zamarraga;477587011;7;8;83460;;;GK
-FC Marrec;Gaona;476669881;8;7;190680;;;LW
-FC Marrec;Tolboom;475684367;7;8;172800;;;RW
-FC Marrec;Wieser;475025532;7;7;280350;;;IM
-FC Marrec;Mallentin;474279220;8;8;377800;;;IM
-FC Marrec;van der Steen;474376849;7;8;391150;;;IM
-FC Marrec;Virgili;474454950;5;7;261280;;;IM
-FC Marrec;Nyhus;475327115;7;8;330030;;;IM
-FC Marrec;Türel;474080913;5;8;390180;;;FW
-FC Marrec;Radin;475865018;6;7;311080;;;FW
-FC Marrec;Ganji;476840868;8;8;367250;;;LW
-FC Marrec;Perazo;459220212;6;3;0;;;RB
-FC Marrec;Duggan;459220199;4;2;10;;;GK
-FC Marrec;Dolay;474509191;7;8;424200;;;FW
-FC Marrec;Bosschaerts;474717918;6;8;227390;;;IM
+FC Marrec;Zamarraga;477587011;7;8;87010;;;GK
+FC Marrec;Gaona;476669881;8;7;191590;;;RB
+FC Marrec;Tolboom;475684367;7;8;179120;;;RB
+FC Marrec;Wieser;475025532;6;7;274540;;;CD
+FC Marrec;Mallentin;474279220;8;8;378160;;si;
+FC Marrec;van der Steen;474376849;8;8;414710;;;IM
+FC Marrec;Virgili;474454950;5;7;270250;;;RW
+FC Marrec;Nyhus;475327115;7;8;346940;;;IM
+FC Marrec;Türel;474080913;6;8;431050;;;FW
+FC Marrec;Radin;475865018;6;7;313740;;;IM
+FC Marrec;Ganji;476840868;8;8;367680;;;LW
+FC Marrec;Perazo;459220212;5;3;0;;;RB
+FC Marrec;Duggan;459220199;3;2;10;;;GK
+FC Marrec;Dolay;474509191;7;8;434270;;;FW
+FC Marrec;Bosschaerts;474717918;6;8;229340;;;CD
 FC Marrec;Cardell;459220215;3;4;20;;;RW
-FC Marrec;Schaltegger;473720828;5;8;393650;;;FW
-FC Marrec;Silano;475422095;7;8;157080;;;RW
-FC Marrec;Alemany;502254054;6;7;1350;;;LB
-FC Marrec;Durán;483132418;2;7;1650;;;CD
-Pana Futbol Club;Astola;475620187;6;7;408470;;;LW
-Pana Futbol Club;Andersson;474625458;6;7;296540;;;RB
-Pana Futbol Club;Molins;477858088;5;7;353220;;;IM
-Pana Futbol Club;Elordi;477734083;5;7;357930;;;IM
-Pana Futbol Club;Tzenkov;476376795;7;7;432320;;;RW
-Pana Futbol Club;Pacheco;477961077;7;7;410400;;;IM
-Pana Futbol Club;Hellrung;474388220;7;7;418770;;;FW
-Pana Futbol Club;Figan;477621744;6;7;173980;;;CD
-Pana Futbol Club;Szczurko;473199699;7;7;220960;;;CD
-Pana Futbol Club;Jotter;471257395;8;6;220110;;;LW
-Pana Futbol Club;Zumalburu;499403436;4;5;440;;;RB
-Pana Futbol Club;Lartuondo;516221141;6;6;280;;;GK
-Pana Futbol Club;Mumtaz;480851333;6;8;97020;;;GK
-Pana Futbol Club;Besemer;475921517;6;7;163670;;;FW
-Pana Futbol Club;Olaya;415211962;4;1;0;si;;GK
-Pana Futbol Club;Such;515628454;4;5;620;;;CD
-Pana Futbol Club;Saurauer;416546898;3;1;0;;;FW
-Pana Futbol Club;Milán;513432022;3;5;940;;;FW
-Pana Futbol Club;Montagut;518331761;4;5;290;;;IM
-Pana Futbol Club;Román;482514810;2;5;920;;;CD
-Pana Futbol Club;Argilés;472503483;5;5;2140;;;FW
-Pana Futbol Club;Tamariz;516673814;4;5;380;;;LW
-Pana Futbol Club;Pacheco;483560520;6;6;1400;;;IM
-Pana Futbol Club;Kuhlenkamp;365647532;1;1;0;si;;GK
+FC Marrec;Schaltegger;473720828;5;8;314410;;;FW
+FC Marrec;Silano;475422095;7;8;167790;;;LB
+FC Marrec;Alemany;502254054;6;7;1390;;;LB
+FC Marrec;Durán;483132418;4;7;2510;;;CD
+Neymar & Friends;Ravarotto;459552944;7;5;17920;;;GK
+Neymar & Friends;Belío;478680587;7;8;197510;;;RB
+Neymar & Friends;Kayutin;479798390;7;8;175050;;;LB
+Neymar & Friends;Adam;476298629;6;7;195630;;;FW
+Neymar & Friends;Pereira Palmira;472537451;5;7;122830;;;CD
+Neymar & Friends;Quevedo;465005219;7;6;72820;;;IM
+Neymar & Friends;Thorpe;478788942;7;7;158830;;;IM
+Neymar & Friends;Huerco;483265451;6;8;180020;;;FW
+Neymar & Friends;Bădărău;462831710;7;6;54370;;;FW
+Neymar & Friends;Gilabert;482167285;6;8;152210;;;FW
+Neymar & Friends;Rezaeinejad;487926012;7;8;54620;;;CD
+Neymar & Friends;Arioli;490765325;6;8;23130;;;GK
+Neymar & Friends;Maura;500849800;8;8;9420;si;;CD
+Neymar & Friends;Phyo Thu;497410784;5;8;20770;;;LB
+Neymar & Friends;Salinas Rojas;497003192;8;8;18860;;;CD
+Neymar & Friends;Ablanedo;498501868;8;8;18570;;;CD
+Neymar & Friends;存云 (Cunyun);513808182;6;7;4870;;;RB
+Neymar & Friends;Camporrells;498501866;4;8;2160;;;IM
+Neymar & Friends;Inturia;503320954;4;8;980;;;IM
+Neymar & Friends;Cala;516675827;3;7;380;;;FW

@@ -1,28 +1,28 @@
 equip;jugador;id;forma;resistencia;tsi;lesionat;sancionat;darrera_posicio
 FC Marrec;Zamarraga;477587011;7;8;83460;;;GK
-FC Marrec;Gaona;476669881;8;7;190680;;;LB
+FC Marrec;Gaona;476669881;8;7;190680;;;RB
 FC Marrec;Tolboom;475684367;7;8;172800;;;RB
 FC Marrec;Wieser;475025532;7;7;280350;;;CD
-FC Marrec;Mallentin;474279220;8;8;377800;;si;IM
+FC Marrec;Mallentin;474279220;8;8;377800;;si;
 FC Marrec;van der Steen;474376849;7;8;391150;;;IM
-FC Marrec;Virgili;474454950;5;7;261280;;;IM
+FC Marrec;Virgili;474454950;5;7;261280;;;RW
 FC Marrec;Nyhus;475327115;7;8;330030;;;IM
 FC Marrec;Türel;474080913;5;8;390180;;;FW
 FC Marrec;Radin;475865018;6;7;311080;;;IM
-FC Marrec;Ganji;476840868;8;8;367250;;;LW
+FC Marrec;Ganji;476840868;8;8;362600;;;LW
 FC Marrec;Perazo;459220212;6;3;0;;;RB
 FC Marrec;Duggan;459220199;4;2;10;;;GK
 FC Marrec;Dolay;474509191;7;8;424200;;;FW
-FC Marrec;Bosschaerts;474717918;6;8;227390;;;IM
+FC Marrec;Bosschaerts;474717918;6;8;227390;;;CD
 FC Marrec;Cardell;459220215;3;4;20;;;RW
 FC Marrec;Schaltegger;473720828;5;8;393650;;;FW
-FC Marrec;Silano;475422095;7;8;161470;;;RW
+FC Marrec;Silano;475422095;7;8;161470;;;LB
 FC Marrec;Alemany;502254054;6;7;1350;;;LB
 FC Marrec;Durán;483132418;2;7;1650;;;CD
 Neymar & Friends;Ravarotto;459552944;7;5;18320;;;GK
 Neymar & Friends;Belío;478680587;7;8;197280;;;RB
 Neymar & Friends;Kayutin;479798390;7;8;170550;;;LB
-Neymar & Friends;Adam;476298629;6;7;187750;;;IM
+Neymar & Friends;Adam;476298629;6;7;187750;;;FW
 Neymar & Friends;Pereira Palmira;472537451;5;7;125350;;;CD
 Neymar & Friends;Quevedo;465005219;6;6;67920;;;IM
 Neymar & Friends;Thorpe;478788942;7;8;155480;;;IM
@@ -30,12 +30,12 @@ Neymar & Friends;Huerco;483265451;6;8;177870;;;FW
 Neymar & Friends;Bădărău;462831710;6;6;53970;;;FW
 Neymar & Friends;Gilabert;482167285;6;8;148110;;;FW
 Neymar & Friends;Rezaeinejad;487926012;7;8;53190;;;CD
-Neymar & Friends;Arioli;490765325;6;8;22200;;;CD
-Neymar & Friends;Maura;500849800;7;8;10480;;;LB
-Neymar & Friends;Phyo Thu;497410784;6;8;20830;;;GK
-Neymar & Friends;Salinas Rojas;497003192;7;8;17880;;;RB
+Neymar & Friends;Arioli;490765325;6;8;22200;;;GK
+Neymar & Friends;Maura;500849800;7;8;10480;si;;CD
+Neymar & Friends;Phyo Thu;497410784;6;8;20830;;;LB
+Neymar & Friends;Salinas Rojas;497003192;7;8;17880;;;CD
 Neymar & Friends;Ablanedo;498501868;8;8;17730;;;CD
-Neymar & Friends;存云 (Cunyun);513808182;6;7;4520;;;CD
+Neymar & Friends;存云 (Cunyun);513808182;6;7;4520;;;RB
 Neymar & Friends;Camporrells;498501866;5;8;2280;;;IM
-Neymar & Friends;Inturia;503320954;4;7;970;;;FW
-Neymar & Friends;Cala;516675827;4;7;420;;;IM
+Neymar & Friends;Inturia;503320954;4;7;970;;;IM
+Neymar & Friends;Cala;516675827;4;7;420;;;FW

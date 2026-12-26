@@ -1361,7 +1361,7 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
         const absent = Number(score[1]) > Number(score[2]) ? names[1] : names[0];
         const note = document.createElement('div');
         note.className = 'prob';
-        note.textContent = `No presentació del ${absent}: sense HatStats, PStats ni probabilitats.`;
+        note.textContent = `Incompareixença del ${absent}: sense HatStats, PStats ni probabilitats.`;
         match.append(note);
       }
       if (match.children.length) panel.append(match);

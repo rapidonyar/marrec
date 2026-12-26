@@ -350,7 +350,7 @@ input[type="checkbox"] {
 .trend .attack { --accent: var(--orange); }
 .trend .defense { --accent: var(--purple); stroke-dasharray: 6 3; }
 .trend .point.defense { stroke: #ffffff; stroke-width: 1.5; }
-.trend .club { stroke: var(--club); stroke-dasharray: var(--dash); }
+.trend .club { stroke: var(--club); stroke-dasharray: var(--dash); stroke-width: 3.5; }
 .trend .club-point { fill: var(--club); stroke: #ffffff; stroke-width: 2; }
 
 .legend {
@@ -809,8 +809,8 @@ const sources=new Map([
 const datasets=new Map(), tickets=new Map();
 const collator=new Intl.Collator('ca-ES');
 let rows=[], clubOptions=[], chosen=new Set(), initialized=false, charts=[];
-const palette=['#047857','#1d4ed8','#c2410c','#7e22ce','#be123c','#4d7c0f','#3730a3','#92400e'];
-const dashes=['none','8 3','3 3','10 3 2 3','6 2 2 2','2 2','12 4','5 3 1 3'];
+const palette=['#c62828','#00838f','#e65100','#2e7d32','#1565c0','#ad1457','#757700','#6a1b9a'];
+const dashes=['none','10 4','2.5 3.5','12 3 2 3','7 3 2 3 2 3','1.5 3','14 5','5 3 1.5 3'];
 
 function fallback(message){el('status').hidden=false;el('status').textContent=message;charts=[];for(const id of ['filters','metrics-card','plot','plot-p','compare','averages'])el(id).hidden=true;}
 
@@ -869,7 +869,7 @@ function draw({suffix,keys,byClub,multi}){
   const points=series.flatMap(a=>a.points), count=new Set(points.map(q=>q.i)).size;
   svg.replaceChildren();svg.hidden=!points.length;
   const legend=el('legend'+suffix);legend.replaceChildren();legend.hidden=!joint;
-  if(joint)for(const a of series){const item=add(legend,'li',a.label+(a.points.length?'':' (sense dades)'));item.className=a.style;if(multi){item.style.setProperty('--club',a.color);item.style.setProperty('--line',a.dash==='none'?'solid':a.dash==='3 3'?'dotted':'dashed');}}
+  if(joint)for(const a of series){const item=add(legend,'li',a.label+(a.points.length?'':' (sense dades)'));item.className=a.style;if(multi){item.style.setProperty('--club',a.color);item.style.setProperty('--line',a.dash==='none'?'solid':(a.dash==='2.5 3.5'||a.dash==='1.5 3')?'dotted':'dashed');}}
   if(!points.length){el('plot-note'+suffix).textContent='Encara no hi ha valors registrats per a la selecció.';return;}
   const stride=Math.max(1,Math.ceil(points.length/2000));
   el('plot-note'+suffix).textContent=`${nf.format(count)} jornades amb dades. Passa el cursor sobre els punts per veure el valor exacte.`;

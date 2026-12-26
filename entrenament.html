@@ -108,14 +108,14 @@ details.subs summary{cursor:pointer;font-family:var(--display);font-size:12px;le
   
   <header class="hero">
     <div class="hero-brand"><img class="hero-logo" src="favicon.png" alt=""/>
-      <div><div class="kicker">Grup III.10 · Entrenament de divendres</div>
+      <div><div class="kicker">Grup III.10 · Entrenament de dissabte</div>
       <h1>Entrenament: FC Marrec</h1></div>
     </div>
-    <p class="sub">Com arriben els jugadors al partit: forma, resistència i TSI de dijous a divendres, titulars i suplents.</p>
+    <p class="sub">Com arriben els jugadors al partit: forma, resistència i TSI de dijous a dissabte, titulars i suplents.</p>
     <div class="next-row"><button type="button" class="match-box"><div class="lbl">Proper partit · Jornada 7 · 26-12-2026</div><div class="teams-line">Neymar &amp; Friends – <b>FC Marrec</b></div></button><a class="back" href="index.html" title="Torna a les estadístiques" aria-label="Torna a les estadístiques"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></a></div>
     <div class="status">
       <span class="pill"><b>Dijous</b> · dades carregades</span>
-      <span class="pill pend" id="fripill"><b>Divendres 25/12</b> · pendent</span>
+      <span class="pill pend" id="fripill"><b>Dissabte 26/12</b> · dades carregades</span>
     </div>
   </header>
 
@@ -131,7 +131,7 @@ details.subs summary{cursor:pointer;font-family:var(--display);font-size:12px;le
       </div>
     </div>
     <div class="legend" style="margin:10px 0 14px">
-      <span><i class="hol"></i>Dijous</span><span><i class="fil"></i>Divendres</span>
+      <span><i class="hol"></i>Dijous</span><span><i class="fil"></i>Dissabte 26/12</span>
       <span style="color:var(--good)">▲ puja</span><span style="color:var(--bad)">▼ baixa</span><span><span style="color:#d93a36;font-weight:800">✚</span> lesionat</span><span>🟥 sancionat</span>
       <span class="note" id="scn">Escala de nivell 1 a 8</span>
     </div>
@@ -147,8 +147,8 @@ details.subs summary{cursor:pointer;font-family:var(--display);font-size:12px;le
   </section>
 </div>
 <script>
-// Dades dels titulars. fv / rv = forma i resistència de divendres (null = pendent d'omplir).
-const DATA = {"own": [{"n": "Zamarraga", "l": "PO", "tsi": 83460, "fo": 7, "re": 8, "fv": 7, "rv": 8, "tv": 87010}, {"n": "Tolboom", "l": "DF", "tsi": 172800, "fo": 7, "re": 8, "fv": 7, "rv": 8, "tv": 179120}, {"n": "Wieser", "l": "DF", "tsi": 280350, "fo": 7, "re": 7, "fv": 6, "rv": 7, "tv": 274540}, {"n": "Gaona", "l": "DF", "tsi": 190680, "fo": 8, "re": 7, "fv": 8, "rv": 7, "tv": 191590}, {"n": "Nyhus", "l": "MC", "tsi": 330030, "fo": 7, "re": 8, "fv": 7, "rv": 8, "tv": 346940}, {"n": "van der Steen", "l": "MC", "tsi": 391150, "fo": 7, "re": 8, "fv": 8, "rv": 8, "tv": 414710}, {"n": "Bosschaerts", "l": "MC", "tsi": 227390, "fo": 6, "re": 8, "fv": 6, "rv": 8, "tv": 229340}, {"n": "Radin", "l": "MC", "tsi": 311080, "fo": 6, "re": 7, "fv": 6, "rv": 7, "tv": 313740}, {"n": "Ganji", "l": "MC", "tsi": 362600, "fo": 8, "re": 8, "fv": 8, "rv": 8, "tv": 367680}, {"n": "Schaltegger", "l": "DV", "tsi": 393650, "fo": 5, "re": 8, "fv": 5, "rv": 8, "tv": 314410}, {"n": "Dolay", "l": "DV", "tsi": 424200, "fo": 7, "re": 8, "fv": 7, "rv": 8, "tv": 434270}], "ownSubs": [{"n": "Türel", "l": "SU", "tsi": 390180, "fo": 5, "re": 8, "fv": 6, "rv": 8, "tv": 431050, "pos": "DV"}, {"n": "Mallentin", "l": "SU", "tsi": 377800, "fo": 8, "re": 8, "fv": 8, "rv": 8, "tv": 378160, "red": true, "pos": "MC"}, {"n": "Virgili", "l": "SU", "tsi": 261280, "fo": 5, "re": 7, "fv": 5, "rv": 7, "tv": 270250, "pos": "MC"}, {"n": "Silano", "l": "SU", "tsi": 161470, "fo": 7, "re": 8, "fv": 7, "rv": 8, "tv": 167790, "pos": "DF"}, {"n": "Durán", "l": "SU", "tsi": 1650, "fo": 2, "re": 7, "fv": 4, "rv": 7, "tv": 2510, "pos": "DF"}, {"n": "Alemany", "l": "SU", "tsi": 1350, "fo": 6, "re": 7, "fv": 6, "rv": 7, "tv": 1390, "pos": "DF"}, {"n": "Cardell", "l": "SU", "tsi": 20, "fo": 3, "re": 4, "fv": 3, "rv": 4, "tv": 20, "pos": "MC"}, {"n": "Duggan", "l": "SU", "tsi": 10, "fo": 4, "re": 2, "fv": 3, "rv": 2, "tv": 10, "pos": "PO"}, {"n": "Perazo", "l": "SU", "tsi": 0, "fo": 6, "re": 3, "fv": 5, "rv": 3, "tv": 0, "pos": "DF"}], "rival": [{"n": "Phyo Thu", "l": "PO", "tsi": 20830, "fo": 6, "re": 8, "fv": 5, "rv": 8, "tv": 20770}, {"n": "Belío", "l": "DF", "tsi": 197280, "fo": 7, "re": 8, "fv": 7, "rv": 8, "tv": 197510}, {"n": "Arioli", "l": "DF", "tsi": 22200, "fo": 6, "re": 8, "fv": 6, "rv": 8, "tv": 23130}, {"n": "Pereira Palmira", "l": "DF", "tsi": 125350, "fo": 5, "re": 7, "fv": 5, "rv": 7, "tv": 122830}, {"n": "Rezaeinejad", "l": "DF", "tsi": 53190, "fo": 7, "re": 8, "fv": 7, "rv": 8, "tv": 54620}, {"n": "Kayutin", "l": "DF", "tsi": 170550, "fo": 7, "re": 8, "fv": 7, "rv": 8, "tv": 175050}, {"n": "Quevedo", "l": "MC", "tsi": 67920, "fo": 6, "re": 6, "fv": 7, "rv": 6, "tv": 72820}, {"n": "Thorpe", "l": "MC", "tsi": 155480, "fo": 7, "re": 8, "fv": 7, "rv": 7, "tv": 158830}, {"n": "Bădărău", "l": "DV", "tsi": 53970, "fo": 6, "re": 6, "fv": 7, "rv": 6, "tv": 54370}, {"n": "Huerco", "l": "DV", "tsi": 177870, "fo": 6, "re": 8, "fv": 6, "rv": 8, "tv": 180020}, {"n": "Gilabert", "l": "DV", "tsi": 148110, "fo": 6, "re": 8, "fv": 6, "rv": 8, "tv": 152210}], "rivalSubs": [{"n": "Adam", "l": "SU", "tsi": 187750, "fo": 6, "re": 7, "fv": 6, "rv": 7, "tv": 195630, "pos": "DV"}, {"n": "Ravarotto", "l": "SU", "tsi": 18320, "fo": 7, "re": 5, "fv": 7, "rv": 5, "tv": 17920, "pos": "PO"}, {"n": "Salinas Rojas", "l": "SU", "tsi": 17880, "fo": 7, "re": 8, "fv": 8, "rv": 8, "tv": 18860, "pos": "DF"}, {"n": "Ablanedo", "l": "SU", "tsi": 17730, "fo": 8, "re": 8, "fv": 8, "rv": 8, "tv": 18570, "pos": "DF"}, {"n": "Maura", "l": "SU", "tsi": 10480, "fo": 7, "re": 8, "fv": 8, "rv": 8, "tv": 9420, "inj": true, "pos": "DF"}, {"n": "存云 (Cunyun)", "l": "SU", "tsi": 4520, "fo": 6, "re": 7, "fv": 6, "rv": 7, "tv": 4870, "pos": "DF"}, {"n": "Camporrells", "l": "SU", "tsi": 2280, "fo": 5, "re": 8, "fv": 4, "rv": 8, "tv": 2160, "pos": "MC"}, {"n": "Inturia", "l": "SU", "tsi": 970, "fo": 4, "re": 7, "fv": 4, "rv": 8, "tv": 980, "pos": "MC"}, {"n": "Cala", "l": "SU", "tsi": 420, "fo": 4, "re": 7, "fv": 3, "rv": 7, "tv": 380, "pos": "DV"}]};
+// Dades dels titulars. fv / rv = forma i resistència de dissabte (null = pendent d'omplir).
+const DATA = {"own": [{"n": "Zamarraga", "l": "PO", "tsi": 83460, "fo": 7, "re": 8, "fv": 7, "rv": 8, "tv": 87010}, {"n": "Tolboom", "l": "DF", "tsi": 172800, "fo": 7, "re": 8, "fv": 7, "rv": 8, "tv": 179120}, {"n": "Wieser", "l": "DF", "tsi": 280350, "fo": 7, "re": 7, "fv": 6, "rv": 7, "tv": 274540}, {"n": "Gaona", "l": "DF", "tsi": 190680, "fo": 8, "re": 7, "fv": 8, "rv": 7, "tv": 191590}, {"n": "Nyhus", "l": "MC", "tsi": 330030, "fo": 7, "re": 8, "fv": 7, "rv": 8, "tv": 346940}, {"n": "van der Steen", "l": "MC", "tsi": 391150, "fo": 7, "re": 8, "fv": 8, "rv": 8, "tv": 414710}, {"n": "Bosschaerts", "l": "MC", "tsi": 227390, "fo": 6, "re": 8, "fv": 6, "rv": 8, "tv": 229340}, {"n": "Radin", "l": "MC", "tsi": 311080, "fo": 6, "re": 7, "fv": 6, "rv": 7, "tv": 313740}, {"n": "Ganji", "l": "MC", "tsi": 362600, "fo": 8, "re": 8, "fv": 8, "rv": 8, "tv": 367680}, {"n": "Schaltegger", "l": "DV", "tsi": 393650, "fo": 5, "re": 8, "fv": 5, "rv": 8, "tv": 314410}, {"n": "Dolay", "l": "DV", "tsi": 424200, "fo": 7, "re": 8, "fv": 7, "rv": 8, "tv": 434270}], "ownSubs": [{"n": "Türel", "l": "SU", "tsi": 390180, "fo": 5, "re": 8, "fv": 6, "rv": 8, "tv": 431050, "pos": "DV"}, {"n": "Mallentin", "l": "SU", "tsi": 377800, "fo": 8, "re": 8, "fv": 8, "rv": 8, "tv": 378160, "red": true, "pos": "MC"}, {"n": "Virgili", "l": "SU", "tsi": 261280, "fo": 5, "re": 7, "fv": 5, "rv": 7, "tv": 270250, "pos": "MC"}, {"n": "Silano", "l": "SU", "tsi": 161470, "fo": 7, "re": 8, "fv": 7, "rv": 8, "tv": 167790, "pos": "DF"}, {"n": "Durán", "l": "SU", "tsi": 1650, "fo": 2, "re": 7, "fv": 4, "rv": 7, "tv": 2510, "pos": "DF"}, {"n": "Alemany", "l": "SU", "tsi": 1350, "fo": 6, "re": 7, "fv": 6, "rv": 7, "tv": 1390, "pos": "DF"}, {"n": "Cardell", "l": "SU", "tsi": 20, "fo": 3, "re": 4, "fv": 3, "rv": 4, "tv": 20, "pos": "MC"}, {"n": "Duggan", "l": "SU", "tsi": 10, "fo": 4, "re": 2, "fv": 3, "rv": 2, "tv": 10, "pos": "PO"}, {"n": "Perazo", "l": "SU", "tsi": 0, "fo": 6, "re": 3, "fv": 5, "rv": 3, "tv": 0, "pos": "DF"}], "rival": [{"n": "Phyo Thu", "l": "PO", "tsi": 20830, "fo": 6, "re": 8, "fv": 5, "rv": 8, "tv": 20770}, {"n": "Belío", "l": "DF", "tsi": 197280, "fo": 7, "re": 8, "fv": 7, "rv": 8, "tv": 197510}, {"n": "Arioli", "l": "DF", "tsi": 22200, "fo": 6, "re": 8, "fv": 6, "rv": 8, "tv": 23130}, {"n": "Pereira Palmira", "l": "DF", "tsi": 125350, "fo": 5, "re": 7, "fv": 5, "rv": 7, "tv": 122830}, {"n": "Rezaeinejad", "l": "DF", "tsi": 53190, "fo": 7, "re": 8, "fv": 7, "rv": 8, "tv": 54620}, {"n": "Kayutin", "l": "DF", "tsi": 170550, "fo": 7, "re": 8, "fv": 7, "rv": 8, "tv": 175050}, {"n": "Quevedo", "l": "MC", "tsi": 67920, "fo": 6, "re": 6, "fv": 7, "rv": 6, "tv": 72820}, {"n": "Thorpe", "l": "MC", "tsi": 155480, "fo": 7, "re": 8, "fv": 7, "rv": 7, "tv": 158830}, {"n": "Bădărău", "l": "DV", "tsi": 53970, "fo": 6, "re": 6, "fv": 7, "rv": 6, "tv": 54370}, {"n": "Huerco", "l": "DV", "tsi": 177870, "fo": 6, "re": 8, "fv": 6, "rv": 8, "tv": 180020}, {"n": "Gilabert", "l": "DV", "tsi": 148110, "fo": 6, "re": 8, "fv": 6, "rv": 8, "tv": 152210}], "rivalSubs": [{"n": "Adam", "l": "SU", "tsi": 187750, "fo": 6, "re": 7, "fv": 6, "rv": 7, "tv": 195630, "pos": "DV"}, {"n": "Ravarotto", "l": "SU", "tsi": 18320, "fo": 7, "re": 5, "fv": 7, "rv": 5, "tv": 17920, "pos": "PO"}, {"n": "Salinas Rojas", "l": "SU", "tsi": 17880, "fo": 7, "re": 8, "fv": 8, "rv": 8, "tv": 18860, "pos": "DF"}, {"n": "Ablanedo", "l": "SU", "tsi": 17730, "fo": 8, "re": 8, "fv": 8, "rv": 8, "tv": 18570, "pos": "DF"}, {"n": "Maura", "l": "SU", "tsi": 10480, "fo": 7, "re": 8, "fv": 8, "rv": 8, "tv": 10150, "pos": "DF"}, {"n": "存云 (Cunyun)", "l": "SU", "tsi": 4520, "fo": 6, "re": 7, "fv": 6, "rv": 7, "tv": 4870, "pos": "DF"}, {"n": "Camporrells", "l": "SU", "tsi": 2280, "fo": 5, "re": 8, "fv": 4, "rv": 8, "tv": 2160, "pos": "MC"}, {"n": "Inturia", "l": "SU", "tsi": 970, "fo": 4, "re": 7, "fv": 4, "rv": 8, "tv": 980, "pos": "MC"}, {"n": "Cala", "l": "SU", "tsi": 420, "fo": 4, "re": 7, "fv": 3, "rv": 7, "tv": 380, "pos": "DV"}]};
 
 const TEAMS=[{k:'rival',name:'Neymar & Friends',col:'var(--own)',form:'5-2-3',role:'Local'},{k:'own',name:'FC Marrec',col:'var(--riv)',form:'3-5-2',role:'Visitant'}];
 const short=n=>n.replace(' FC','');
@@ -215,12 +215,12 @@ function renderCmp(){
     const vals=TEAMS.map(t=>agg(t,FR));
     const mx=m==='t'?Math.max(...vals):m==='r'?9:8;
     const fmt=x=>m==='t'?kf(x):f1(x);
-    h+=`<div class="card metric"><h2>${title}</h2>${FR?`<div class="eyebrow" style="margin-top:-6px">${m==='t'?'Total':'Mitjana'} dijous → divendres</div>`:''}<div class="bars">`+TEAMS.map((t,i)=>{
+    h+=`<div class="card metric"><h2>${title}</h2>${FR?`<div class="eyebrow" style="margin-top:-6px">${m==='t'?'Total':'Mitjana'} dijous → dissabte</div>`:''}<div class="bars">`+TEAMS.map((t,i)=>{
       const txt=FR?`<small>${fmt(agg(t,false))} →</small> ${fmt(vals[i])}`:fmt(vals[i]);
       return `<div class="bar"><span>${t.name.replace(' FC','')}</span><div class="t"><div class="f" style="width:${vals[i]/mx*100}%;background:${t.col}"></div></div><span class="n">${txt}</span></div>`}).join('')+`</div>`;
     let v;
     const dl=TEAMS.map(t=>agg(t,true)-agg(t,false));
-    const chg=FR?'<br>'+TEAMS.map((t,i)=>`${t.name.replace(' FC','')} <b class="${dl[i]>0?'upt':dl[i]<0?'dnt':''}">${m==='t'?skf(dl[i]):sg(dl[i])}</b>`).join(' · ')+' de dijous a divendres.':'';
+    const chg=FR?'<br>'+TEAMS.map((t,i)=>`${t.name.replace(' FC','')} <b class="${dl[i]>0?'upt':dl[i]<0?'dnt':''}">${m==='t'?skf(dl[i]):sg(dl[i])}</b>`).join(' · ')+' de dijous a dissabte.':'';
     if(m==='t'){const d=vals[0]-vals[1];v=(Math.abs(d)<500?'TSI pràcticament igual.':`<b>${d>0?short(TEAMS[0].name):short(TEAMS[1].name)}</b> amb ${kf(Math.abs(d))} més de TSI.`)+chg}
     else{const d=vals[0]-vals[1];v=(Math.abs(d)<0.05?'Empat.':`Avantatge <b>${d>0?short(TEAMS[0].name):short(TEAMS[1].name)}</b> de ${f1(Math.abs(d))} punts.`)+chg}
     h+=`<p class="verdict">${v}</p></div>`;
@@ -249,7 +249,7 @@ function renderTeams(){
         let seg='';
         if(d) seg=`<div class="seg ${d>0?'up':'dn'}" style="left:${P(Math.min(th,fr))};width:calc(${P(Math.max(th,fr))} - ${P(Math.min(th,fr))})"></div>`;
         const gl=ticks.map(g=>`<div class="gl" style="left:${P(g)}"></div>`).join('');
-        const tip=`${p.n}: ${lab} dijous ${T?nf(th0):th0}`+(fr0!=null?`, divendres ${T?nf(fr0):fr0}`:'');
+        const tip=`${p.n}: ${lab} dijous ${T?nf(th0):th0}`+(fr0!=null?`, dissabte ${T?nf(fr0):fr0}`:'');
         const txt=d==null?'pendent':d>0?'▲ +'+(T?f1(d/th0*100)+'%':d):d<0?'▼ −'+(T?f1(-d/th0*100)+'%':-d):'=';
         body+=`<div class="row" data-k="${t.k}" data-i="${pi}" title="Prem per intercanviar"><span class="nm">${p.n}${badge(p)}</span><div class="track">${gl}${seg}
           <span class="dot" style="--c:${t.col};left:${P(th)}" title="${tip}"></span>
@@ -267,7 +267,7 @@ function renderTeams(){
         let seg='';
         if(dd) seg=`<div class="seg ${dd>0?'up':'dn'}" style="left:${P(Math.min(th,fr))};width:calc(${P(Math.max(th,fr))} - ${P(Math.min(th,fr))})"></div>`;
         const gl=ticks.map(g=>`<div class="gl" style="left:${P(g)}"></div>`).join('');
-        const tip=`${p.n}: ${lab} dijous ${T?nf(th0):th0}`+(fr0!=null?`, divendres ${T?nf(fr0):fr0}`:'');
+        const tip=`${p.n}: ${lab} dijous ${T?nf(th0):th0}`+(fr0!=null?`, dissabte ${T?nf(fr0):fr0}`:'');
         const txt=dd==null?'pendent':dd>0?'▲ +'+(T?f1(dd/th0*100)+'%':dd):dd<0?'▼ −'+(T?f1(-dd/th0*100)+'%':-dd):'=';
         sb+=`<div class="row ${selSub&&selSub.k===t.k&&selSub.i===pi?'sel':''}" data-k="${t.k}" data-sub="${pi}" title="Prem per marcar-lo"><span class="nm">${p.n}${badge(p)}</span><div class="track">${gl}${seg}<span class="dot" style="--c:${t.col};left:${P(th)}" title="${tip}"></span>${fr!=null?`<span class="dot v" style="--c:${t.col};left:${P(fr)}" title="${tip}"></span>`:''}</div><span class="dl ${dd>0?'up':dd<0?'dn':''}">${txt}</span></div>`;
       }
@@ -276,13 +276,13 @@ function renderTeams(){
     let sum;
     if(T){
       const tT=a.reduce((s,p)=>s+p.tsi,0),tF=a.reduce((s,p)=>s+p.tv,0),dd=tF-tT;
-      sum=`<div class="sum"><span>Total titulars dijous <b>${nf(tT)}</b></span>`+(fri?`<span>Divendres <b>${nf(tF)}</b> <span class="dl ${dd>0?'up':dd<0?'dn':''}">${dd>0?'▲':dd<0?'▼':''} ${sn(dd)}</span></span>`:'<span class="note">Divendres pendent</span>')+'</div>';
+      sum=`<div class="sum"><span>Total titulars dijous <b>${nf(tT)}</b></span>`+(fri?`<span>Dissabte <b>${nf(tF)}</b> <span class="dl ${dd>0?'up':dd<0?'dn':''}">${dd>0?'▲':dd<0?'▼':''} ${sn(dd)}</span></span>`:'<span class="note">Dissabte pendent</span>')+'</div>';
     }else{
       const mTh=avg(a.map(p=>val(p,mode,false)));
       sum=`<div class="sum"><span>Mitjana titulars dijous <b>${f1(mTh)}</b></span>`;
       if(fri){const mFr=avg(a.map(p=>val(p,mode,true)));const dd=mFr-mTh;
-        sum+=`<span>Divendres <b>${f1(mFr)}</b> <span class="dl ${dd>0.04?'up':dd<-0.04?'dn':''}">${dd>0.04?'▲':dd<-0.04?'▼':''} ${sg(dd)}</span></span>`}
-      else sum+=`<span class="note">Divendres pendent</span>`;
+        sum+=`<span>Dissabte <b>${f1(mFr)}</b> <span class="dl ${dd>0.04?'up':dd<-0.04?'dn':''}">${dd>0.04?'▲':dd<-0.04?'▼':''} ${sg(dd)}</span></span>`}
+      else sum+=`<span class="note">Dissabte pendent</span>`;
       sum+='</div>';
     }
     return `<div class="tp"><h2 style="color:${t.col}">${t.name}</h2><p class="sub">${t.role} · Formació ${t.form} · ${lab}</p>
@@ -301,7 +301,7 @@ function renderLines(){
   }
   h+=`<tr><td><b>Equip</b></td>`+cols.map(([k,f])=>`<td><b>${f1(avg(DATA[k].map(p=>p[f])))}</b></td>`).join('')+'</tr></tbody>';
   document.getElementById('lines').innerHTML=h;
-  document.getElementById('lnote').textContent=`Mitjana de forma / resistència dels titulars (dades de ${fri?'divendres':'dijous'}). ${sh[0]} ${TEAMS[0].form}, ${sh[1]} ${TEAMS[1].form} (els extrems compten dins del mig del camp).`;
+  document.getElementById('lnote').textContent=`Mitjana de forma / resistència dels titulars (dades de ${fri?'dissabte':'dijous'}). ${sh[0]} ${TEAMS[0].form}, ${sh[1]} ${TEAMS[1].form} (els extrems compten dins del mig del camp).`;
 }
 function setMode(m){mode=m;
   for(const [id,k] of [['tf','f'],['tr','r'],['tt','t']]) document.getElementById(id).setAttribute('aria-pressed',m===k);
@@ -309,7 +309,7 @@ function setMode(m){mode=m;
 document.getElementById('tf').onclick=()=>setMode('f');
 document.getElementById('tr').onclick=()=>setMode('r');
 document.getElementById('tt').onclick=()=>setMode('t');
-if(hasFri('own')&&hasFri('rival')){const p=document.getElementById('fripill');p.classList.remove('pend');p.innerHTML='<b>Divendres</b> · dades carregades'}
+if(hasFri('own')&&hasFri('rival')){const p=document.getElementById('fripill');p.classList.remove('pend');p.innerHTML='<b>Dissabte</b> · dades carregades'}
 renderCmp();renderTeams();renderLines();
 </script>
 
